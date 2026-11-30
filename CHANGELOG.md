@@ -11,6 +11,12 @@ First release. **Averforge: idea to production, proven.** The AI engineering kit
 - **Nine specialist roles:** product analyst, architect, backend, frontend, QA, DevOps and SRE engineers, plus two blind reviewers. In Claude Code they run as plugin agents; elsewhere from role files.
 - **Ten knowledge skills** built from the Averforge Blueprint: a 241-item web app and SaaS checklist across 25 areas, with phases, gates, decisions, risks and an operating cadence. Tenancy items apply only when the app is multi-tenant.
 - **Parallel builders in separate git worktrees**, with changes applied back one at a time and checked after each.
+- **Designed UI, not template UI.**
+  - Before the first new screen, the plan's first UI task writes a design brief (`docs/design/brief.md`) and a tokens file. You approve the brief as a decision.
+  - The brief covers audience and feel, references, one signature choice, type, colour roles, density, shape, icons, motion, data display, states and voice. An existing app's brief records its current look.
+  - Screens use only the brief's tokens. The end-to-end tests capture each new or visually changed screen at 320, 768 and 1280 px, in every state it has.
+  - The reviewer opens the screenshots and fails any screen that breaks the brief or shows a sign of a generic AI interface (rubric check 11).
+  - Where no browser exists, you can waive the screenshots per task, and the review judges the code instead.
 - **Code discipline:** reuse before writing, minimum code, no commented-out code, test first, fix bugs at the root.
 
 ### Prove
@@ -19,7 +25,7 @@ First release. **Averforge: idea to production, proven.** The AI engineering kit
 - **Plan check.** Fails when parallel tasks share a file, a PRD criterion has no task, or a plan cites a missing or retired ADR, an unknown checklist item or a superseded PRD.
 - **CI templates** for GitHub Actions and GitLab run the evidence gate on every pull request.
 - **Task board, report and improvement proposals.** Status per task, first-pass review rate per role, and proposals when a review finding recurs. A proposal is accepted only if the evals don't get worse.
-- **Evals.** Ten cases in `claude plugin eval` format, `evals/bench.py` for mean +/- spread, pass rate and cost per run with a `--baseline` rule, and a manual Linux workflow that runs them with the agent's shell sandboxed.
+- **Evals.** Eleven cases in `claude plugin eval` format, `evals/bench.py` for mean +/- spread, pass rate and cost per run with a `--baseline` rule, and a manual Linux workflow that runs them with the agent's shell sandboxed.
 
 ### Guard
 - **Safety hook for six tools** (Claude Code, Codex, Copilot, Cursor, Gemini CLI, Antigravity). It asks before, or blocks, the following:

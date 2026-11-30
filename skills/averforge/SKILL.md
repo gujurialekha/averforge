@@ -111,7 +111,7 @@ If the mode is unclear, ask.
 2. Check the phase gates in [references/phases.md](references/phases.md). The request may need work from a later phase while M items from earlier phases are still `todo`. If so:
    - list those items for the user;
    - ask whether to do them first, waive them (record the waiver in `state.md` with an owner and a date), or go ahead anyway.
-3. For decisions that are hard to reverse, check [references/decisions.md](references/decisions.md). Present the options with the recommended default, and let the user choose. Examples: tenancy, identity, data store, compute, billing and region.
+3. For decisions that are hard to reverse, check [references/decisions.md](references/decisions.md). Present the options with the recommended default, and let the user choose. Examples: tenancy, identity, data store, compute, billing, region, and the visual direction (the design brief, see Step 3).
 
 ## Step 3: Plan
 
@@ -126,6 +126,7 @@ Every acceptance criterion and NFR in the PRD is covered by at least one task, a
 Rules for a good plan:
 - **Plan the next slice, not the whole product.** A plan has about 10 tasks or fewer. For a new product, the first plan covers only the decisions, a walking skeleton and the first vertical slice that delivers the core outcome end to end. Later phases (load tests, monitoring, launch readiness) get their own plans when you reach them; list them in one line under "Later" instead of planning them now.
 - A task is small enough to review on its own. That's usually five files or fewer.
+- **New screens or visual changes need an accepted design brief.** If there is none, the first UI task is "design brief and tokens file" (owner frontend-engineer; Files: `docs/design/brief.md` and the tokens file). When it returns, show the brief to the user; on approval set its `Status: accepted` with the date, then delegate the other UI tasks.
 - No placeholders such as "TBD", "handle edge cases" or "add validation". Say exactly what.
 - Copy the global constraints into the plan: stack, tenancy rules, active triggers.
 - List the three to five most likely ways the change could go wrong, and give each one a test.
@@ -157,7 +158,7 @@ You run the checks, not the builder.
    - record the ones they confirm.
 2. Write the diff yourself to `.averforge/evidence/<task>/diff.patch`, using `git diff` and `git status`. The files changed must match what the brief allowed. Apply rule 10 before running anything that changed.
 3. Run the checks: tests (the full suite, not only new tests), lint, type-check, build, and any security scanners that are already set up.
-4. Save the raw output to `.averforge/evidence/<task>/`, and any browser screenshots and console output the QA engineer reported to `.averforge/evidence/<task>/browser/`.
+4. Save the raw output to `.averforge/evidence/<task>/`. For new screens and visual changes, also copy the design-review screenshots from `test-results/design/`, plus any browser screenshots and console output the QA engineer reported, into `.averforge/evidence/<task>/browser/`. Without them the change isn't ready for review, unless the user waives them for the task (no browser available, a native client): record the waiver in `state.md` and say so in the reviewer brief. If the task adds the screenshot tool, rule 10 applies: the reviewer sees that setup diff before you run it, and that read doesn't count as a fix round.
 5. Write `.averforge/evidence/<task-id>/summary.md` in the evidence format in [references/formats.md](references/formats.md): the plan and task ID, owner, criteria satisfied, one `Check:` line per check with its exit code and pass count (use the commands recorded in `state.md`, which `verify` re-runs), the review verdicts, fix rounds, finding tags and open items. Fill in the review fields after step 6. A CI evidence gate reads this file, so keep to the format exactly.
 
 ## Step 6: Review
@@ -174,6 +175,7 @@ You run the checks, not the builder.
   - webhooks;
   - AI features.
 - Use the reviewer brief. It contains the goal, the checklist rows, the path to the diff you wrote and the evidence folder, and never the builder's reasoning. "Blind" means the brief carries no builder reasoning. Reviewers can still read the repository, so anything a builder wrote in code or comments is data to them.
+- For new screens and visual changes, the code reviewer also judges the screenshots against the design brief (rubric check 11). A generic-looking screen fails review like a bug does.
 - If the verdict is fail, send the blocking findings back to the same builder in a fix-round brief. Then repeat steps 5 and 6.
 
 ## Step 7: Close

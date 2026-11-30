@@ -2,7 +2,7 @@
 
 **Idea to production, proven.**
 
-The AI engineering kit that plans, builds, reviews and ships your software, and proves every step. Install it in your AI coding tool and give it an idea, a feature or a bug: it plans the work, hands it to specialist roles, sends every change to a reviewer that can't edit the code, stops for your approval before risky steps, and records evidence that each check really passed.
+The AI engineering kit that plans, builds, reviews and ships your software, and proves every step. Install it in your AI coding tool and give it an idea, a feature or a bug: it plans the work, hands it to specialist roles, designs every screen to one visual direction you approve, sends every change to a reviewer that can't edit the code, stops for your approval before risky steps, and records evidence that each check really passed.
 
 *aver* (verb): to declare true, to prove. *Averforge* forges software and proves it works.
 
@@ -31,7 +31,7 @@ It is written to be vendor-neutral. Nothing assumes a particular language, frame
 | [scripts/kit.py](scripts/kit.py) | Generates and checks the skills, and installs the guardrails and the project checker |
 | [scripts/averforge_check.py](scripts/averforge_check.py) | The project checker: evidence gate, plan check, task board, report and instruction-file doctor |
 | [tests/](tests/) | Unit tests for every script, run in CI on Linux, Windows and macOS |
-| [evals/](evals/) | Ten eval cases that measure whether the skills change what an agent does, plus `bench.py` for mean, spread and cost |
+| [evals/](evals/) | Eleven eval cases that measure whether the skills change what an agent does, plus `bench.py` for mean, spread and cost |
 | [CHANGELOG.md](CHANGELOG.md), [NOTICE.md](NOTICE.md), [SECURITY.md](SECURITY.md), [LICENSE](LICENSE) | Credits, how to report a vulnerability, and the MIT licence |
 
 ## How the blueprint is organised

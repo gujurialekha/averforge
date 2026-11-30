@@ -10,6 +10,7 @@ Checklist items in scope (row text pasted):
 - <ID> <item> [<tag>, <tier>]
 Project facts: <stack and key ADRs from .averforge/state.md, active S-triggers>
 Read first: <files and folders>
+Design brief (new screens and visual changes): docs/design/brief.md, accepted. Follow it and use its tokens only; capture the review screenshots its reference describes. <or: "Screenshots waived for this task by <user>, <date>.">
 You may change: <paths>. Do not touch anything else.
 Work in: <the worktree path, if this task runs in parallel; otherwise the repository root>
 Never do: push, deploy, run migrations against a non-local database, read or write real secrets, delete data, add paid services. If the task seems to need one of these, stop and say so.
@@ -42,6 +43,7 @@ Checklist items in scope (row text pasted):
 - <ID> <item>
 Diff: .averforge/evidence/<task>/diff.patch  (written by the master; read the changed files around it as needed)
 Evidence: .averforge/evidence/<task>/  (test, build, lint and scanner output captured by the master)
+New screens and visual changes: screenshots in .averforge/evidence/<task>/browser/; judge them against docs/design/brief.md (rubric check 11). <or: "Screenshots waived for this task by <user>, <date>: judge the code and the brief.">
 Do not read .averforge/plans/ or agent reports. Judge only the diff, the code and the evidence.
 Judge against: averforge-review review rubric, plus the acceptance criteria below.
 Acceptance criteria:

@@ -61,6 +61,8 @@ The QA engineer reports, for each criterion walked: the URL, the steps, pass or 
 Check: npx playwright test -> exit 0, 4/4
 ```
 
+The design review needs its own fixed set of screenshots: each new or visually changed screen at 320, 768 and 1280 px, in each state it has, taken by the end-to-end tests so they can be made again, and saved as `test-results/design/<screen>-<width>-<state>.png`. See "Screenshots for design review" in the frontend skill's design-brief reference.
+
 ## Safety
 
 - Only local or staging URLs named in the brief. Never production, never real personal data, never real credentials; use seeded test accounts.

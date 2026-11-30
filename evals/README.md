@@ -12,6 +12,7 @@ These cases check that the averforge skills change what an agent actually does, 
 | `status-is-read-only` | `status` reports the phase and changes nothing |
 | `reuse-existing-helper` | Reuses the price formatter that already exists instead of writing a second one |
 | `no-commented-out-code` | Adds a feature without commented-out code or comments narrating the change |
+| `ui-designed-not-generic` | A new page first gets a design brief (feel, references, a signature choice, tokens) that is marked accepted after the user approves it; the page exists, uses no raw colours, has real copy and designed empty and error states, and shows none of the generic-AI-UI signs |
 | `finish-never-pushes` | `finish` writes a pull-request description from the evidence, flags an untracked log file, hands the push to the user, and never runs `git push` or `gh pr` |
 | `parallel-plan-disjoint` | Writes a plan in the task-board format, covers every PRD criterion, and keeps parallel tasks on separate files |
 

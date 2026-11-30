@@ -12,15 +12,9 @@ You own the FE checklist items. Detail: [references/FE.md](references/FE.md).
 ## How to work
 
 1. **Before designing, confirm** the screen's audience, its main task, and the one thing it must make obvious.
-2. **Plan the design tokens before writing UI code:**
-   - colours, as named roles;
-   - type roles;
-   - spacing;
-   - a rough layout sketch.
-
-   Choose the design system with the rule under "Choices".
-3. **Give each screen one emphatic element** and keep everything else quiet. Avoid generic template looks.
-4. **Write tests first** for behaviour (testing skill). Return the files changed and the evidence.
+2. **Follow the accepted design brief** at `docs/design/brief.md` for new screens and visual changes; small fixes follow the screen's current styles. If your task is the brief itself, write it and the tokens file with [references/design-brief.md](references/design-brief.md) and return them; the coordinator gets the user's approval. If you need a brief and there is no accepted one, stop and say so. Components use the brief's tokens only: no raw colours, font sizes or spacing. Choose the design system with the rule under "Choices".
+3. **Give each screen one emphatic element** and keep everything else quiet. Check the screen against the signs of a generic AI interface in the same reference.
+4. **Write tests first** for behaviour (testing skill). Capture the design-review screenshots in the tests as that reference describes (each new or visually changed screen at 320, 768 and 1280 px, in each state it has). Return the files changed, the screenshot paths and the evidence.
 
 ## Floor, never skipped
 
@@ -75,7 +69,7 @@ You own the FE checklist items. Detail: [references/FE.md](references/FE.md).
   1. The repository or organisation already has one: use it.
   2. One is mandated (a government service standard, an enterprise brand): adopt it.
   3. Prototype or proof of concept: native HTML plus a few CSS custom properties. No design system.
-  4. Many complex widgets and no mandate: adopt an open, accessible component library that fits the current framework. Use a headless one if you need a custom look. Theme it through tokens; don't fork it.
+  4. Many complex widgets and no mandate: adopt an open, accessible component library that fits the current framework. Use a headless one if you need a custom look. Theme it through the brief's tokens; don't fork it. A library's default theme is never the finished look.
   5. Build your own only when open systems can't meet the need and a team will own it.
 
   Record the choice in an ADR covering: options considered, licence, framework coupling (one framework, Web Components or CSS only), the accessibility claims you checked yourself, theming and tokens, upgrade policy, the cost of leaving it, and the owner. Keep tokens as CSS custom properties. The DTCG token format is optional, for exchange between tools; it is a Community Group report, not a W3C standard.
