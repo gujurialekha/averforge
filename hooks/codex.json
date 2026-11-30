@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "P=python3; $P -c '' 2>/dev/null || P=python; $P \"$PLUGIN_ROOT/hooks/risk_gate.py\" --target codex"
+          }
+        ]
+      }
+    ]
+  }
+}

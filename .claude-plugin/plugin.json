@@ -1,0 +1,34 @@
+{
+  "name": "averforge",
+  "version": "1.0.0",
+  "description": "Takes any web app, from a simple site to a multi-tenant SaaS, from idea to production. One entry point, /averforge, plans the work against the Averforge Blueprint checklist, delegates to specialist agents, sends every change to an independent reviewer and stops before risky steps.",
+  "author": {
+    "name": "Gujuri Alekha",
+    "url": "https://github.com/gujurialekha"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/gujurialekha/averforge",
+  "repository": "https://github.com/gujurialekha/averforge",
+  "keywords": [
+    "web-app",
+    "saas",
+    "multi-tenant",
+    "architecture",
+    "security",
+    "devops",
+    "checklist"
+  ],
+  "icon": "./assets/logo.png",
+  "agents": [
+    "./claude/agents/architect.md",
+    "./claude/agents/backend-engineer.md",
+    "./claude/agents/code-reviewer.md",
+    "./claude/agents/devops-engineer.md",
+    "./claude/agents/frontend-engineer.md",
+    "./claude/agents/product-analyst.md",
+    "./claude/agents/qa-engineer.md",
+    "./claude/agents/security-reviewer.md",
+    "./claude/agents/sre-engineer.md"
+  ],
+  "hooks": "./claude/hooks.json"
+}

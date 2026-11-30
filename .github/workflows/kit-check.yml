@@ -1,0 +1,31 @@
+name: kit-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # Pin actions to a full commit SHA (CICD-03). Dependabot proposes SHA updates; review them, don't track tags.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Validate skills, agents, guardrails and generated references
+        run: python scripts/kit.py check
+      - name: Risk gate self-test
+        run: python hooks/risk_gate.py --self-test
+      # Includes installing each tool's guardrails and running its hook command as written (needs sh: Git Bash on Windows).
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v

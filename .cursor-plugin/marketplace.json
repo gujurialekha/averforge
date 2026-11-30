@@ -1,0 +1,7 @@
+{
+  "name": "averforge",
+  "owner": { "name": "Gujuri Alekha", "url": "https://github.com/gujurialekha" },
+  "plugins": [
+    { "name": "averforge", "source": "./" }
+  ]
+}

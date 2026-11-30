@@ -1,0 +1,7 @@
+# averforge guardrails for Codex (project config; Codex reads it once you trust the project).
+# Writes stay inside the workspace, network is off, and Codex asks before leaving the sandbox.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = false
