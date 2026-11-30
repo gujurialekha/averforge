@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gujurialekha.github.io/averforge/sitemap.xml
