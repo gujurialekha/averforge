@@ -17,6 +17,7 @@ First release. **Averforge: idea to production, proven.** The AI engineering kit
   - Screens use only the brief's tokens. The end-to-end tests capture each new or visually changed screen at 320, 768 and 1280 px, in every state it has.
   - The reviewer opens the screenshots and fails any screen that breaks the brief or shows a sign of a generic AI interface (rubric check 11).
   - Where no browser exists, you can waive the screenshots per task, and the review judges the code instead.
+- **Brand assets.** An original mark: a check whose long stroke is a hammer handle, for proof and forge. Also a vector wordmark, lockups, README banners for dark and light themes, social images, a favicon set and an 18-icon interface sprite. A guide in `assets/brand/README.md` covers colours with contrast ratios, type, clear space and minimum sizes. A deterministic generator in `assets/brand/source/` rebuilds every file.
 - **Code discipline:** reuse before writing, minimum code, no commented-out code, test first, fix bugs at the root.
 
 ### Prove

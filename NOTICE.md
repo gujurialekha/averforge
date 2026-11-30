@@ -43,3 +43,9 @@ The MIT licence requires the copyright notice to accompany copies or substantial
 ## Cited, not adapted
 
 These sources inform the guidance and are cited in `references.md`. Their text is copyrighted and is neither copied nor adapted: Nielsen Norman Group (test-user numbers, task scenarios, severity ratings, design systems), SVPG (opportunity assessment) and 37signals' Shape Up (appetite, rabbit holes). W3C WCAG 2.2, web.dev and MDN are cited for the responsive rules.
+
+## Third-party assets
+
+- `assets/icons/icons.svg` contains icons from [Lucide](https://lucide.dev) v1.84.0 (ISC License, Copyright (c) Lucide Icons and Contributors; some icons derive from Feather, MIT). The full licence is in `assets/icons/LICENSE-lucide.txt`.
+- `assets/icons/icons.svg` contains the GitHub mark from [Octicons](https://primer.style/octicons) v19.43.0 (MIT License, Copyright (c) GitHub Inc.). The full licence is in `assets/icons/LICENSE-octicons.txt`. Use of the mark follows GitHub's logo guidelines: it links to GitHub.
+- The Averforge mark, wordmark, banners and social images are original to this project.

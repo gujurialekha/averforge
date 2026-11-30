@@ -1,6 +1,9 @@
-# AVERFORGE
-
-**Idea to production, proven.**
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img alt="Averforge: idea to production, proven." src="assets/banner-light.svg" width="100%">
+  </picture>
+</h1>
 
 The AI engineering kit that plans, builds, reviews and ships your software, and proves every step. Install it in your AI coding tool and give it an idea, a feature or a bug: it plans the work, hands it to specialist roles, designs every screen to one visual direction you approve, sends every change to a reviewer that can't edit the code, stops for your approval before risky steps, and records evidence that each check really passed.
 
@@ -27,7 +30,7 @@ It is written to be vendor-neutral. Nothing assumes a particular language, frame
 | [hooks/](hooks/) | `risk_gate.py`, the safety hook shared by every supported tool, plus the plugin hook settings for Codex and Cursor |
 | [guardrails/](guardrails/) | Ready-made safety settings for Claude Code, Codex, Copilot, Cursor, Antigravity and Gemini CLI |
 | Plugin manifests | One per tool, all with the same name and version: [.claude-plugin/](.claude-plugin/), [.codex-plugin/](.codex-plugin/), [.cursor-plugin/](.cursor-plugin/), [.antigravity-plugin/](.antigravity-plugin/), [.devin-plugin/](.devin-plugin/), [plugin.json](plugin.json) (open Agent Plugins format), [gemini-extension.json](gemini-extension.json), [.agents/plugins/](.agents/plugins/) and [com.github.copilot/](com.github.copilot/) |
-| [assets/](assets/) | The Averforge logo, used by every tool that shows a plugin icon |
+| [assets/](assets/) | The Averforge brand: the plugin icon every tool shows, wordmark, lockups, README banners, social images, favicon set and interface icons. Guide and generator in [assets/brand/](assets/brand/) |
 | [scripts/kit.py](scripts/kit.py) | Generates and checks the skills, and installs the guardrails and the project checker |
 | [scripts/averforge_check.py](scripts/averforge_check.py) | The project checker: evidence gate, plan check, task board, report and instruction-file doctor |
 | [tests/](tests/) | Unit tests for every script, run in CI on Linux, Windows and macOS |
