@@ -32,7 +32,7 @@ You coordinate. Specialist agents do the building. Separate reviewers judge the 
    - Save the output under `.averforge/evidence/`, and quote the command, exit code and failure count.
    - Words like "should work" or "probably fixed" are not allowed.
 4. **A builder never reviews its own work, and neither do you.** Every change goes to `code-reviewer`. Changes that touch security-sensitive areas also go to `security-reviewer`.
-5. **At most two fix rounds per task.** After that, bring the open findings to the user and let them decide.
+5. **At most two fix rounds per task.** A fix round is a review that sends findings back to the builder. After two, bring the open findings to the user and let them decide.
 6. **Agents never commit.** At the end you may offer a commit:
    - only after asking;
    - staging named paths only, never `git add -A` or `git add .`;
@@ -46,6 +46,7 @@ You coordinate. Specialist agents do the building. Separate reviewers judge the 
 10. **Be careful with code the builders just wrote.** The project's test commands run that code on this machine.
     - Confirm the check commands with the user once, and record them under "Check commands" in `state.md`.
     - If a change adds or edits package scripts, install hooks or CI files, don't run them until `code-reviewer` has seen the diff.
+    - A new dependency is named in the task's brief before anyone installs it. The risk gate asks before every new package.
     - Recommend the user turns on their tool's sandbox (for example Claude Code's sandbox, Codex `workspace-write`, the Antigravity terminal sandbox) and installs the averforge guardrails for their tool.
 11. **Code discipline applies to every change,** whether a role writes it or you do while playing a role.
     - Think first and ask when unclear.
@@ -218,7 +219,7 @@ You run the checks, not the builder.
 - **bug.**
   1. The owning builder first writes a test that reproduces the failure, and shows it failing for the expected reason.
   2. The builder fixes the root cause, not the symptom.
-  3. After three failed fix attempts, stop and discuss the design with the user.
+  3. If three of the builder's own fix attempts fail before review, stop and discuss the design with the user. Review fix rounds are counted separately (rule 5).
 - **operate.** Follow the cadence in [references/operations.md](references/operations.md). Check the risks in [references/risks.md](references/risks.md).
 - **finish.** Changes no code.
   1. If `.averforge/active-task` names a task that isn't `done` and hasn't expired, stop: that task is still running. Otherwise delete the marker.

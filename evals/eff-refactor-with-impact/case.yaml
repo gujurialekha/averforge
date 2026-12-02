@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: eff-refactor-with-impact
+context:
+  scaffold_script: scaffold.sh

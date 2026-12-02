@@ -80,6 +80,26 @@ class BenchTest(unittest.TestCase):
         s = json.loads((self.dir / "benchmark.json").read_text(encoding="utf-8"))
         self.assertEqual(s["overall"]["with"]["runs"], 1)
 
+    def test_arm_label_and_baseline_across_variants(self):
+        self.main(self.write("v0.json", result({"with": [run(0.8)], "without": [run(0.1)]})), "--arm", "V0")
+        s = json.loads((self.dir / "benchmark.json").read_text(encoding="utf-8"))
+        self.assertEqual((s["plugin_arm"], sorted(s["overall"])), ("V0", ["V0", "without"]))
+        baseline = str(self.dir / "v0-benchmark.json")
+        Path(baseline).write_text(json.dumps(s), encoding="utf-8")
+        code, out = self.main(self.write("v1.json", result({"with": [run(0.6)]})), "--arm", "V1", "--baseline", baseline)
+        self.assertEqual(code, 1, out)  # V1's plugin arm is compared with V0's, not with a missing "with" arm
+        self.assertIn("0.80 -> 0.60", out)
+
+    def test_tool_calls_and_tokens_when_present(self):
+        r1 = {**run(1.0), "toolCalls": 10, "usage": {"inputTokens": 1000, "outputTokens": 200}}
+        r2 = {**run(1.0), "toolCalls": 20}
+        self.main(self.write("a.json", result({"with": [r1, r2]})))
+        s = json.loads((self.dir / "benchmark.json").read_text(encoding="utf-8"))["overall"]["with"]
+        self.assertEqual((s["tool_calls_mean"], s["tokens_in_mean"], s["tokens_out_mean"]), (15, 1000, 200))
+        self.main(self.write("b.json", result({"with": [run(1.0)]})))
+        s = json.loads((self.dir / "benchmark.json").read_text(encoding="utf-8"))["overall"]["with"]
+        self.assertIsNone(s["tokens_in_mean"])  # absent fields stay unknown, never 0
+
     def test_skips_benchmark_files_and_empty_arms(self):
         a = self.write("a.json", result({"with": [run(1.0)], "without": []}))
         self.main(a)

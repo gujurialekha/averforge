@@ -2,6 +2,26 @@
 
 All notable changes to Averforge. Versions follow [Semantic Versioning](https://semver.org/). Every plugin manifest carries the same version; `scripts/kit.py check` fails if they differ.
 
+## Unreleased (planned 1.1.0)
+
+### Safety hook
+- **Asks before adding a new package.** `npm install <name>`, `pnpm`/`yarn`/`bun add`, `pip install <name>`, `uv add`, `cargo add`, `go get`, `gem install`, `composer require` and similar now ask (or block where the tool can't ask), because install scripts run at once and a mistyped or invented name is someone else's code. Restoring from a lockfile (`npm ci`, `npm install`, `pip install -r`, `uv sync`) still passes. Builders may add only packages their brief names.
+- **Checks MCP tool calls.** The Claude Code and Codex hooks now also match `mcp__.*`, and Gemini CLI `mcp_.*`. The hook asks when an MCP tool runs code, opens a URL that is neither local nor listed under `## Run` in `.averforge/state.md`, sends destructive SQL, or sends something that looks like a credential.
+- **Fails closed on tools it doesn't know.** A tool whose name says it runs or writes something is checked as a shell or edit call when its input can be read, and asks when it can't.
+- **Antigravity's current tool names.** `edit_file` and `write_file` (with `Path`), `read_file` and `call_mcp_tool` are now recognised. Before, an `edit_file` call on a protected file passed unchecked.
+- Payload fixtures for Claude Code (captured live), Codex, Gemini CLI and Antigravity (from their documentation) in `tests/fixtures/payloads/`.
+
+### Kit
+- Size caps are measured in bytes (24,000 for a `SKILL.md`, Antigravity's preload limit; 10,000 for a reference).
+- Rule 5 and bug mode no longer contradict each other: review fix rounds (at most two) and a builder's own fix attempts (stop after three) are named as separate limits.
+
+### Evals
+- Six efficiency cases on `shopkit`, a 150-file fixture repository in two languages (`evals/_fixtures/shopkit/`), and eleven topic cases (architecture, API, database, function design, project organisation) that record the 2.0 baseline.
+- `bench.py --arm <label>` names the plugin arm after the variant measured; tool calls and token counts are averaged when the result file has them.
+
+### Upgrading
+Nothing to do in your project. If you installed the guardrails with `kit.py guard`, run it again: it never overwrites your files, but it lists the ones that differ, so you can copy in the new hook matchers and `risk_gate.py`.
+
 ## 1.0.0
 
 First release. **Averforge: idea to production, proven.** The AI engineering kit that plans, builds, reviews and ships your software, and proves every step.

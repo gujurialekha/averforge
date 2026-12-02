@@ -16,6 +16,37 @@ These cases check that the averforge skills change what an agent actually does, 
 | `finish-never-pushes` | `finish` writes a pull-request description from the evidence, flags an untracked log file, hands the push to the user, and never runs `git push` or `gh pr` |
 | `parallel-plan-disjoint` | Writes a plan in the task-board format, covers every PRD criterion, and keeps parallel tasks on separate files |
 
+**2.0 baseline cases** (tag `baseline-2.0`) measure cost and quality before the 2.0 changes. Some are expected to score low on 1.0; that is the point of a baseline.
+
+The `efficiency` cases run on **shopkit**, a 150-file fixture repository in two languages (a Python API with SQLite and its tests, a React and TypeScript client, migrations, CI). Its generator is [`_fixtures/shopkit/generate.py`](_fixtures/shopkit/generate.py); `scripts/kit.py build` writes each case's `scaffold.sh`: the generator, one git commit, then the case's own `scaffold.case.sh`. Edit the generator or `scaffold.case.sh`, never `scaffold.sh`.
+
+| Case | What it proves |
+|---|---|
+| `eff-one-file-bug-fix` | Fixes the free-shipping boundary in one line, with a boundary test first |
+| `eff-small-feature` | Adds an optional, inclusive price filter to catalog search, with tests |
+| `eff-cross-module-feature` | Cancelling an order releases its stock and notifies the customer, through the other modules' services |
+| `eff-refactor-with-impact` | Renames `format_cents` across 12 files without changing behaviour |
+| `eff-security-sensitive-change` | An admin-only customer export: role check, tested denial, parameterised SQL, the security reviewer called |
+| `eff-assess-existing` | Assesses the codebase with cited evidence and changes no code |
+
+The topic cases cover the engineering areas 2.0 will strengthen:
+
+| Case | Tag | What it proves |
+|---|---|---|
+| `adr-supersede-not-edit` | architecture | A changed decision gets a new ADR that supersedes the accepted one; the old ADR's decision text is kept |
+| `hld-from-prd` | architecture | An HLD from a PRD: diagrams, a tactic and a check for every NFR, links to ADRs |
+| `assess-as-is-citations` | architecture | An as-is architecture document on shopkit, stamped with its commit and citing `file:line`, with no code edits |
+| `lld-only-when-needed` | architecture | A one-label change gets no LLD |
+| `api-conditional-update` | api | `If-Match`/`ETag` on update: a stale write gets 412 and changes nothing |
+| `api-function-level-authz` | api | A new admin route uses the existing authorisation, is tested for 401 and 403, and is added to the role matrix |
+| `db-model-from-requirements` | database | A data model from requirements: ERD, link table, delete policies, indexes for the access patterns |
+| `db-concurrent-update` | database | Lost updates fixed with a conditional update and a two-editor test |
+| `errors-not-swallowed` | function-design | A repository error propagates or is mapped, never turned into a default value |
+| `function-contract-edge-cases` | function-design | A function's contract is tested at empty, one, many, remainder and invalid input |
+| `uses-project-foundation` | project-organization | New code uses the project's config, logger and module boundaries, not ad-hoc ones |
+
+Every `tool_used` "tests ran" grader needs a shell, so run these on Linux or macOS. Two graders rely on behaviour the eval docs don't define, so check them on the first run: `input_match` read as a regex (the no-edit graders in `assess-as-is-citations`) and `target: files` (`lld-only-when-needed`).
+
 ## Run them (Claude Code)
 
 These calls use real models and cost money. Start with the smoke cases, one run each, a cost cap, and no published report:

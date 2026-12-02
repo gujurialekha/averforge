@@ -140,6 +140,48 @@ class HardeningTest(unittest.TestCase):
             self.assertIn("protected file", rg.decide(ev))
 
 
+class PayloadFixtureTest(unittest.TestCase):
+    """Each tool's hook event, in the shape its documentation gives, gets the right answer in that tool's format.
+
+    Fixtures live in tests/fixtures/payloads/<tool>/; `_source` says where the shape comes from.
+    """
+    FIXTURES = Path(__file__).resolve().parent / "fixtures" / "payloads"
+
+    def test_every_fixture(self):
+        files = sorted(self.FIXTURES.glob("*/*.json"))
+        self.assertGreaterEqual(len({f.parent.name for f in files}), 4)
+        for f in files:
+            doc = json.loads(f.read_text(encoding="utf-8"))
+            target, want = f.parent.name, doc["_expect"]
+            with tempfile.TemporaryDirectory() as tmp:  # no .averforge/ around, so no active task changes the answer
+                r = subprocess.run([sys.executable, "-I", str(HOOK), "--target", target],
+                                   input=json.dumps(doc["event"]), capture_output=True, text=True, cwd=tmp)
+            if want == "pass":
+                self.assertEqual((r.returncode, r.stdout), (0, ""), f.name)
+            elif target in ("codex", "gemini"):  # these tools can't ask from a hook, so it blocks
+                self.assertEqual((r.returncode, r.stdout), (2, ""), f.name)
+            else:
+                out = json.loads(r.stdout)
+                decision = out.get("decision") or out["hookSpecificOutput"]["permissionDecision"]
+                self.assertIn(decision, ("ask", "force_ask"), f.name)
+                self.assertEqual(r.returncode, 0, f.name)
+
+
+class McpUrlTest(unittest.TestCase):
+    """Browser MCP tools may open local URLs and the ones listed under `## Run` in .averforge/state.md."""
+
+    def test_run_section_allows_staging(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / ".averforge").mkdir()
+            (Path(tmp) / ".averforge" / "state.md").write_text(
+                "# State\n## Run\n- Start: npm run dev\n- Local: http://localhost:3000\n"
+                "- Staging: https://staging.example.com\n## Waivers\n- https://prod.example.com\n", encoding="utf-8")
+            nav = lambda url: rg.decide({"tool_name": "mcp__playwright__browser_navigate", "tool_input": {"url": url},
+                                         "cwd": tmp})
+            self.assertIsNone(nav("https://staging.example.com/login"))
+            self.assertIn("neither local nor listed", nav("https://prod.example.com"))  # outside ## Run
+
+
 class AnswerFormatTest(unittest.TestCase):
     RISKY = json.dumps({"tool_name": "Bash", "tool_input": {"command": "terraform destroy"}})
 

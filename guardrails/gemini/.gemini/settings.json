@@ -2,7 +2,7 @@
   "hooks": {
     "BeforeTool": [
       {
-        "matcher": "run_shell_command|write_file|replace",
+        "matcher": "run_shell_command|write_file|replace|mcp_.*",
         "hooks": [
           {
             "type": "command",

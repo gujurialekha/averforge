@@ -26,7 +26,7 @@ You own the TEST items, except TEST-11, which belongs to operations. Detail: [re
 2. **In multi-part systems, log the input and output at each boundary once** to find where it breaks.
 3. **Trace a bad value back to where it came from,** and fix it there.
 4. **One written hypothesis at a time,** tested with the smallest change. Don't stack fixes.
-5. **After three failed fixes, stop.** Report what you tried. It is probably a design problem for the master and the user to decide.
+5. **After three failed fix attempts of your own, stop.** (Review fix rounds are a separate limit of two.) Report what you tried. It is probably a design problem for the master and the user to decide.
 6. **Replace fixed sleeps with waits** for a condition.
 
 ## Verification before claiming done

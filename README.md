@@ -103,17 +103,17 @@ Some tools were tested directly; others are built from their official documentat
 
 | Tool | Status | How it was checked |
 |---|---|---|
-| Claude Code | **Verified** | `claude plugin validate` (directory profile) passes; the plugin loads in `claude plugin eval` runs |
-| Safety hook, all six tools | **Verified** (script) | A unit test installs each tool's guardrails and runs its hook command as written, through `sh`, with a risky and a safe call; run on Windows (Git Bash) and Linux. 52 unit tests |
+| Claude Code | **Verified** | `claude plugin validate` (directory profile) passes; the plugin loads in `claude plugin eval` runs. Live check on 2026-12-02 (Claude Code 2.1.317, Windows): with the plugin loaded, the hook let `echo` run and stopped `terraform apply` and a write to `.env`; the captured payloads are fixtures in `tests/fixtures/payloads/claude/` |
+| Safety hook, all six tools | **Verified** (script) | A unit test installs each tool's guardrails and runs its hook command as written, through `sh`, with a risky and a safe call; run on Windows (Git Bash) and Linux. Recorded payload fixtures for Claude Code (live), Codex, Gemini CLI and Antigravity (from their docs, read 2026-12-02) |
 | Read-only reviewers | Claude Code: **verified** (tool allowlist). Cursor: built from docs (`readonly: true`, installed by `kit.py guard cursor`). Codex: not possible | Codex sets its sandbox per session, not per agent, so a Codex reviewer is limited only by its instructions |
-| Antigravity | Built from docs | Manifest checked against Antigravity's published schema; hook payload field names are undocumented |
+| Antigravity | Built from docs | Manifest checked against Antigravity's published schema. Hook payload and tool names (`run_command`, `write_file`, `edit_file`, `call_mcp_tool`) from its hooks documentation, read 2026-12-02; not installed |
 | Kiro, Goose, Copilot (open Agent Plugins format) | Built from docs | `plugin.json` checked against the published Agent Plugins 1.0 schema |
 | Codex, Cursor, Copilot CLI and VS Code, Devin/Windsurf, Factory, Gemini CLI | Built from docs | Manifests follow each tool's documentation; not installed |
 | Skills in any `SKILL.md` tool | Format verified | Every skill passes the Agent Skills spec rules in `kit.py check` (names, descriptions, fields) |
 | Eval benchmark | **Verified** (script) on the eval results saved during development: 0.76 +/- 0.29 mean score over 12 scored runs, 8 refused runs left out | The Linux eval workflow is built but not yet run: it needs the `ANTHROPIC_API_KEY` secret |
 | CI evidence gate | **Verified** (script) | Runs standalone after `kit.py guard`; unit-tested. `verify` re-runs the recorded check commands, so a made-up exit code fails |
 
-The safety hook asks before risky commands, including inline interpreter code that starts programs, `xargs`/`busybox` wrappers, aliases, commands named by a variable, deploy or release scripts, and reads of `.env` and key files (through the shell or the Read tool), in Bash and in Claude Code's PowerShell tool. While a task is active it also asks before edits outside that task's files. It is a safety net, not a boundary. It still misses a risky command inside a script with a neutral name (`./ship.sh`), code piped into an interpreter, files written through the shell (`sed -i`, `echo >`), and deliberately obfuscated commands. Turn on your tool's OS sandbox: that is the real boundary.
+The safety hook asks before risky commands, including inline interpreter code that starts programs, `xargs`/`busybox` wrappers, aliases, commands named by a variable, deploy or release scripts, adding a new package (restoring from a lockfile passes), and reads of `.env` and key files (through the shell or the Read tool), in Bash and in Claude Code's PowerShell tool. It also checks MCP tool calls: it asks when one runs code, opens a URL that is neither local nor listed under `## Run` in `.averforge/state.md`, sends destructive SQL, or sends something that looks like a credential. While a task is active it also asks before edits outside that task's files. It is a safety net, not a boundary. It still misses a risky command inside a script with a neutral name (`./ship.sh`), code piped into an interpreter, files written through the shell (`sed -i`, `echo >`), and deliberately obfuscated commands. Turn on your tool's OS sandbox: that is the real boundary.
 
 To start a new product from this repository instead, click **Use this template** on GitHub or clone it, then install from the local folder: `/plugin marketplace add ./` in Claude Code, or `npx skills add ./ --skill '*'` elsewhere. You can delete the blueprint files from the root afterwards, but keep `skills/`, `claude/`, `hooks/`, `assets/`, `guardrails/`, `scripts/` and the plugin manifests.
 
@@ -160,7 +160,7 @@ python scripts/kit.py guard <tool> <path-to-your-project>
 | Gemini CLI | `.gemini/settings.json` | Blocked |
 | OpenCode | Nothing: OpenCode has no command hooks. Add `permissions` rules to `opencode.json` instead ([docs](https://opencode.ai/docs/permissions/)) | |
 
-Check it once after installing: ask the agent to run `terraform apply` and confirm the guard stops it. The Antigravity and Gemini CLI hook payloads aren't fully documented. If the guard can't read a command, it asks or blocks rather than letting the command through.
+Check it once after installing: ask the agent to run `terraform apply` and confirm the guard stops it. Only Claude Code has been tested live. The Codex, Gemini CLI and Antigravity hook payloads come from their documentation (read 2026-12-02) and are covered by fixtures in `tests/fixtures/payloads/`, but not yet tested in those tools. If the guard can't read a command, it asks or blocks rather than letting the command through.
 
 **Why Python?** The guard is one small standard-library Python script, so the same file works in every tool. The skills themselves need nothing. Hooks try `python3` first and fall back to `python`, which also gets round the Windows Store `python3` shortcut. The hook commands use POSIX shell syntax. Claude Code runs hooks through Git Bash on Windows, and Copilot gets a PowerShell entry. For other tools on Windows, if hooks don't run through a POSIX shell, change the command to `python .averforge-guard/risk_gate.py --target <tool>`.
 
@@ -210,6 +210,8 @@ Safety works in layers. None of them is a sandbox on its own.
    - risky shell commands: push, apply, deploy, publish, recursive deletes outside build folders, `curl | sh`, inline shell scripts, `ssh`;
    - edits to `.git/`, `.claude/`, `.husky/`, `.env` files, settings files, `.averforge-guard/` and every tool's hook settings, so an agent can't switch the guard off;
    - reading `.env` files;
+   - adding a new package, because its install scripts run at once (restoring from a lockfile passes);
+   - MCP tool calls that run code, open a URL that is neither local nor listed under `## Run`, send destructive SQL, or send something that looks like a credential;
    - a role committing or editing `.averforge/`, and a reviewer reading the builder's plan.
 
    It can't see inside scripts: `npm run deploy` hides what the script does.

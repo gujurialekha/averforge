@@ -13,7 +13,7 @@ Read first: <files and folders>
 Design brief (new screens and visual changes): docs/design/brief.md, accepted. Follow it and use its tokens only; capture the review screenshots its reference describes. <or: "Screenshots waived for this task by <user>, <date>.">
 You may change: <paths>. Do not touch anything else.
 Work in: <the worktree path, if this task runs in parallel; otherwise the repository root>
-Never do: push, deploy, run migrations against a non-local database, read or write real secrets, delete data, add paid services. If the task seems to need one of these, stop and say so.
+Never do: push, deploy, run migrations against a non-local database, read or write real secrets, delete data, add paid services, add a package this brief doesn't name. If the task seems to need one of these, stop and say so.
 Code discipline:
 - Think first. If anything in this brief is unclear or could be read two ways, stop and ask before writing code. State the assumptions you made.
 - Reuse first. Before writing a function, component or module, search the codebase for one that already does the job, and use it. Say in your report what you reused.
