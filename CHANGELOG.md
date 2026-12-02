@@ -2,6 +2,24 @@
 
 All notable changes to Averforge. Versions follow [Semantic Versioning](https://semver.org/). Every plugin manifest carries the same version; `scripts/kit.py check` fails if they differ.
 
+## Unreleased (planned 1.2.0)
+
+### Tiers
+- **Every task runs at a review tier: Lite, Standard or Enterprise.** `averforge_check.py triage` gives the lowest tier a change may use, from its files, the added lines, its size, the plan and the phase, and names the rule behind each raise. Tiers are raised, never lowered.
+  - Lite (docs, tests, copy, styles; three files or fewer) is reviewed by `code-reviewer` at the standard model tier with a new diff-only brief.
+  - Standard (application code) is reviewed by `code-reviewer` at the strong tier.
+  - Enterprise (security-sensitive paths or lines, schema, infrastructure, CI, deploy, dependencies, phase P4 or later) adds `security-reviewer`, and always needs plan approval.
+- Plans may carry a **Tier** column. `plan-check` fails a tier below the triage floor, and `evidence` fails an Enterprise task without a security review.
+- The checks run once per task in Step 5; `verify` re-runs them at `finish`.
+
+### Baseline per task
+- The active-task marker records `Base:` (a `git stash create` snapshot) and `Dirty:` (files already changed). The task's diff is measured against Base, so your own uncommitted work never reaches the evidence or the reviewer. If a dirty file is one the task will change, the coordinator asks you to commit or stash it first.
+
+### Upgrading
+- New `.averforge/state.md` line, optional: `- Default tier: lite` under `## Phase`. With no line, the tier is lite, which lets triage decide. Set it to `standard` to review every change at the strong tier, as 1.0 did.
+- Plans without a Tier column stay valid.
+- `doctor` now names any `state.md` sections that a newer version uses and your project lacks. Every template change is additive.
+
 ## Unreleased (planned 1.1.0)
 
 ### Safety hook

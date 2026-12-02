@@ -56,7 +56,7 @@ You coordinate. Specialist agents do the building. Separate reviewers judge the 
     - Prove each acceptance criterion with a check.
 
     The full wording is in the builder brief in [references/briefs.md](references/briefs.md), and reviewers enforce it through the review rubric.
-12. **Use the project checker when it's installed.** If `.averforge-guard/averforge_check.py` exists (installed with `kit.py guard`), run `python .averforge-guard/averforge_check.py <command> .` with `plan-check` after writing a plan, `evidence` and then `verify` before closing a task, and `status` or `report` when asked. `verify` re-runs the check commands from `state.md` and fails if any of them fails now, so evidence can't claim a pass the code doesn't give. Fix what it reports before you claim the step is done.
+12. **Use the project checker when it's installed.** If `.averforge-guard/averforge_check.py` exists (installed with `kit.py guard`), run `python .averforge-guard/averforge_check.py <command> .` with `triage` to set each task's tier (Steps 3 and 5), `plan-check` after writing a plan, `evidence` before closing a task, `verify` at `finish`, and `status` or `report` when asked. Step 5 runs the checks once; `verify` re-runs them at `finish` and fails if any fails now, so evidence can't claim a pass the code doesn't give. Fix what it reports before you claim the step is done.
 
 ## The team
 
@@ -120,7 +120,8 @@ Write `.averforge/plans/YYYY-MM-DD-<slug>.md` in the plan format in [references/
 - `Format: averforge-plan/1`, and a `Source PRD:` line when there is a PRD (`docs/product/prd.md` or `docs/product/prd/<slug>.md`);
 - the goal, the checklist IDs, the reviewers, and the risky steps that will need approval;
 - a `## Tasks` table, which is also the task board: ID, task, owner, the files it may change, the criteria it satisfies (`AC-003, NFR-001`), its parallel group, and its status;
-- for each task, the command that verifies it and the expected result.
+- for each task, the command that verifies it and the expected result;
+- each task's **Tier**: `lite`, `standard` or `enterprise`, at or above what `triage --task <ID>` gives. The tiers and their rules are in [references/budgets.md](references/budgets.md).
 
 Every acceptance criterion and NFR in the PRD is covered by at least one task, and tasks in the same parallel group never share a file. Run `plan-check` (rule 12) to confirm both.
 
@@ -132,7 +133,7 @@ Rules for a good plan:
 - Copy the global constraints into the plan: stack, tenancy rules, active triggers.
 - List the three to five most likely ways the change could go wrong, and give each one a test.
 
-**Get the user's approval** of the plan for a new product, a feature that spans several tasks, and anything with risky steps. A small, contained bug fix doesn't need approval.
+**Get the user's approval** of the plan for a new product, a feature that spans several tasks, any Enterprise-tier task, and anything with risky steps. A Lite task, or a small, contained bug fix, doesn't need approval.
 
 ## Step 4: Delegate
 
@@ -145,7 +146,7 @@ Rules for a good plan:
   - Otherwise give each parallel task its own worktree (`git worktree add ../<repo>-wt-<task-id>`) and brief the builder to work only there.
   - When a builder returns, collect its changes with `git -C <worktree> diff` and apply them to the main working tree one at a time (`git apply --3way`), running the checks after each.
   - Remove the worktree afterwards (`git worktree remove <path>`). No commits are made in worktrees.
-- **Freeze the task's files.** Before delegating a task in the main working tree, write `.averforge/active-task` (format in [references/formats.md](references/formats.md)) with the plan, the task ID and an expiry about two hours ahead. While it is fresh, the risk gate asks before any edit outside that task's Files column. One task at a time; delete the marker when the task leaves Step 5, and before you edit other files yourself.
+- **Freeze the task's files.** Before delegating a task in the main working tree, write `.averforge/active-task` (format in [references/formats.md](references/formats.md)) with the plan, the task ID, an expiry about two hours ahead, `Base:` (the output of `git stash create`, or `HEAD` if it prints nothing) and `Dirty:` (the files `git status --porcelain` lists now). If a Dirty file is in the task's Files, ask the user to commit or stash it first. While it is fresh, the risk gate asks before any edit outside that task's Files column. One task at a time; delete the marker when the task leaves Step 5, and before you edit other files yourself.
 - **Keep the task board current.** Update each task's Status in the plan as it moves: `todo`, `running`, `review`, `fix-1`, `fix-2`, `done` or `blocked`. The board is how the user, and `status`, see progress.
 - When an agent returns open questions or decisions for the user, ask the user before continuing.
 
@@ -157,15 +158,15 @@ You run the checks, not the builder.
    - read the package scripts, Makefile, task runner or CI config;
    - propose the commands to the user;
    - record the ones they confirm.
-2. Write the diff yourself to `.averforge/evidence/<task>/diff.patch`, using `git diff` and `git status`. The files changed must match what the brief allowed. Apply rule 10 before running anything that changed.
-3. Run the checks: tests (the full suite, not only new tests), lint, type-check, build, and any security scanners that are already set up.
+2. Write the diff yourself to `.averforge/evidence/<task>/diff.patch`: `git diff <Base>` from the active-task marker, plus new files `git status` shows that aren't in its Dirty list. The files changed must match what the brief allowed. Then run `triage --base <Base>`: if the real diff needs a higher tier than the plan row, raise the row and review at that tier. Apply rule 10 before running anything that changed.
+3. Run the checks once: tests (the full suite, not only new tests), lint, type-check, build, and any security scanners that are already set up.
 4. Save the raw output to `.averforge/evidence/<task>/`. For new screens and visual changes, also copy the design-review screenshots from `test-results/design/`, plus any browser screenshots and console output the QA engineer reported, into `.averforge/evidence/<task>/browser/`. Without them the change isn't ready for review, unless the user waives them for the task (no browser available, a native client): record the waiver in `state.md` and say so in the reviewer brief. If the task adds the screenshot tool, rule 10 applies: the reviewer sees that setup diff before you run it, and that read doesn't count as a fix round.
 5. Write `.averforge/evidence/<task-id>/summary.md` in the evidence format in [references/formats.md](references/formats.md): the plan and task ID, owner, criteria satisfied, one `Check:` line per check with its exit code and pass count (use the commands recorded in `state.md`, which `verify` re-runs), the review verdicts, fix rounds, finding tags and open items. Fill in the review fields after step 6. A CI evidence gate reads this file, so keep to the format exactly.
 
 ## Step 6: Review
 
-- Send every change to `code-reviewer`.
-- Also send it to `security-reviewer` when the change touches any of these:
+- Send every change to the reviewers its tier names: Lite goes to `code-reviewer` at the standard model tier with the Lite reviewer brief; Standard to `code-reviewer`; Enterprise to both reviewers.
+- `security-reviewer` always reviews a change that touches any of these (`triage` makes them Enterprise):
   - authentication or authorisation;
   - tenant isolation;
   - payments or billing;

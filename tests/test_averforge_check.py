@@ -278,6 +278,172 @@ class DoctorTest(unittest.TestCase):
             found = wc.doctor(root, quiet=True)
             self.assertEqual([ref for _, ref, _ in found], ["docs/gone.md"])
 
+    def test_notes_missing_state_sections(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".averforge").mkdir()
+            (root / ".averforge/state.md").write_text("# State\n## Product\n## Phase\n", encoding="utf-8")
+            code, out = run(wc.doctor, root)
+            self.assertIn("## Check commands", out)  # a 1.x project upgraded to a version with more sections
+            self.assertIn("## Lessons", out)
+            self.assertEqual(code, [])  # a note, not a failure: CI keeps passing until the user adds them
+
+
+class TriageTest(unittest.TestCase):
+    """The floor tier for a change: rules only raise it, and each raise names its rule."""
+    LITE = ["README.md", "docs/guide.md", "tests/test_a.py", "src/app.test.ts", "web/src/a.spec.tsx", "styles/main.css",
+            "locales/fr/messages.po", "public/logo.svg", "CHANGELOG.md", "pkg/thing_test.go",
+            "styles/tokens.css"]  # design tokens are styles, not auth tokens
+    STANDARD = ["src/orders/service.py", "web/src/App.tsx", "lib/format.ts", "cmd/server/main.go", "api/catalog/routes.py",
+                "src/components/Button.tsx", "app/models/order.rb", ".gitignore", "src/components/Author.tsx",
+                "src/keyboard/shortcuts.ts"]
+    ENTERPRISE = ["src/authz/policy.py", "billing_v2.py", ".github/workflows/ci.yml", "src/auth/login.ts",
+                  "app/api/webhooks/stripe.ts", "migrations/0007_add_index.sql", "db/migrate/20260101_users.rb",
+                  "prisma/schema.prisma", "infra/main.tf", "Dockerfile", "docker-compose.yml", "package.json",
+                  "pnpm-lock.yaml", "requirements.txt", "go.mod", "src/tenancy/scope.py", "lib/session_store.py",
+                  "src/uploads/handler.ts", "config/secrets.yaml", ".env.example", "src/llm/client.py",
+                  "src/ai/summarise.ts", "app/payments/refund.py", "services/rbac.go", "src/crypto/box.ts",
+                  "certs/dev.pem", "src/privacy/export.py", "vercel.json", ".claude/settings.json", "fly.toml",
+                  "deploy/k8s.yaml", "src/roles/admin.py",
+                  # names that don't say "auth" but are
+                  "src/perms/check.go", "src/policies/report_policy.py", "app/guards/admin.guard.ts", "lib/csrf.ts",
+                  "src/admin/users.py", "src/impersonation.py", "lib/sanitize_html.ts", "server/middleware/user.ts",
+                  "src/api/keys.ts", "app/models/api_key.rb", ".github/dependabot.yml", "src/signing/jwks.ts",
+                  "src/otp/totp.py", "src/mfa/setup.ts"]
+
+    def tier(self, paths, **kw):
+        return wc.triage(paths, **kw)[0]
+
+    def test_single_paths(self):
+        for p in self.LITE:
+            self.assertEqual(self.tier([p]), "lite", p)
+        for p in self.STANDARD:
+            self.assertEqual(self.tier([p]), "standard", p)
+        for p in self.ENTERPRISE:
+            self.assertEqual(self.tier([p]), "enterprise", p)
+        self.assertEqual(self.tier(["./src/auth/x.py"]), "enterprise")
+        self.assertEqual(self.tier(["src\\Payments\\x.cs"]), "enterprise")  # Windows separators, any case
+
+    def test_size_and_shape_raise_to_standard(self):
+        self.assertEqual(self.tier(["docs/a.md", "docs/b.md", "docs/c.md"]), "lite")
+        self.assertEqual(self.tier(["docs/a.md", "docs/b.md", "docs/c.md", "docs/d.md"]), "standard")
+        self.assertEqual(self.tier(["docs/a.md"], lines=401), "standard")
+        self.assertEqual(self.tier(["docs/a.md"], tasks=2), "standard")
+        tier, why = wc.triage([])
+        self.assertEqual(tier, "standard")  # nothing known: never Lite
+        self.assertIn("no changed files", why[0])
+
+    def test_sensitive_diff_lines(self):
+        for added in ("token = request.headers['Authorization']", "password_hash = hash(pw)", "subprocess.run(cmd)",
+                      "el.innerHTML = html", "stripe.Refund.create(x)", "tenant_id = 3", "verify_signature(b)"):
+            self.assertEqual(self.tier(["src/util.py"], added=added), "enterprise", added)
+        self.assertEqual(self.tier(["src/util.py"], added="return a + b"), "standard")
+
+    def test_phase_mode_and_default(self):
+        self.assertEqual(self.tier(["docs/a.md"], phase=4), "enterprise")
+        self.assertEqual(self.tier(["docs/a.md"], phase=3), "lite")
+        self.assertEqual(self.tier(["docs/a.md"], mode="launch"), "enterprise")
+        self.assertEqual(self.tier(["docs/a.md"], default="standard"), "standard")
+        self.assertEqual(self.tier(["src/auth/a.py"], default="standard"), "enterprise")  # default is a floor only
+
+    def test_coordinator_files_ignored(self):
+        self.assertEqual(self.tier(["docs/a.md", ".averforge/evidence/T1/summary.md", ".averforge/state.md",
+                                    ".averforge/plans/p.md"]), "lite")
+
+    def test_cli_paths_task_and_git(self):
+        p = Project()
+        try:
+            (p.root / ".averforge/state.md").write_text("## Phase\n- Current phase: P2 Build\n", encoding="utf-8")
+            code, out = run(wc.main, ["triage", str(p.root), "--paths", "docs/a.md"])
+            self.assertEqual(code, 0)
+            self.assertIn("Tier: lite", out)
+            code, out = run(wc.main, ["triage", str(p.root), "--task", "T3"])  # src/perf.py in a 3-task plan
+            self.assertIn("Tier: standard", out)
+            self.assertIn("the plan has 3 tasks", out)
+            code, out = run(wc.main, ["triage", str(p.root), "--task", "T9"])
+            self.assertEqual(code, 2)
+            code, out = run(wc.main, ["triage", str(p.root)])
+            self.assertEqual(code, 2)  # not a git repository and no paths
+            if wc.git(p.root, "init", "-q") is not None:  # untracked files in a repository with no commits yet
+                (p.root / "src").mkdir()
+                (p.root / "src" / "billing.py").write_text("x = 1\n", encoding="utf-8")
+                code, out = run(wc.main, ["triage", str(p.root)])
+                self.assertIn("Tier: enterprise", out)
+                self.assertIn("src/billing.py", out)
+        finally:
+            p.close()
+
+
+class TriageGitTest(unittest.TestCase):
+    def test_prose_about_passwords_stays_lite_but_code_does_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            if wc.git(root, "init", "-q") is None:
+                self.skipTest("git is not available")
+            (root / "README.md").write_text("Reset your password from the session menu.\n", encoding="utf-8")
+            self.assertIn("Tier: lite", run(wc.main, ["triage", tmp])[1])
+            (root / "tests").mkdir()
+            (root / "tests" / "test_x.py").write_text("password = 'x'\n", encoding="utf-8")
+            out = run(wc.main, ["triage", tmp])[1]
+            self.assertIn("Tier: enterprise", out)
+            self.assertIn("the added lines mention 'passw'", out)
+
+
+class TierInPlansTest(unittest.TestCase):
+    TIERED = PLAN.replace("| Parallel | Status |\n|---|---|---|---|---|---|---|",
+                          "| Parallel | Status | Tier |\n|---|---|---|---|---|---|---|---|")
+
+    def project(self, t1="standard", t2="standard", t3="standard"):
+        p = Project()
+        text = self.TIERED.format(s1="todo", s2="todo", t2files="src/search.py", t3sat="NFR-001")
+        rows = text.splitlines()
+        for i, (tid, tier) in enumerate((("T1", t1), ("T2", t2), ("T3", t3))):
+            j = next(k for k, r in enumerate(rows) if r.startswith(f"| {tid} |"))
+            rows[j] += f" {tier} |"
+        (p.root / ".averforge/plans/p.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
+        return p
+
+    def test_plan_without_tier_column_still_passes(self):
+        p = Project()
+        try:
+            self.assertEqual(run(wc.cmd_plan_check, p.root)[0], 0)
+        finally:
+            p.close()
+
+    def test_tier_at_or_above_floor_passes(self):
+        p = self.project(t1="enterprise")
+        try:
+            code, out = run(wc.cmd_plan_check, p.root)
+            self.assertEqual(code, 0, out)
+        finally:
+            p.close()
+
+    def test_tier_below_floor_fails(self):
+        p = self.project(t2="lite")  # application code in a 3-task plan needs standard
+        try:
+            code, out = run(wc.cmd_plan_check, p.root)
+            self.assertEqual(code, 1)
+            self.assertIn("task T2: tier lite is below the standard floor", out)
+        finally:
+            p.close()
+
+    def test_unknown_tier_fails(self):
+        p = self.project(t3="gold")
+        try:
+            self.assertIn("tier 'gold' is not one of", run(wc.cmd_plan_check, p.root)[1])
+        finally:
+            p.close()
+
+    def test_enterprise_task_needs_security_verdict(self):
+        p = self.project(t1="enterprise")
+        try:
+            p.summary("T1")  # GOOD_SUMMARY says security-reviewer n/a
+            code, out = run(wc.cmd_evidence, p.root)
+            self.assertEqual(code, 1)
+            self.assertIn("Enterprise tier but has no security-reviewer verdict", out)
+        finally:
+            p.close()
+
 
 if __name__ == "__main__":
     unittest.main()

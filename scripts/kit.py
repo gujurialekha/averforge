@@ -4,7 +4,7 @@
     python scripts/kit.py check                    # validate skills, agents, hook and guardrails; non-zero exit on failure
     python scripts/kit.py guard <tool> <project>   # copy the risk gate and <tool>'s guardrail files into a project
     python scripts/kit.py doctor <project>         # find stale paths and other problems in a project's agent instruction files
-    python scripts/kit.py evidence|verify|plan-check|status|report <project>   # project checks; see scripts/averforge_check.py
+    python scripts/kit.py evidence|verify|plan-check|status|report|triage <project>   # project checks; see scripts/averforge_check.py
 
 Standard library only. Run from anywhere; paths are resolved from this file.
 """
@@ -467,6 +467,12 @@ def check():
             if s and not (d / s.group(1)).exists():
                 err(f"{rel}: scaffold script {s.group(1)} is missing")
 
+    # The checker's list of state.md sections matches the template, so `doctor` can tell a 1.x project what's missing.
+    template = re.findall(r"(?m)^##[ 	]+(.+?)\s*$", read(SKILLS / BUILD / "templates" / "state.md"))
+    if tuple(template) != averforge_check.STATE_SECTIONS:
+        err(f"scripts/averforge_check.py STATE_SECTIONS {averforge_check.STATE_SECTIONS} differ from the sections "
+            f"of skills/{BUILD}/templates/state.md {tuple(template)}")
+
     # The doctor finds a stale path in a sample instruction file (self-test).
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / "src").mkdir()
@@ -538,7 +544,7 @@ if __name__ == "__main__":
         check()
     elif cmd == "guard" and len(sys.argv) == 4:
         guard(sys.argv[2], sys.argv[3])
-    elif cmd in {"doctor", "evidence", "verify", "plan-check", "status", "report"}:
+    elif cmd in {"doctor", "evidence", "verify", "plan-check", "status", "report", "triage"}:
         sys.exit(averforge_check.main(sys.argv[1:]))
     else:
         print(__doc__)

@@ -84,6 +84,14 @@ class ActiveTaskTest(unittest.TestCase):
         (self.root / "src").mkdir()
         self.assertIn("outside", self.edit(str(self.root / "lib" / "x.py"), cwd=self.root / "src"))
 
+    def test_marker_with_base_and_dirty_is_read(self):
+        self.marker()
+        marker = self.root / ".averforge/active-task"
+        marker.write_text(marker.read_text(encoding="utf-8") + "Base: 3f2a9c1e8b7d\nDirty: notes.txt, src/scratch.py\n",
+                          encoding="utf-8")
+        self.assertIsNone(self.edit("src/export.py"))
+        self.assertIn("outside the files of active task T1", self.edit("src/other.py"))
+
     def test_marker_with_bom_is_read(self):
         self.marker(encoding="utf-8-sig")
         self.assertIsNone(self.edit("src/export.py"))

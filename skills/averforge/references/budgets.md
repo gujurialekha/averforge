@@ -13,6 +13,24 @@ Agents get worse as their context fills, and every extra agent multiplies the co
 7. **Trim noise before it reaches the model.** Save long logs to `.averforge/evidence/` and pass the failing lines plus the path.
 8. **Measure, don't guess.** No vendor publishes token budgets per task, so don't invent one. If cost matters, compare runs with the evals in `evals/`.
 
+## Review tiers: Lite, Standard, Enterprise
+
+Every task runs at a tier. `averforge_check.py triage` gives the lowest tier a change may use, and names the rule behind it. The tier can be raised, never lowered below that floor.
+
+| | Lite | Standard | Enterprise |
+|---|---|---|---|
+| When | Docs, tests, copy, styles or images only; three files or fewer | Application code | Anything security-sensitive, schema, infrastructure, CI, deploy, dependencies; phase P4 or later; `launch` and `operate` |
+| Plan | A task row; no approval needed | Approval for work that spans several tasks | Approval always |
+| Review | `code-reviewer` at the standard model tier, Lite reviewer brief | `code-reviewer` at the strong tier | `code-reviewer` and `security-reviewer` at the strong tier |
+| Checks | Run once in Step 5 | Once in Step 5; `verify` at `finish` | Once in Step 5; `verify` at `finish` |
+
+At every tier: the risk gate, the approval gates, an independent review, the evidence summary, and "agents never commit".
+
+**Without the checker,** apply its rules yourself; any one raises the floor:
+- Lite: only docs, tests, copy, styles or images, and three files or fewer.
+- Standard: any application code; more than three files; more than five files or 400 changed lines; a plan with more than one task; anything you can't see the files of.
+- Enterprise: a path or added line about auth, sessions, permissions, roles, tenants, billing, payments, webhooks, uploads, secrets, crypto, personal data or AI; migrations, schema, IaC, CI/CD, Dockerfiles, deploy config, dependency manifests or lockfiles; phase P4 or later; `launch` or `operate`.
+
 ## Model tiers
 
 Pick the tier by the kind of work. Keep model names out of plans and briefs; each tool maps the tiers to its own models.

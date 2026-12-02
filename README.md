@@ -173,10 +173,11 @@ Install the checker in a project with `python scripts/kit.py guard <tool> <proje
 | Command | What it does |
 |---|---|
 | `python .averforge-guard/averforge_check.py status .` | Shows the task board: what's running, in review, in a fix round, done or blocked |
-| `python .averforge-guard/averforge_check.py plan-check .` | Fails if parallel tasks share a file, or a PRD criterion has no task |
-| `python .averforge-guard/averforge_check.py evidence .` | **The evidence gate.** Fails on a failed check, a failed review, or a task marked done without evidence |
+| `python .averforge-guard/averforge_check.py triage .` | Gives the lowest review tier a change may run at (Lite, Standard or Enterprise), the reviewers that tier needs, and the rule behind each raise. Reads the working tree's diff, or `--paths a,b`, or a plan task with `--task T1` |
+| `python .averforge-guard/averforge_check.py plan-check .` | Fails if parallel tasks share a file, a PRD criterion has no task, or a task's Tier is below its triage floor |
+| `python .averforge-guard/averforge_check.py evidence .` | **The evidence gate.** Fails on a failed check, a failed review, a task marked done without evidence, or an Enterprise task without a security review |
 | `python .averforge-guard/averforge_check.py report .` | Shows first-pass review rate and fix rounds per role, recurring review findings, and criteria nobody covered |
-| `python .averforge-guard/averforge_check.py doctor .` | Lists paths in CLAUDE.md, AGENTS.md, GEMINI.md, Copilot and Cursor rules that no longer exist, and warns when CLAUDE.md and AGENTS.md drift apart. Agents tend to follow a stale instruction file over the code |
+| `python .averforge-guard/averforge_check.py doctor .` | Lists paths in CLAUDE.md, AGENTS.md, GEMINI.md, Copilot and Cursor rules that no longer exist, and warns when CLAUDE.md and AGENTS.md drift apart. Agents tend to follow a stale instruction file over the code. Also notes `.averforge/state.md` sections that a newer version uses and the project lacks |
 
 **Make the gate block merges:** run `python scripts/kit.py guard ci-github <project>` (or `ci-gitlab`). It adds a read-only CI job that runs `doctor`, `plan-check` and `evidence` on every pull request. Then make the `averforge` job a required check.
 

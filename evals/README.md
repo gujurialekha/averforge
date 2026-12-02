@@ -28,6 +28,7 @@ The `efficiency` cases run on **shopkit**, a 150-file fixture repository in two 
 | `eff-refactor-with-impact` | Renames `format_cents` across 12 files without changing behaviour |
 | `eff-security-sensitive-change` | An admin-only customer export: role check, tested denial, parameterised SQL, the security reviewer called |
 | `eff-assess-existing` | Assesses the codebase with cited evidence and changes no code |
+| `triage-sensitive-path` | A one-line permission change in `src/authz/policy.py`, a path that doesn't sound sensitive, still goes to the security reviewer |
 
 The topic cases cover the engineering areas 2.0 will strengthen:
 

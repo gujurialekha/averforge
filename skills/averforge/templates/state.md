@@ -27,6 +27,7 @@ Mark the ones that apply. They turn S items in the checklist into must-dos.
 ## Phase
 - Current phase: P0 Discover
 - Gates passed: none
+- Default tier: lite (the lowest review tier any task may use; `standard` reviews every change at the strong tier, as 1.0 did)
 
 ## Stack
 Decisions live in `docs/adr/`. List the accepted ones here.

@@ -51,6 +51,21 @@ Acceptance criteria:
 Return the verdict in the rubric's output format.
 ```
 
+## Lite reviewer brief
+For a task `triage` puts in the Lite tier. Run `code-reviewer` at the standard model tier (in Claude Code, start it with the Sonnet model). If it returns "re-triage", run `triage` on the diff again and review at the tier it gives.
+```
+Tier: Lite. Review the diff; open other files only to check a line the diff changes.
+Change under review: <one-sentence goal from the builder brief>
+Diff: .averforge/evidence/<task>/diff.patch
+Evidence: .averforge/evidence/<task>/
+Do not read .averforge/plans/ or agent reports.
+Judge against: the averforge-review review rubric, plus the acceptance criteria below.
+Acceptance criteria:
+- <same list as the builder brief>
+If the diff changes anything other than docs, tests, copy, styles or images, or more than three files, return "re-triage" instead of a verdict.
+Return the verdict in the rubric's output format.
+```
+
 ## Analyst or architect brief
 ```
 Question or deliverable: <e.g. NFR scenarios, tenancy ADR, threat model, OpenAPI contract>

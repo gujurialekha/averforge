@@ -6,6 +6,8 @@
     python averforge_check.py status     [project]               # task board built from the plan files
     python averforge_check.py report     [project]               # results per role, recurring review findings, proposals
     python averforge_check.py doctor     [project]               # stale paths in agent instruction files
+    python averforge_check.py triage     [project] [--paths a,b | --task T1 [--plan p] | --base <ref>] [--mode m]
+                                                                  # the lowest tier a change may run at, and why
 
 Standard library only. Reads files under the project folder; writes nothing; makes no network calls.
 The one exception is `verify`: it runs the check commands recorded in .averforge/state.md, which run project code.
@@ -14,8 +16,9 @@ The one exception is `verify`: it runs the check commands recorded in .averforge
 File formats (versioned so the parsers never guess):
 
 Plan, .averforge/plans/*.md: a "Format: averforge-plan/1" line, an optional "Source PRD: <path>" line, and a
-"## Tasks" table with the columns  ID | Task | Owner | Files | Satisfies | Parallel | Status.
-Files and Satisfies are comma-separated; Parallel is a group label or "-"; Status is one of STATUSES.
+"## Tasks" table with the columns  ID | Task | Owner | Files | Satisfies | Parallel | Status, and optionally Tier.
+Files and Satisfies are comma-separated; Parallel is a group label or "-"; Status is one of STATUSES; Tier is one of
+TIERS, and never below what `triage` gives for the task's files.
 
 Evidence, .averforge/evidence/<task>/summary.md, one "Key: value" per line:
     Format: averforge-evidence/1
@@ -73,7 +76,7 @@ def parse_plan(path):
         if cols is None:
             names = [c.lower() for c in cells]
             if all(c in names for c in TASK_COLUMNS):
-                cols = {c: names.index(c) for c in TASK_COLUMNS}
+                cols = {c: names.index(c) for c in TASK_COLUMNS + (("tier",) if "tier" in names else ())}
             continue
         if set("".join(cells)) <= set("-: "):
             continue  # the |---| separator row
@@ -82,6 +85,7 @@ def parse_plan(path):
             "id": row["id"], "task": row["task"], "owner": row["owner"],
             "files": split_list(row["files"]), "satisfies": split_list(row["satisfies"]),
             "parallel": row["parallel"].strip(), "status": row["status"].strip().lower(),
+            "tier": row.get("tier", "").strip().lower(),
         })
     return {"path": Path(path), "format": fmt.group(1) if fmt else None, "prd": prd.group(1) if prd else None,
             "tasks": tasks}
@@ -111,9 +115,18 @@ def plan_problems(root):
             problems.append((rel, f"missing 'Format: {PLAN_FORMAT}' line"))
         if not p["tasks"]:
             problems.append((rel, "no '## Tasks' table with columns " + " | ".join(TASK_COLUMNS)))
+        phase, default = project_settings(root)
         for t in p["tasks"]:
             if t["status"] not in STATUSES:
                 problems.append((rel, f"task {t['id']}: status '{t['status']}' is not one of {', '.join(STATUSES)}"))
+            if t["tier"] in PLACEHOLDERS or not t["tier"]:
+                continue
+            if t["tier"] not in TIERS:
+                problems.append((rel, f"task {t['id']}: tier '{t['tier']}' is not one of {', '.join(TIERS)}"))
+                continue
+            floor, why = triage(t["files"], phase=phase, tasks=len(p["tasks"]), default=default)
+            if TIERS.index(t["tier"]) < TIERS.index(floor):
+                problems.append((rel, f"task {t['id']}: tier {t['tier']} is below the {floor} floor ({why[-1]})"))
         groups = defaultdict(list)
         for t in p["tasks"]:
             if t["parallel"] and t["parallel"] != "-":
@@ -210,6 +223,11 @@ def evidence_problems(root):
             errors.append(f"{rel}: security review failed")
         if s["open"]:
             warnings.append(f"{rel}: open items for the user: {', '.join(s['open'])}")
+    tiers = {(p["path"].relative_to(root).as_posix(), t["id"]): t["tier"] for p in plans(root) for t in p["tasks"]}
+    for s in found:
+        if tiers.get((s["plan"], s["task"])) == "enterprise" and s["security_review"] in (None, "n/a"):
+            errors.append(f"{s['path'].relative_to(root).as_posix()}: task {s['task']} is Enterprise tier "
+                          "but has no security-reviewer verdict")
     evidenced = defaultdict(set)
     for s in found:
         evidenced[s["plan"]].add(s["task"])
@@ -259,6 +277,159 @@ def cmd_verify(root):
         print(f"{'ok   ' if result == 'exit 0' else 'FAIL '} {label}: {cmd} -> {result}")
     print(f"\n{'verify failed' if failed else 'verify passed'}: {len(commands)} command(s), {failed} failed")
     return 1 if failed else 0
+
+
+# ---------- triage ----------
+
+TIERS = ("lite", "standard", "enterprise")
+REVIEWERS = {"lite": "code-reviewer at the standard model tier, with the Lite reviewer brief (diff only)",
+             "standard": "code-reviewer at the strong model tier",
+             "enterprise": "code-reviewer and security-reviewer, both at the strong model tier"}
+# Paths and added lines that touch security-sensitive behaviour: Enterprise, so security-reviewer looks too.
+SENSITIVE_PATH = re.compile(
+    r"auth(?!or)|login|logout|passw|session|oauth|oidc|saml|jwt|jwk|perm|rbac|(^|[/_.-])acl|polic|guard|admin|impersonat"
+    r"|csrf|cors|xss|saniti[sz]|middleware|(^|[/_.-])(sso|otp|totp|mfa|2fa|keys?|api[_-]?keys?)([/_.-]|$)"
+    r"|(^|[/_.-])roles?([/_.-]|$)|tenan|billing|payment|invoice|checkout|subscription|stripe|paddle|webhook|upload"
+    r"|attachment|multipart|secret|credential|crypt|hmac|signature|kms|keystore|(^|/)\.env|\.(pem|key|p12|pfx)$"
+    r"|(^|[/_.-])certs?([/_.-]|$)|pii|gdpr|privacy|consent|personal"
+    r"|(^|[/_.-])(ai|llm|rag|prompts?|embeddings?|openai|anthropic)([/_.-]|$)", re.I)
+SENSITIVE_DIFF = re.compile(
+    r"passw|secret|api[_-]?key|access[_-]?token|refresh[_-]?token|bearer|\bjwt\b|\bsession\b|cookie|csrf"
+    r"|authori[sz]|authenticat|permission|tenant[_-]?id|org[_-]?id|stripe|payment|refund|invoice|webhook|hmac"
+    r"|encrypt|decrypt|signature|upload|multipart|\beval\(|\bexec\(|subprocess|shell\s*=\s*true|innerhtml"
+    r"|dangerouslysetinnerhtml|\.raw\(|openai|anthropic|\bllm\b", re.I)
+# Schema, infrastructure, CI/CD, containers, deploy config, dependency manifests and tool config: Enterprise.
+INFRA_PATH = re.compile(
+    r"(^|/)(migrations?|alembic)/|(^|/)db/migrate/|(^|/)prisma/|\.sql$|(^|/)(schema|structure)\.(prisma|rb|sql)$"
+    r"|\.tfvars$|\.tf$|(^|/)(terraform|pulumi|cdk|infra|infrastructure|k8s|kubernetes|helm|charts|deploy|ansible)/"
+    r"|(^|/)Dockerfile[^/]*$|(^|/)(docker-)?compose[^/]*\.ya?ml$|(^|/)\.github/"
+    r"|(^|/)\.gitlab-ci\.yml$|(^|/)Jenkinsfile$|(^|/)\.circleci/|azure-pipelines|(^|/)\.buildkite/"
+    r"|(^|/)(vercel\.json|netlify\.toml|fly\.toml|render\.yaml|app\.yaml|Procfile|wrangler\.toml|serverless\.ya?ml)$"
+    r"|(^|/)(package(-lock)?\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|requirements[^/]*\.txt|pyproject\.toml"
+    r"|poetry\.lock|uv\.lock|Pipfile(\.lock)?|go\.(mod|sum)|Cargo\.(toml|lock)|Gemfile(\.lock)?|composer\.(json|lock)"
+    r"|pom\.xml|build\.gradle(\.kts)?|[^/]+\.csproj)$"
+    r"|(^|/)\.(averforge-guard|claude|codex|cursor|gemini|agents|husky)/|(^|/)\.?mcp\.json$", re.I)
+# Docs, tests, copy, styles and images: the only changes that can stay Lite.
+LITE_PATH = re.compile(
+    r"\.(md|mdx|rst|adoc|txt)$|(^|/)docs?/|(^|/)(tests?|__tests__|specs?|e2e|cypress|playwright)/"
+    r"|\.(test|spec)\.[cm]?[jt]sx?$|(^|/)test_[^/]+\.py$|_test\.(py|go)$|\.(css|scss|sass|less)$"
+    r"|(^|/)(locales?|i18n|translations|lang)/|\.(po|pot)$|\.(svg|png|jpe?g|gif|webp|ico)$", re.I)
+DOC_TEXT = re.compile(r"\.(md|mdx|rst|adoc|txt)$", re.I)  # prose: its added lines aren't scanned for sensitive words
+LITE_MAX_FILES, STANDARD_MAX_FILES, STANDARD_MAX_LINES = 3, 5, 400
+
+
+def triage(paths, added="", lines=None, phase=None, mode=None, tasks=1, default="lite"):
+    """(tier, reasons): the lowest tier a change may run at, and the rule behind every raise.
+
+    Rules only raise the tier, never lower it; the model or the user may raise it further.
+    """
+    floor, why = 0, []
+
+    def raise_to(tier, reason):
+        nonlocal floor
+        why.append(f"{tier}: {reason}")
+        floor = max(floor, TIERS.index(tier))
+
+    if default in TIERS[1:]:
+        raise_to(default, "'Default tier' in .averforge/state.md")
+    paths = [p.replace("\\", "/").removeprefix("./") for p in paths]
+    paths = [p for p in paths if not p.startswith(".averforge/")]  # the coordinator's own state and evidence
+    if not paths:
+        raise_to("standard", "no changed files are known, so nothing proves the change is small")
+    for p in paths:
+        if SENSITIVE_PATH.search(p):
+            raise_to("enterprise", f"sensitive path {p}")
+        elif INFRA_PATH.search(p):
+            raise_to("enterprise", f"schema, infrastructure, CI, deploy, dependency or tool config: {p}")
+        elif not LITE_PATH.search(p):
+            raise_to("standard", f"application code: {p}")
+    m = SENSITIVE_DIFF.search(added or "")
+    if m:
+        raise_to("enterprise", f"the added lines mention '{m.group(0)}'")
+    if len(paths) > LITE_MAX_FILES:
+        raise_to("standard", f"{len(paths)} files (Lite allows {LITE_MAX_FILES})")
+    if len(paths) > STANDARD_MAX_FILES or (lines or 0) > STANDARD_MAX_LINES:
+        raise_to("standard", f"{len(paths)} files, {lines or '?'} changed lines: review it as one change at least")
+    if tasks > 1:
+        raise_to("standard", f"the plan has {tasks} tasks")
+    if phase is not None and phase >= 4:
+        raise_to("enterprise", f"phase P{phase}")
+    if mode in ("launch", "operate"):
+        raise_to("enterprise", f"{mode} mode")
+    return TIERS[floor], why
+
+
+def project_settings(root):
+    """(phase number or None, default tier) from .averforge/state.md."""
+    state = root / ".averforge" / "state.md"
+    text = read(state) if state.exists() else ""
+    phase = re.search(r"(?mi)^-?\s*Current phase:\s*P(\d)", text)
+    default = re.search(r"(?mi)^-?\s*Default tier:\s*(\w+)", text)
+    return (int(phase.group(1)) if phase else None,
+            default.group(1).lower() if default and default.group(1).lower() in TIERS else "lite")
+
+
+def git(root, *args):
+    r = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return r.stdout if r.returncode == 0 else None
+
+
+def changed_files(root, base=None):
+    """(paths, added text, changed lines) of the working tree against `base` (default HEAD), untracked files included.
+
+    None when this isn't a git repository.
+    """
+    if git(root, "rev-parse", "--git-dir") is None:
+        return None
+    base = base or ("HEAD" if git(root, "rev-parse", "--verify", "-q", "HEAD") else None)
+    ref = [base] if base else []
+    paths, lines = [], 0
+    for row in (git(root, "diff", "--numstat", *ref) or "").splitlines():
+        added, removed, path = row.split("\t", 2)
+        paths.append(path)
+        lines += int(added) + int(removed) if added.isdigit() and removed.isdigit() else 0
+    added, current = [], ""
+    for line in (git(root, "diff", "-U0", *ref) or "").splitlines():
+        if line.startswith("+++ "):
+            current = line[4:].removeprefix("b/")
+        elif line.startswith("+") and not DOC_TEXT.search(current):  # prose about passwords isn't a password change
+            added.append(line[1:])
+    for path in (git(root, "ls-files", "--others", "--exclude-standard") or "").splitlines():
+        paths.append(path)
+        try:
+            body = (root / path).read_text(encoding="utf-8", errors="replace")[:200_000]
+        except OSError:
+            continue
+        lines += body.count("\n")
+        if not DOC_TEXT.search(path):
+            added.append(body)
+    return paths, "\n".join(added), lines
+
+
+def cmd_triage(root, opts):
+    """Print the floor tier, the reviewers it needs, and why. Paths come from --paths, a plan task, or git."""
+    phase, default = project_settings(root)
+    added, lines, tasks = "", None, 1
+    if "--task" in opts:
+        found = [(p, t) for p in plans(root) for t in p["tasks"] if t["id"] == opts["--task"]
+                 and ("--plan" not in opts or p["path"] == (root / opts["--plan"]).resolve())]
+        if len(found) != 1:
+            print(f"task {opts['--task']}: found in {len(found)} plans; name one with --plan")
+            return 2
+        plan, task = found[0]
+        paths, tasks = task["files"], len(plan["tasks"])
+    elif "--paths" in opts:
+        paths = split_list(opts["--paths"])
+    else:
+        diff = changed_files(root, opts.get("--base"))
+        if diff is None:
+            print("not a git repository: pass --paths a,b or --task <id>")
+            return 2
+        paths, added, lines = diff
+    tier, why = triage(paths, added, lines, phase, opts.get("--mode"), tasks, default)
+    print(f"Tier: {tier}\nReviewers: {REVIEWERS[tier]}\nFiles: {len(paths)}" + (f", changed lines: {lines}" if lines is not None else ""))
+    print("Why:\n" + "\n".join(f"- {w}" for w in why) if why else "Why:\n- docs, tests, copy or styles only, and small")
+    return 0
 
 
 # ---------- commands ----------
@@ -339,6 +510,9 @@ def cmd_report(root):
 
 # ---------- doctor ----------
 
+# The sections of templates/state.md (kit.py check keeps the two in step). New versions only ever add sections.
+STATE_SECTIONS = ("Product", "Active triggers", "Phase", "Stack", "Check commands", "Waivers", "Recent decisions",
+                  "Next actions", "Lessons")
 INSTRUCTION_GLOBS = ["CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "GEMINI.md", ".github/copilot-instructions.md",
                      ".github/instructions/*.md", ".cursor/rules/*.md*", ".claude/rules/*.md", ".agents/rules/*.md"]
 DOC_EXTS = {"md", "mdc", "py", "ts", "tsx", "js", "jsx", "mjs", "cjs", "json", "yaml", "yml", "toml", "sql", "sh",
@@ -370,6 +544,13 @@ def doctor(project, quiet=False):
         lines = text.count("\n") + 1
         if lines > 200:
             notes.append(f"{rel}: {lines} lines. Long instruction files cost tokens on every request; keep under 200.")
+    state = root / ".averforge" / "state.md"
+    if state.exists():
+        have = set(re.findall(r"(?m)^##[ 	]+(.+?)\s*$", read(state)))
+        missing = [s for s in STATE_SECTIONS if s not in have]
+        if missing:
+            notes.append(f".averforge/state.md has no {', '.join('## ' + s for s in missing)} section(s), which this "
+                         "version of averforge uses. Add them from the skill's templates/state.md; nothing else changes.")
     names = {f.name for f in files if f.parent == root}
     if {"CLAUDE.md", "AGENTS.md"} <= names and "@AGENTS.md" not in read(root / "CLAUDE.md"):
         notes.append("CLAUDE.md and AGENTS.md both exist and CLAUDE.md doesn't import AGENTS.md. "
@@ -386,10 +567,13 @@ def doctor(project, quiet=False):
 
 
 def main(argv):
-    if not argv or argv[0] not in {"evidence", "verify", "plan-check", "status", "report", "doctor"}:
+    if not argv or argv[0] not in {"evidence", "verify", "plan-check", "status", "report", "doctor", "triage"}:
         print(__doc__)
         return 2
-    cmd, rest = argv[0], [a for a in argv[1:] if not a.startswith("--")]
+    valued = {"--paths", "--task", "--plan", "--base", "--mode"}
+    opts = {a: argv[i + 1] for i, a in enumerate(argv[:-1]) if a in valued}
+    cmd = argv[0]
+    rest = [a for i, a in enumerate(argv[1:], 1) if not a.startswith("--") and argv[i - 1] not in valued]
     root = Path(rest[0] if rest else ".").resolve()
     if not root.is_dir():
         print(f"not a folder: {root}")
@@ -404,6 +588,8 @@ def main(argv):
         return cmd_status(root)
     if cmd == "report":
         return cmd_report(root)
+    if cmd == "triage":
+        return cmd_triage(root, opts)
     return 1 if doctor(root) else 0
 
 
