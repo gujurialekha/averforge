@@ -2,6 +2,13 @@
 
 Keep this under 80 lines. The averforge skill reads it at the start of every run and updates it at the end.
 
+## Handoff
+Read this first. Overwritten at the end of every session, never appended; eight lines at most.
+- Last task:
+- Where it stands:
+- Next step:
+- Waiting on the user:
+
 ## Product
 - One-line description:
 - Customers: B2C | SMB B2B | enterprise
@@ -45,6 +52,12 @@ Confirmed by the user. The build skill runs only these to verify work. One comma
 - Type-check:
 - Build:
 - Security scan:
+
+## Run
+How to start the app for browser checks. Browser tools may open only local URLs and the ones listed here; the risk gate asks before any other.
+- Start:
+- Local URL:
+- Staging URL:
 
 ## Waivers
 Each waiver needs the user's confirmation, an owner and a review date.

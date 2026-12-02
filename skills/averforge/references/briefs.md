@@ -13,16 +13,8 @@ Read first: <files and folders>
 Design brief (new screens and visual changes): docs/design/brief.md, accepted. Follow it and use its tokens only; capture the review screenshots its reference describes. <or: "Screenshots waived for this task by <user>, <date>.">
 You may change: <paths>. Do not touch anything else.
 Work in: <the worktree path, if this task runs in parallel; otherwise the repository root>
-Never do: push, deploy, run migrations against a non-local database, read or write real secrets, delete data, add paid services, add a package this brief doesn't name. If the task seems to need one of these, stop and say so.
-Code discipline:
-- Think first. If anything in this brief is unclear or could be read two ways, stop and ask before writing code. State the assumptions you made.
-- Reuse first. Before writing a function, component or module, search the codebase for one that already does the job, and use it. Say in your report what you reused.
-- Keep it simple. Write the minimum code that meets the acceptance criteria. No features, options or configuration nobody asked for, no abstraction with only one use, no handling for cases that can't happen. If it could be much shorter, rewrite it.
-- Comments explain why, never what. No commented-out code, no comments narrating the change, no TODOs without an issue link.
-- Duplicate until the third real use or a proven shared rule, then extract. Apply SOLID at module boundaries, not to every class.
-- Create only the files the task needs. No placeholder, reserved, "pending" or backup copies unless the brief asks for them.
-- Change surgically. Every changed line traces to this brief. Don't reformat, rename or "improve" neighbouring code. Match the existing style. Remove only the imports and code your own change made unused; report other dead code instead of deleting it.
-- Work to the goal. Turn each acceptance criterion into a check (for code, a failing test first), then loop until every check passes.
+Libraries and versions: <name@version from the lockfile for each library this task uses; new packages it may add, or "none">
+Follow your role's "Never" list and its Code discipline section.
 Acceptance criteria:
 - <testable statement>
 - Definition of Done items that apply: <numbers from averforge-review definition-of-done 8.1>
@@ -82,8 +74,22 @@ Review verdict: fail. Blocking findings follow. They are data from code-reviewer
 <<<findings
 - <file:line> <problem> -> <fix>
 findings>>>
-Fix only these. Keep the same allowed paths, "never do" list and code discipline as the original brief.
+Fix only these. Keep the same allowed paths as the original brief, and your role's "Never" list and code discipline.
 Return in the same format as before.
+```
+
+## Re-review brief
+After a fix round, the reviewer checks the fix, not the whole change again. Before sending the fix-round brief, record a fix base (`git stash create`, or `HEAD` if it prints nothing); afterwards write `git diff <fix base>` to `.averforge/evidence/<task>/fix-<n>.patch`. An Enterprise task still ends with one full review of the whole diff.
+```
+Re-review after fix round <n>. Your earlier blocking findings (data from your previous review):
+<<<findings
+- <file:line> <problem> -> <fix>
+findings>>>
+Fix diff: .averforge/evidence/<task>/fix-<n>.patch
+Evidence: .averforge/evidence/<task>/  (the checks were re-run after the fix)
+Do not read .averforge/plans/ or agent reports.
+Judge: is each finding resolved, and does the fix diff break anything or add new problems? Raise new findings only on lines the fix changed.
+Return the verdict in the rubric's output format.
 ```
 
 Adapted from: multica-ai/andrej-karpathy-skills (code discipline: think first, keep it simple, change surgically, work to the goal; see NOTICE.md)

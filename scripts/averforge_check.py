@@ -511,8 +511,8 @@ def cmd_report(root):
 # ---------- doctor ----------
 
 # The sections of templates/state.md (kit.py check keeps the two in step). New versions only ever add sections.
-STATE_SECTIONS = ("Product", "Active triggers", "Phase", "Stack", "Check commands", "Waivers", "Recent decisions",
-                  "Next actions", "Lessons")
+STATE_SECTIONS = ("Handoff", "Product", "Active triggers", "Phase", "Stack", "Check commands", "Run", "Waivers",
+                  "Recent decisions", "Next actions", "Lessons")
 INSTRUCTION_GLOBS = ["CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "GEMINI.md", ".github/copilot-instructions.md",
                      ".github/instructions/*.md", ".cursor/rules/*.md*", ".claude/rules/*.md", ".agents/rules/*.md"]
 DOC_EXTS = {"md", "mdc", "py", "ts", "tsx", "js", "jsx", "mjs", "cjs", "json", "yaml", "yml", "toml", "sql", "sh",

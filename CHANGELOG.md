@@ -2,6 +2,28 @@
 
 All notable changes to Averforge. Versions follow [Semantic Versioning](https://semver.org/). Every plugin manifest carries the same version; `scripts/kit.py check` fails if they differ.
 
+## Unreleased (planned 1.3.0)
+
+### Smaller, cheaper runs
+- **The coordinator's instructions are about a third smaller:** `SKILL.md` went from 23,118 to under 16,000 bytes and 157 lines. Mode details moved to `references/modes.md`, plan rules and parallel builders to `references/planning.md`, and handoff, lessons, proposals and evidence hygiene to `references/memory.md`. `budgets.md` no longer has to be read before every plan.
+- **Code discipline lives in each builder role,** copied by `kit.py build` from one file (`references/code-discipline.md`), so the coordinator no longer pastes it into every brief. The never-do list lives in the roles and rule 1 only.
+- **Fix rounds re-review only the fix:** a new re-review brief gives the reviewer the fix diff and its earlier findings. An Enterprise task still ends with one full review.
+- **`## Handoff` in `state.md`:** eight lines, overwritten at the end of every session and read first by the next one.
+
+### Workflow
+- **`refactor` mode** for behaviour-preserving work, upgrades and dead-code removal: characterisation tests first, existing tests unchanged, small steps, one major version at a time.
+- **Change requests** after a plan is approved: update the PRD, reopen affected tasks, re-run `plan-check`, and re-approve if the scope grew.
+- **Blocked tasks** end with a list of the files they changed since Base, and an offer to keep, stash or restore exactly those.
+- **Test integrity:** review rubric check 8 now blocks deleting, skipping or loosening an existing test unless the brief allows it.
+- **Version-first library docs:** builders check the installed version (lockfile, then the package's own docs) before using a library feature, and briefs name the versions.
+- **`## Run` in `state.md`:** the start command and the local and staging URLs. End-to-end tests start the app through Playwright's `webServer`; browser tools open only local URLs and the ones listed there.
+- **Evidence hygiene:** raw output and screenshots go under `raw/` and `browser/`, which bootstrap's `.averforge/.gitignore` keeps out of git; secrets and personal data are removed before saving.
+
+### Upgrading
+- Add `## Handoff` (top) and `## Run` (after `## Check commands`) to `.averforge/state.md` from the template; `doctor` lists them until you do.
+- Add `.averforge/.gitignore` with `evidence/*/raw/` and `evidence/*/browser/` if you don't want raw logs committed.
+- Old plans and evidence stay valid.
+
 ## Unreleased (planned 1.2.0)
 
 ### Tiers

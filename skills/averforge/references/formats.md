@@ -45,7 +45,7 @@ Dirty: notes.txt, src/scratch.py
 ```
 
 Rules:
-- Written as UTF-8 by the coordinator just before delegating a task in the main working tree; deleted when the task leaves verification. In Claude Code agents can't write it, because the gate knows which agent is calling. Other tools don't say, so there the freeze relies on the coordinator.
+- Written as UTF-8 by the coordinator just before delegating a task in the main working tree, with `Expires` about two hours ahead; deleted when the task leaves verification. One task at a time. In Claude Code agents can't write it, because the gate knows which agent is calling. Other tools don't say, so there the freeze relies on the coordinator.
 - While `Expires` (ISO 8601, with `Z` or an offset) is in the future, the risk gate asks before any edit inside the project that falls outside the task's **Files**. Edits under `.averforge/` are always allowed. The gate finds the project from the session's folder upwards, so `cd` into a subfolder doesn't turn it off.
 - If the marker, the plan or the task row can't be read, the gate asks on every edit (fail closed). An expired marker is ignored.
 - **Base** is what the task's diff is measured against: the output of `git stash create` (a snapshot of the working tree that changes nothing), or `HEAD` when that prints nothing because the tree is clean. **Dirty** lists the files `git status --porcelain` showed before the task began, or `none`. Step 5 diffs against Base and leaves Dirty files out, so the user's own uncommitted work never reaches the evidence or the reviewer.

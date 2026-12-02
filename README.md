@@ -131,12 +131,13 @@ Install in only one way per project. Two installs load the skills twice.
 |---|---|
 | `<idea>` | Start a new product: discovery, decisions, a walking skeleton |
 | `<feature or bug>` | Plan, build, verify and review a change |
+| `refactor <what>` | Change code without changing behaviour: tests pin today's behaviour first, existing tests stay as they are, small steps. Also for upgrades, one major version at a time |
 | `status` | Show the phase, checklist progress and next steps |
 | `assess` | Map an existing codebase to the checklist before changing anything |
 | `launch` | Work through the pre-launch checklist |
 | `finish` | Close out a branch: run the checks, list what changed, write a pull-request description from the evidence and offer a commit. Never pushes |
 
-The skill creates `.averforge/`, which holds the project state, the checklist, plans and evidence. Your application code lives alongside it. Every task leaves `.averforge/evidence/<task>/summary.md`: the acceptance criteria it covers, each check with its exit code, and the reviewers' verdicts. A person or a CI check can read it at a glance.
+The skill creates `.averforge/`, which holds the project state, the checklist, plans and evidence. `## Handoff` in `.averforge/state.md` tells the next session where things stand, so you can start each task in a fresh session. Raw logs and screenshots stay out of git (`.averforge/.gitignore`); the summaries are committed. Your application code lives alongside it. Every task leaves `.averforge/evidence/<task>/summary.md`: the acceptance criteria it covers, each check with its exit code, and the reviewers' verdicts. A person or a CI check can read it at a glance.
 
 In Claude Code the roles run as the plugin's agents. In other tools, `averforge` runs them from the role files in `skills/averforge/references/roles/`. It uses subagents where your tool has them; otherwise it plays each role in turn and runs every review in a fresh context.
 

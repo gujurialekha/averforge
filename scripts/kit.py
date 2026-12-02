@@ -40,6 +40,11 @@ AGENT_PLUGINS_KEYS = {"$schema", "name", "version", "description", "author", "ho
 ANTIGRAVITY_KEYS = {"$schema", "name", "displayName", "description", "version", "disabled", "logo",
                     "suggestedPrompts", "skills", "author", "homepage", "repository", "license", "keywords",
                     "extensions"}
+DISCIPLINE = SKILLS / "averforge" / "references" / "code-discipline.md"
+DISCIPLINE_START = ("<!-- code-discipline: copied from skills/averforge/references/code-discipline.md "
+                    "by scripts/kit.py build; edit it there -->")
+DISCIPLINE_END = "<!-- /code-discipline -->"
+BUILDERS = {"backend-engineer", "frontend-engineer", "qa-engineer", "devops-engineer", "sre-engineer"}
 EVALS = ROOT / "evals"
 FIXTURE = EVALS / "_fixtures" / "shopkit" / "generate.py"
 GUARDRAILS = ROOT / "guardrails"
@@ -186,9 +191,18 @@ def expected_files():
         t += f"| {i} | {c[4]} | {c[2]} | {c[3]} | {c[1]} | {c[5]} | {owner(i)} | todo | | |\n"
     out[SKILLS / BUILD / "templates" / "checklist.md"] = t
 
+    # Builder roles carry the code-discipline block, copied from one file, so briefs don't paste it every time.
+    agent_text = {f: read(f) for f in sorted(AGENTS.glob("*.md"))}
+    for f, text in agent_text.items():
+        if f.stem in BUILDERS and DISCIPLINE_START in text and DISCIPLINE_END in text:
+            head, rest = text.split(DISCIPLINE_START, 1)
+            block = f"{DISCIPLINE_START}\n{read(DISCIPLINE).strip()}\n{DISCIPLINE_END}"
+            agent_text[f] = head + block + rest.split(DISCIPLINE_END, 1)[1]
+            out[f] = agent_text[f]
+
     # Role files, so tools without the averforge plugin's agents can run each role from the build skill.
     for f in sorted(AGENTS.glob("*.md")):
-        meta, body = frontmatter(f)
+        meta, body = frontmatter(f, agent_text[f])
         tools = as_list(meta.get("tools", []))
         if f.stem in REVIEWERS:
             limits = "Read-only. Never edit files, run commands or use the web."
@@ -221,8 +235,8 @@ def expected_files():
 
 # ---------- frontmatter ----------
 
-def frontmatter(path):
-    text = read(path)
+def frontmatter(path, text=None):
+    text = read(path) if text is None else text
     if not text.startswith("---\n"):
         return None, text
     end = text.index("\n---", 4)
@@ -466,6 +480,12 @@ def check():
             s = re.search(r"scaffold_script:\s*(\S+)", read(case))
             if s and not (d / s.group(1)).exists():
                 err(f"{rel}: scaffold script {s.group(1)} is missing")
+
+    # Every builder role carries the code-discipline block.
+    for name in sorted(BUILDERS):
+        text = read(AGENTS / f"{name}.md")
+        if DISCIPLINE_START not in text or DISCIPLINE_END not in text:
+            err(f"claude/agents/{name}.md: no code-discipline markers (copy them from another builder role)")
 
     # The checker's list of state.md sections matches the template, so `doctor` can tell a 1.x project what's missing.
     template = re.findall(r"(?m)^##[ 	]+(.+?)\s*$", read(SKILLS / BUILD / "templates" / "state.md"))

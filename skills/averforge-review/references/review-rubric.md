@@ -17,7 +17,7 @@ A claim with no evidence counts as not done. "Tests pass" with no test output in
 5. **Retries and side effects.** Retried operations are idempotent and outbound calls have timeouts (API-05, API-09). Webhook handlers verify signatures and dedupe (INT-03).
 6. **Data changes.** Migrations follow expand/contract and the deploy can be rolled back (DATA-02, DEP-04).
 7. **Secrets and data.** No secret is in code, config, logs or test fixtures (SEC-03, OBS-02). No real personal data is in tests (TEST-10).
-8. **Tests.** New behaviour has tests that fail without the change, and the evidence shows them passing.
+8. **Tests.** New behaviour has tests that fail without the change, and the evidence shows them passing. Blocking: the diff deletes, skips (`skip`, `xit`, `@pytest.mark.skip`, `t.Skip`), or loosens (weaker assertions, wider tolerances, longer timeouts to hide a failure) an existing test, unless the brief explicitly allows it.
 9. **Supply chain.** New dependencies are needed, maintained, licence-compatible and pinned (STACK-03, CICD-08).
 10. **Simplicity.** No speculative features, options or configuration, no abstraction with only one use, and no handling for cases that can't happen. Code clearly several times longer than the task needs is a fail; name the simpler version in the fix. Don't raise findings that only ask for more abstraction: duplication is fine until the third real use. But a new function, component or module that duplicates one already in the codebase is a fail; name the existing one in the fix. So are placeholder or reserved files the task didn't need.
 
