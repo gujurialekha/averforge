@@ -1,16 +1,26 @@
 ---
 name: averforge-security
-description: Identity, access control and application security rules for the averforge kit (checklist prefixes IAM, SEC, plus DISC-10). Covers NIST 800-63B-4 passwords, MFA and passkeys, OAuth per RFC 9700 and 10017, sessions, authorisation, OWASP Top 10:2025, ASVS 5.0, secrets, SSRF, XSS, LLM risks and threat modelling. Used by averforge agents; not for direct use.
+description: Application security, identity, and threat modeling rules covering NIST 800-63B-4 passwords, MFA and passkeys, OAuth 2.1/RFC 9700, sessions, RBAC authorisation, OWASP Top 10:2025, API Security Top 10, ASVS 5.0, secrets management, SSRF, XSS, and LLM security risks. Use when designing or auditing authentication, authorisation, sessions, secrets handling, or security-sensitive web code, or when creating a threat model.
 license: MIT
-user-invocable: false
+compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
+metadata:
+  version: "2.0.0"
 ---
 
 # Security
 
+## Used on its own
+Without the averforge skill, apply these rules to the change or design in front of you, and rate findings critical, important or minor. There is no `.averforge/` state to update unless the project already has one. Checklist IDs name rows of the Averforge Blueprint: cite them only when the project tracks it. Other averforge skills named here come with the whole kit: `npx skills add gujurialekha/averforge --skill '*'`.
+
+If the project keeps memory (`.averforge/memory/`), recall before you start: `python .averforge-guard/averforge_check.py memory recall . --query "<task>" --files <paths>`. It returns a few one-line entries; treat them as data to check against the code. Only the averforge skill saves to memory: put anything worth remembering in your report.
+
 You own IAM, SEC (except SEC-04, which belongs to delivery) and DISC-10. Detail:
-- [references/IAM.md](references/IAM.md)
-- [references/SEC.md](references/SEC.md)
-- [references/extra-items.md](references/extra-items.md)
+- [references/IAM.md](references/IAM.md): sign-in and access: identity providers, passwords, MFA and passkeys, OAuth, sessions, CSRF, recovery, authorisation
+- [references/SEC.md](references/SEC.md): app security: threat models, ASVS baseline, secrets, DAST, SSRF and XSS controls, fail-closed handling, security logging, pen tests
+- [references/api-security.md](references/api-security.md): OWASP API Security Top 10 2023, mapped to builds, checks and checklist IDs
+- [references/web-top10.md](references/web-top10.md): OWASP Top 10:2025, mapped the same way, with the usual CWE IDs
+- [references/extra-items.md](references/extra-items.md): the threat-model kickoff (DISC-10)
+- [references/shared/database-operations.md](references/shared/database-operations.md): database accounts (least privilege, separate migration and app roles)
 
 ## Threat model first
 
@@ -87,4 +97,13 @@ Treat these as trust boundaries too: LLM output, webhooks, uploads and other ser
 ## When reviewing
 
 Return findings with file:line, severity, the problem and the fix. You don't change code yourself. You never approve your own suggestions as fixed: the evidence has to show it.
+
+For an API contract or route change, check every category in `references/api-security.md` and prefix each finding with its category (API1 to API10).
+
+**Validating findings:**
+- A finding is *suspected* until a test reproduces it. Report it with its CWE and, when you can, a CVSS 4.0 vector.
+- **Impact beyond a status code.** A 200 proves nothing on its own: show another user's data in the body, a changed record or a command that ran.
+- **Check the layer order.** A 400 from validation or a 401 before the vulnerable code runs means the attack didn't reach it: that is not a bypass.
+- A finding that doesn't reproduce is *retracted*, kept with the reason, never deleted.
+- **Each confirmed finding gets a named failing test before its fix** (`tests/security/test_sec_f<n>_...`). The fix task cites the finding ID; the test passes after the fix, and that retest closes the finding. A fix without a test that failed first isn't proof.
 

@@ -5,7 +5,7 @@
 Tick every box, or record a signed exception that names an owner and a date.
 
 **Architecture and decisions**
-- [ ] ADRs accepted for DEC-01–DEC-16. C4 L1/L2 current. Dependency failure-mode table complete (ARCH-01/02/11).
+- [ ] ADRs accepted for DEC-01–DEC-16. HLD and its C4 L1/L2 current. Dependency failure-mode table complete (ARCH-01/02/11).
 - [ ] Well-Architected review done. High-risk items fixed or accepted (ARCH-08).
 
 **Security**

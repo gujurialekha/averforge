@@ -1,0 +1,52 @@
+# Averforge
+
+> Open-source AI software engineering kit and Claude Code plugin that plans, builds, tests, reviews, secures, deploys, and operates web and full-stack SaaS apps with safety hooks and evidence verification.
+
+- Website: https://gujurialekha.github.io/averforge/
+- Repository: https://github.com/gujurialekha/averforge
+- Licence: MIT (https://github.com/gujurialekha/averforge/blob/main/LICENSE)
+- Version: 2.0.0
+
+## Core architecture
+
+Averforge turns an AI coding agent into a coordinated multi-agent engineering team backed by a 241-item engineering blueprint (`averforge-blueprint.md`) across 25 domains:
+
+1. **Entry skill (`/averforge`):** Coordinates discovery, versioned planning (`averforge-plan/2` with SHA-256 fingerprint), task freezes, specialist delegation, independent review, and evidence verification. Explicit invocation only (`disable-model-invocation: true`).
+2. **Ten specialist roles (`adapters/roles/`):** Seven builders (`product-analyst`, `architect`, `backend-engineer`, `frontend-engineer`, `qa-engineer`, `devops-engineer`, `sre-engineer`) and three blind read-only reviewers (`code-reviewer`, `security-reviewer`, `design-reviewer`).
+3. **Deterministic checker (`scripts/averforge_check.py`):** Validates `plan-check`, `triage`, `adr-check`, `evidence`, `verify`, `trace`, `report`, `ui-lint`, `tokens-check`, `security-check`, `debt`, `deps`, `doctor`, and built-in `memory`.
+4. **Fail-closed safety hook (`hooks/risk_gate.py`):** Asks or blocks before pushes, deploys, deletes, `.env`/secret reads, unapproved packages, and out-of-scope network calls. Agents never commit without explicit user consent and never push or deploy.
+
+## Eleven Agent Skills (`skills/`)
+
+- `averforge`: https://github.com/gujurialekha/averforge/tree/main/skills/averforge — Orchestrator for full-stack and SaaS workflows.
+- `averforge-plan`: https://github.com/gujurialekha/averforge/tree/main/skills/averforge-plan — Product discovery, PRDs (`AC-*`), NFR scenarios, regulatory screen.
+- `averforge-design`: https://github.com/gujurialekha/averforge/tree/main/skills/averforge-design — Architecture, ADRs, C4 diagrams, stack and database selection.
+- `averforge-frontend`: https://github.com/gujurialekha/averforge/tree/main/skills/averforge-frontend — Static/SSR/CSR UI, WCAG 2.2 AA, Core Web Vitals, design briefs, CSP, `ui-lint`.
+- `averforge-backend`: https://github.com/gujurialekha/averforge/tree/main/skills/averforge-backend — REST APIs, SQL schemas, migrations, multi-tenancy, billing, integrations.
+- `averforge-security`: https://github.com/gujurialekha/averforge/tree/main/skills/averforge-security — Auth/OAuth/MFA, OWASP Top 10:2025, API Security Top 10, ASVS 5.0, threat modeling.
+- `averforge-compliance`: https://github.com/gujurialekha/averforge/tree/main/skills/averforge-compliance — GDPR, UK GDPR, India DPDP, CCPA, RoPA, DSAR, EU AI Act and CRA triggers (not legal advice).
+- `averforge-testing`: https://github.com/gujurialekha/averforge/tree/main/skills/averforge-testing — Test-first TDD (`Red:`/`Green:`), isolation/contract tests, Playwright E2E, load testing.
+- `averforge-deploy`: https://github.com/gujurialekha/averforge/tree/main/skills/averforge-deploy — CI/CD, Docker, Terraform/IaC, rollbacks, branch protection, cloud cost guardrails.
+- `averforge-operate`: https://github.com/gujurialekha/averforge/tree/main/skills/averforge-operate — SLOs, logs/metrics/traces, backups/DR, launch readiness, runbooks, incidents.
+- `averforge-review`: https://github.com/gujurialekha/averforge/tree/main/skills/averforge-review — Independent code review rubric, design scorecard, Definition of Done.
+
+## Install
+
+- Claude Code (verified live): `/plugin marketplace add gujurialekha/averforge` then `/plugin install averforge@averforge`
+- Codex: `codex plugin marketplace add gujurialekha/averforge@v2.0.0`
+- Antigravity: `agy plugin install https://github.com/gujurialekha/averforge`
+- Other `SKILL.md` tools: `npx skills add gujurialekha/averforge@v2.0.0 --skill '*'`
+- Guardrails and CI gate: `python scripts/kit.py guard <tool> <project>`
+
+## Key documentation
+
+- README: https://github.com/gujurialekha/averforge#readme
+- Blueprint (241 items across 25 areas): https://github.com/gujurialekha/averforge/blob/main/averforge-blueprint.md
+- Security policy: https://github.com/gujurialekha/averforge/blob/main/SECURITY.md
+- Changelog: https://github.com/gujurialekha/averforge/blob/main/CHANGELOG.md
+
+## Verified limits
+
+- Only Claude Code is verified live; other tool integrations are built from official documentation.
+- `hooks/risk_gate.py` is a safety net, not a sandbox; keep OS sandboxing enabled.
+- Reviews are model judgement against a rubric; deterministic checks (`evidence`, `verify`) re-run recorded commands.

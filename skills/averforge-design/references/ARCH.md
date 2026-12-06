@@ -12,7 +12,7 @@
 | ARCH-06 | Transactional outbox for DB write plus event publish. Idempotent consumers | S: any async publish | MVP | P2 | ARCH-05 | 66, 79 |
 | ARCH-07 | Sagas with compensating actions for cross-service workflows | S: distributed workflow | ENT | P2 | ARCH-05 | 36 |
 | ARCH-08 | Well-Architected self-review against the common pillars (operational excellence, security, reliability, performance, cost, sustainability). Lightweight for MVP | M | MVP | P3 | ARCH-01 | 12, 13, 33 |
-| ARCH-09 | Architecture fitness functions in CI (dependency and module rules) | O | ENT | P2 | ARCH-03 | 11 |
+| ARCH-09 | Architecture fitness functions in CI (dependency and module rules). Import cycles (`deps`) count | S: two or more modules | MVP | P2 | ARCH-03 | 11 |
 | ARCH-10 | Cell or deployment-stamp architecture for blast-radius containment | S: large scale / isolation tier | ENT | P6 | ARCH-04 | 75, 190 |
 | ARCH-11 | Dependency failure-mode analysis: timeouts, single-layer retries, circuit breakers, degraded modes | M | MVP | P1 | ARCH-01 | 68, 188 |
 

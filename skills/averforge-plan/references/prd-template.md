@@ -44,6 +44,12 @@ Priority: must / should / could. If everything is "must", nothing is.
 | AC-001 | | | must |
 Non-goals:
 
+### Screens (products with a UI)
+One row per screen the requirements need. This is the inventory, not the design: layout and look come later, in the design brief.
+| Screen | User | Primary task | Entry and exit | Key content | States | Satisfies |
+|---|---|---|---|---|---|---|
+| <name> | <who> | <the one thing they come to do> | <from where, to where> | <what must be on it> | <empty, error, loading, denied, ...> | AC-001 |
+
 ## 9. Non-functional requirements (DISC-04)
 | ID | Scenario: source, stimulus, artefact, environment, response, measure |
 |---|---|

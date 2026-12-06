@@ -1,0 +1,11 @@
+{
+  "_source": "From docs: OpenCode PermissionEvaluation (opencode.ai/docs/build/plugins/server, Permissions) and the shell action (opencode.ai/docs/tools), read 2026-12-03",
+  "_basis": "the object adapters/opencode/.opencode/plugins/averforge-guard.js sends",
+  "_expect": "pass",
+  "event": {
+    "action": "shell",
+    "resources": ["npm test"],
+    "agent": "build",
+    "cwd": "/workspace/project"
+  }
+}

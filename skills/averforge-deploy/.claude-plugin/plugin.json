@@ -1,0 +1,19 @@
+{
+  "name": "averforge-deploy",
+  "version": "2.0.0",
+  "description": "DevOps, CI/CD, container, infrastructure as code, cloud, and deployment rules covering GitHub Actions and GitLab CI pipelines, Dockerfiles, Terraform/IaC, blue/green and rollback strategies, branch protection, cloud networking, SAST/SCA scanning, and FinOps cost guardrails. Use when setting up or reviewing a CI/CD pipeline, container image, Terraform/IaC config, production deployment or rollback strategy, branch rules, or cloud cost controls.",
+  "author": {
+    "name": "Gujuri Alekha",
+    "url": "https://github.com/gujurialekha"
+  },
+  "license": "MIT",
+  "homepage": "https://gujurialekha.github.io/averforge/",
+  "repository": "https://github.com/gujurialekha/averforge",
+  "icon": "./assets/logo.png",
+  "dependencies": [
+    {
+      "name": "averforge-guard",
+      "version": "^2.0.0"
+    }
+  ]
+}

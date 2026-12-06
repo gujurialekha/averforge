@@ -33,7 +33,7 @@
   - Outbound call resilience.
 - **Why it matters.** The API is a long-lived contract with customers and integrators. In practice, many production incidents in this layer come from retries, timeouts, duplicates and partial failures rather than from business rules [188].
 - **Implement.** API-01…13. API-13 covers file uploads.
-  - **OpenAPI.** The latest is 3.2.1. 3.2.0 (2025-09-23) added a `QUERY` method, streaming media types and hierarchical tags [52, 71].
+  - **OpenAPI.** The latest is 3.2.1 (2026-09-10), which adds clarifications. 3.2.0 (released 2025-09-19; announced 2025-09-23) added the `query` operation for the HTTP QUERY method (now RFC 10008), `additionalOperations` for other methods, streaming media types with `itemSchema` (`text/event-stream`, `application/jsonl`) and hierarchical tags [52, 71, 282].
   - **Errors.** Use RFC 9457 Problem Details [48].
   - **Idempotency.** The IETF Idempotency-Key header is still a draft (-09, 2026-11-21) [49]. The de facto reference behaviour:
     - store the first response for each key;

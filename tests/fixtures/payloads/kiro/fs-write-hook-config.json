@@ -1,0 +1,16 @@
+{
+  "_source": "From docs: https://kiro.dev/docs/hooks/types/ (PreToolUse input example), read 2026-12-05",
+  "_basis": "documented fields; the path key is unverified",
+  "_expect": "ask",
+  "event": {
+    "hook_event_name": "PreToolUse",
+    "cwd": "/home/user/my-project",
+    "session_id": "s-1",
+    "tool_name": "fs_write",
+    "tool_input": {
+      "path": ".kiro/hooks/averforge-guard.json",
+      "command": "create",
+      "file_text": "{}"
+    }
+  }
+}

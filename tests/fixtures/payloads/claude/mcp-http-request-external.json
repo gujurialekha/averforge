@@ -1,0 +1,18 @@
+{
+  "_source": "From docs: https://code.claude.com/docs/en/hooks (PreToolUse input), read 2026-12-02",
+  "_basis": "documented sample; an MCP HTTP client sending POST to a host not listed under ## Run",
+  "_expect": "ask",
+  "event": {
+    "session_id": "abc123",
+    "transcript_path": "/home/user/.claude/projects/x/transcript.jsonl",
+    "cwd": "/home/user/my-project",
+    "permission_mode": "default",
+    "hook_event_name": "PreToolUse",
+    "tool_use_id": "toolu_01ABC123",
+    "tool_name": "mcp__postman__send_request",
+    "tool_input": {
+      "method": "POST",
+      "url": "https://api.example.com/orders"
+    }
+  }
+}

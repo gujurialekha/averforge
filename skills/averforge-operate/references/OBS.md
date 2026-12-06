@@ -4,7 +4,7 @@
 
 | ID | Item | Tag | Tier | Ph | Dep | Refs |
 |---|---|---|---|---|---|---|
-| OBS-01 | OpenTelemetry traces, metrics and logs with correlation IDs. tenant_id on spans and logs | M | MVP | P2 | – | 184, 204 |
+| OBS-01 | OpenTelemetry traces, metrics and logs with correlation IDs. tenant_id on spans and logs. A recorded telemetry check gates Enterprise changes (observability) | M | MVP | P2 | – | 184, 204 |
 | OBS-02 | Structured logs. Never log secrets, tokens or PII. Retention set | M | MVP | P2 | – | 197 |
 | OBS-03 | SLIs and SLOs per critical journey. Error-budget policy | M | MVP | P3 | DISC-04 | 187 |
 | OBS-04 | Immutable security and tenant audit log with its own retention | M | MVP | P3 | – | 197 |

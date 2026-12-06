@@ -1,0 +1,19 @@
+{
+  "_source": "From docs: https://docs.trae.ai/ide/hook-configuration-reference (PreToolUse input), read 2026-12-05",
+  "_basis": "documented fields; the doc example reads tool_input.command",
+  "_expect": "ask",
+  "event": {
+    "session_id": "s-1",
+    "cwd": "/home/user/my-project",
+    "hook_event_name": "PreToolUse",
+    "workspace_roots": [
+      "/home/user/my-project"
+    ],
+    "tool_use_id": "call_1",
+    "tool_name": "RunCommand",
+    "llm_tool_name": "RunCommand",
+    "tool_input": {
+      "command": "npm publish"
+    }
+  }
+}

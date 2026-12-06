@@ -6,7 +6,7 @@ Status: todo, doing, done, n/a (give a reason), waived (owner and date in state.
 |---|---|---|---|---|---|---|---|---|---|
 | DISC-01 | P0 | M | MVP | Problem statement, target segment, outcome metrics (one north-star plus guardrail metrics) | – | averforge-plan | todo | | |
 | DISC-02 | P0 | M | MVP | Four-risk assessment per major feature (value, usability, feasibility, viability). Test the riskiest assumption first | DISC-01 | averforge-plan | todo | | |
-| DISC-03 | P0 | M | MVP | Functional requirements as user stories or jobs with acceptance criteria. Explicit non-goals | DISC-01 | averforge-plan | todo | | |
+| DISC-03 | P0 | M | MVP | Functional requirements as user stories or jobs with acceptance criteria. Explicit non-goals. A domain glossary and business rules with IDs (BR-001) once the domain has terms or rules worth fixing | DISC-01 | averforge-plan | todo | | |
 | DISC-04 | P0 | M | MVP | NFRs as measurable quality-attribute scenarios: availability SLO, p95/p99 latency, RPO/RTO, throughput, data residency, accessibility level, browser support, retention. Checked against ISO/IEC 25010:2023 | DISC-01 | averforge-plan | todo | | |
 | DISC-05 | P0 | M | MVP | Customer model: B2C, SMB B2B or enterprise. Drives SSO, audit, DPA, residency and tenancy needs | DISC-01 | averforge-plan | todo | | |
 | DISC-06 | P0 | M | MVP | Regulatory scoping screen: personal data, EU/UK/India/California users, consumer-facing, payments, PHI, AI features, products with a cloud back-end | DISC-05 | averforge-plan | todo | | |
@@ -23,7 +23,7 @@ Status: todo, doing, done, n/a (give a reason), waived (owner and date in state.
 | ARCH-06 | P2 | S: any async publish | MVP | Transactional outbox for DB write plus event publish. Idempotent consumers | ARCH-05 | averforge-design | todo | | |
 | ARCH-07 | P2 | S: distributed workflow | ENT | Sagas with compensating actions for cross-service workflows | ARCH-05 | averforge-design | todo | | |
 | ARCH-08 | P3 | M | MVP | Well-Architected self-review against the common pillars (operational excellence, security, reliability, performance, cost, sustainability). Lightweight for MVP | ARCH-01 | averforge-design | todo | | |
-| ARCH-09 | P2 | O | ENT | Architecture fitness functions in CI (dependency and module rules) | ARCH-03 | averforge-design | todo | | |
+| ARCH-09 | P2 | S: two or more modules | MVP | Architecture fitness functions in CI (dependency and module rules). Import cycles (`deps`) count | ARCH-03 | averforge-design | todo | | |
 | ARCH-10 | P6 | S: large scale / isolation tier | ENT | Cell or deployment-stamp architecture for blast-radius containment | ARCH-04 | averforge-design | todo | | |
 | ARCH-11 | P1 | M | MVP | Dependency failure-mode analysis: timeouts, single-layer retries, circuit breakers, degraded modes | ARCH-01 | averforge-design | todo | | |
 | STACK-01 | P1 | M | MVP | Weighted evaluation matrix: team skill, hiring, ecosystem, ops burden, licence, security record, managed availability, exit cost | DISC-07 | averforge-design | todo | | |
@@ -57,14 +57,14 @@ Status: todo, doing, done, n/a (give a reason), waived (owner and date in state.
 | API-11 | P2 | S: offering webhooks | MVP | Outbound webhooks following the community Standard Webhooks spec (signed, retried over days, disabled on 410, SSRF-safe sender) | INT-02 | averforge-backend | todo | | |
 | API-12 | P2 | M | MVP | Liveness vs readiness endpoints (readiness also checks critical dependencies). Bounded in-process work queues. Load shedding itself is PERF-06 | – | averforge-backend | todo | | |
 | API-13 | P2 | S: user uploads | MVP | File uploads: direct-to-object-storage with scoped, short-lived presigned URLs. Size and type limits checked by content (magic bytes), malware scanning, per-tenant storage paths and quotas, user content served from a separate domain | API-03 | averforge-backend | todo | | |
-| DATA-01 | P1 | M | MVP | Data model with time-ordered keys (UUIDv7). In a multi-tenant app, tenant_id on every tenant-owned table | ARCH-02, ARCH-04 | averforge-backend | todo | | |
+| DATA-01 | P1 | M | MVP | Data model with the key strategy decided in an ADR (bigint identity or UUIDv7). IDs are never security capabilities. In a multi-tenant app, tenant_id on every tenant-owned table | ARCH-02, ARCH-04 | averforge-backend | todo | | |
 | DATA-02 | P2 | M | MVP | Migrations as code with expand/contract. Bound DDL lock waits and statement time (e.g. PostgreSQL lock_timeout/statement_timeout). Batched backfills run outside the deploy | DATA-01 | averforge-backend | todo | | |
 | DATA-03 | P2 | M | MVP | Integrity in the DB: FK, unique (tenant-scoped), CHECK and NOT NULL constraints | DATA-01 | averforge-backend | todo | | |
 | DATA-04 | P2 | M | MVP | Connection pooling. Under transaction-level pooling keep no session state and scope tenant context to the transaction (e.g. PostgreSQL SET LOCAL) | DATA-01 | averforge-backend | todo | | |
 | DATA-05 | P2 | M | MVP | Point-in-time recovery (base backup plus continuous transaction-log archiving, e.g. PostgreSQL WAL). Alert on archive gaps. Encrypted copy in a separate account plus an offline copy. **Enabled before any real customer data lands** | – | averforge-operate | todo | | |
 | DATA-06 | P4 | M | MVP | Scheduled restore drills that measure RPO and RTO | DATA-05 | averforge-operate | todo | | |
 | DATA-07 | P2 | M | MVP | Data classification. Encryption in transit and at rest. Field-level encryption for high-sensitivity fields | DISC-06 | averforge-backend | todo | | |
-| DATA-08 | P3 | M | MVP | Retention schedule in code. Soft delete followed by a scheduled hard purge. Backups expire | PRIV-01 | averforge-compliance | todo | | |
+| DATA-08 | P3 | M / S | MVP | Retention schedule in code; backups expire (M). Soft delete only where undo or recovery is required, always followed by a scheduled hard purge (S: undo or recovery) | PRIV-01 | averforge-compliance | todo | | |
 | DATA-09 | P6 | S: read scaling | ENT | Read replicas with read-your-writes routing and lag alerts | PERF-03 | averforge-backend | todo | | |
 | DATA-10 | P6 | S: scale | ENT | Partitioning when a table outgrows memory. Sharding only after partitioning is exhausted | DATA-09 | averforge-backend | todo | | |
 | DATA-11 | P5 | M | MVP | DB major-version upgrade plan within the support window | STACK-04 | averforge-backend | todo | | |
@@ -114,7 +114,7 @@ Status: todo, doing, done, n/a (give a reason), waived (owner and date in state.
 | SEC-12 | P2 | S: AI features | MVP | LLM feature controls (OWASP LLM Top 10 2025): prompt injection, excessive agency, output handling, unbounded consumption. EU AI Act Art. 50 transparency: tell users they are interacting with AI, and mark or label generated content (applies since 2026-08-02; the marking grace period for existing systems ends 2026-12-02) | SEC-01 | averforge-security | todo | | |
 | SEC-13 | P2 | M | MVP | Secure-by-default product settings (MFA available, no default credentials, audit logs in the base tier) | – | averforge-security | todo | | |
 | SEC-14 | P3 | M | MVP | Risk-based vulnerability remediation SLA defined (exploited plus exposed first). MNT-02 runs it | SEC-04 | averforge-security | todo | | |
-| TEST-01 | P1 | M | MVP | Test strategy: test shape per architecture, quality gates, ownership | ARCH-03 | averforge-testing | todo | | |
+| TEST-01 | P1 | M | MVP | Test strategy: test shape per architecture, quality gates, ownership. Each code change records its new test failing first and passing after (Red, Green) | ARCH-03 | averforge-testing | todo | | |
 | TEST-02 | P2 | M | MVP | Unit tests plus integration tests against real backing services (the same engine and version as production) | TEST-01 | averforge-testing | todo | | |
 | TEST-03 | P2 | M | MVP | Isolation suite: every endpoint called with another user's IDs, and another tenant's IDs in a multi-tenant app | IAM-09, SAAS-03 | averforge-testing | todo | | |
 | TEST-04 | P2 | S | MVP | Contract tests: schema validation, plus consumer-driven contracts once there are 2 or more services | API-01 | averforge-testing | todo | | |
@@ -164,13 +164,13 @@ Status: todo, doing, done, n/a (give a reason), waived (owner and date in state.
 | DEP-05 | P2 | M | MVP | Feature flags with an owner and expiry. Kill switches for risky paths. Vendor-neutral flag API | – | averforge-deploy | todo | | |
 | DEP-06 | P5 | S: ENT contracts | ENT | Change-freeze and change-management policy | – | averforge-deploy | todo | | |
 | DEP-07 | P2 | M | MVP | Graceful shutdown and startup (drain, readiness). Zero-downtime deploys | API-12 | averforge-deploy | todo | | |
-| PERF-01 | P3 | M | MVP | Capacity model from the NFRs (peak RPS, data growth) with headroom and growth alerts | DISC-04 | averforge-operate | todo | | |
-| PERF-02 | P2 | M | MVP | Query discipline: EXPLAIN plans, N+1 detection, indexes leading with tenant_id | DATA-01 | averforge-operate | todo | | |
+| PERF-01 | P3 | M | MVP | Capacity model from the NFRs (peak RPS, data growth) with headroom and growth alerts. A recorded perf check gates Enterprise changes (perf-budget) | DISC-04 | averforge-operate | todo | | |
+| PERF-02 | P2 | M | MVP | Query discipline: EXPLAIN plans, N+1 detection. In a multi-tenant app, indexes for tenant-scoped queries lead with tenant_id | DATA-01 | averforge-operate | todo | | |
 | PERF-03 | P3 | M / S | MVP | CDN for static assets (M). App-level cache only when measurements justify it, then with soft and hard TTL, per-key request coalescing, tenant-keyed entries and a cold-cache test (S) | – | averforge-operate | todo | | |
 | PERF-04 | P3 | M | MVP | Queue-based load levelling, with consumer concurrency bounded by downstream capacity | API-10 | averforge-operate | todo | | |
 | PERF-05 | P3 | S | MVP | Autoscaling with limits. Pre-provision capacity so recovery does not depend on the control plane | – | averforge-operate | todo | | |
 | PERF-06 | P3 | S: high or spiky traffic | ENT | Load shedding and backpressure (bounded queue wait, fast-fail spillover) | API-12 | averforge-operate | todo | | |
-| OBS-01 | P2 | M | MVP | OpenTelemetry traces, metrics and logs with correlation IDs. tenant_id on spans and logs | – | averforge-operate | todo | | |
+| OBS-01 | P2 | M | MVP | OpenTelemetry traces, metrics and logs with correlation IDs. tenant_id on spans and logs. A recorded telemetry check gates Enterprise changes (observability) | – | averforge-operate | todo | | |
 | OBS-02 | P2 | M | MVP | Structured logs. Never log secrets, tokens or PII. Retention set | – | averforge-operate | todo | | |
 | OBS-03 | P3 | M | MVP | SLIs and SLOs per critical journey. Error-budget policy | DISC-04 | averforge-operate | todo | | |
 | OBS-04 | P3 | M | MVP | Immutable security and tenant audit log with its own retention | – | averforge-operate | todo | | |
@@ -208,7 +208,7 @@ Status: todo, doing, done, n/a (give a reason), waived (owner and date in state.
 | INT-08 | P2 | M | MVP | Transactional email deliverability: SPF, DKIM and DMARC on a dedicated sending subdomain, bounce and complaint handling, suppression lists, mailbox-provider bulk-sender rules, separate streams for transactional vs marketing | INT-02 | averforge-backend | todo | | |
 | INT-09 | P2 | S: more than a handful of notification types | MVP | Notifications: one service for email, in-app and push, user preference centre, one-click unsubscribe for non-transactional mail, throttling and digests | INT-08 | averforge-backend | todo | | |
 | DOC-01 | P1 | M | MVP | README and onboarding (local setup is scripted). Architecture overview | – | averforge-design | todo | | |
-| DOC-02 | P1 | M | MVP | Design docs for significant changes (goals, non-goals, alternatives), alongside ADRs | – | averforge-design | todo | | |
+| DOC-02 | P1 | M | MVP | Design docs for significant changes (goals, non-goals, alternatives), alongside ADRs, written to one writing standard in the glossary's terms | – | averforge-design | todo | | |
 | DOC-03 | P2 | M | MVP | API reference generated from OpenAPI. Public changelog | API-01 | averforge-backend | todo | | |
 | DOC-04 | P3 | M | MVP | A runbook for every alert and operational task, updated whenever it is used | OBS-05 | averforge-operate | todo | | |
 | DOC-05 | P2 | M | MVP | Docs as code, reviewed in PRs. User docs organised by a clear type structure (e.g. Diátaxis) | – | averforge-design | todo | | |
@@ -240,7 +240,7 @@ Status: todo, doing, done, n/a (give a reason), waived (owner and date in state.
 | MNT-08 | P5 | M | MVP | Secret and key rotation schedule | SEC-03 | averforge-operate | todo | | |
 | OPS-01 | P4 | S (MVP) / M (ENT) | MVP | Service catalogue: owner, on-call, runbooks, SLOs, dependencies | – | averforge-operate | todo | | |
 | OPS-02 | P5 | M | MVP | On-call policy sized to the team: paging hours, escalation path (including vendor or managed support), load tracked per shift, compensation. Google's benchmark (≤ 25% of time on-call, ≤ 2 incidents per 12 h shift) is a target for larger teams, not an MVP rule | REL-04 | averforge-operate | todo | | |
-| OPS-03 | P5 | M | MVP | Tech-debt register using the debt quadrant. Capacity reserved every cycle | – | averforge-operate | todo | | |
+| OPS-03 | P5 | M | MVP | Tech-debt register using the debt quadrant, each row with an owner and a trigger, and code shortcuts naming their row. Capacity reserved every cycle | – | averforge-operate | todo | | |
 | OPS-04 | P5 | S: 2 or more teams | ENT | Team-level metrics (DORA, SPACE). Never individual targets | CICD-06 | averforge-operate | todo | | |
 | OPS-05 | P5 | M | MVP | Bus factor of at least 2 on every critical system | DOC-04 | averforge-operate | todo | | |
 | OPS-06 | P6 | S: multiple teams | ENT | Platform as a product (golden paths) | – | averforge-operate | todo | | |

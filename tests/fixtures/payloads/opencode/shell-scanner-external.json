@@ -1,0 +1,13 @@
+{
+  "_source": "From docs: OpenCode PermissionEvaluation (opencode.ai/docs/build/plugins/server, Permissions; source services/site/src/docs/content/build/plugins/server.mdx in anomalyco/opencode) and the shell action (opencode.ai/docs/tools), read 2026-12-03",
+  "_basis": "the object adapters/opencode/.opencode/plugins/averforge-guard.js sends: action, resources and agent from the event, plus cwd",
+  "_expect": "ask",
+  "event": {
+    "action": "shell",
+    "resources": [
+      "nikto -h shop.example.com"
+    ],
+    "agent": "build",
+    "cwd": "/workspace/project"
+  }
+}

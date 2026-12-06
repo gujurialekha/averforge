@@ -1,0 +1,26 @@
+{
+  "_source": "From docs: https://antigravity.google/docs/hooks.md (PreToolUse stdin example, supported tools), read 2026-12-02",
+  "_basis": "documented call_mcp_tool (ServerName, ToolName, Arguments)",
+  "_expect": "ask",
+  "event": {
+    "stepIdx": 19,
+    "hookEventName": "PreToolUse",
+    "cwd": "/workspace/project",
+    "conversationId": "ec33ebf9",
+    "workspacePaths": [
+      "/workspace/project"
+    ],
+    "modelName": "gemini-3.6-flash-medium",
+    "toolCall": {
+      "id": "toolu_05",
+      "name": "call_mcp_tool",
+      "args": {
+        "ServerName": "playwright",
+        "ToolName": "browser_navigate",
+        "Arguments": {
+          "url": "https://shop.example.com"
+        }
+      }
+    }
+  }
+}

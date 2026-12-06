@@ -1,0 +1,15 @@
+{
+  "_source": "From docs: https://docs.devin.ai/cli/extensibility/hooks/lifecycle-hooks.md (PreToolUse input), read 2026-12-05",
+  "_basis": "documented fields; exec args {command, shell_id}",
+  "_expect": "pass",
+  "event": {
+    "hook_event_name": "PreToolUse",
+    "tool_name": "exec",
+    "tool_input": {
+      "command": "npm test",
+      "shell_id": "sh-1"
+    },
+    "session_id": "s-1",
+    "prompt_id": "p-1"
+  }
+}

@@ -2,11 +2,22 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|apply_patch",
+        "matcher": "Bash|apply_patch|mcp__.*",
         "hooks": [
           {
             "type": "command",
-            "command": "P=python3; $P -c '' 2>/dev/null || P=python; $P \"$PLUGIN_ROOT/hooks/risk_gate.py\" --target codex"
+            "command": "P=python3; $P -c '' 2>/dev/null || P=python; $P -c '' 2>/dev/null || { echo 'averforge risk gate: python3 or python not found, so this tool call cannot be checked. Blocked.' >&2; exit 2; }; $P \"$PLUGIN_ROOT/hooks/risk_gate.py\" --target codex"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "P=python3; $P -c '' 2>/dev/null || P=python; $P \"$PLUGIN_ROOT/hooks/handoff.py\" --target codex"
           }
         ]
       }

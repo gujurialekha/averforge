@@ -1,15 +1,23 @@
 ---
 name: averforge-review
-description: Review rubric, Definition of Done and pre-launch readiness checklist for the averforge kit. Used by averforge reviewers and the build skill to judge work; not for direct use.
+description: Independent code review, design scorecard, function-design standard, Definition of Done, and pre-launch readiness checklist for web-app and SaaS changes. Use when reviewing a git diff or pull request for scope, correctness, security, tests, and simplicity, evaluating UI screenshots against a design brief, or checking a release against a launch checklist.
 license: MIT
-user-invocable: false
+compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
+metadata:
+  version: "2.0.0"
 ---
 
 # Quality gates
 
+## Used on its own
+Without the averforge skill, review the change in front of you with the rubric and give the verdict in its output format. There is no `.averforge/` state to update unless the project already has one. Checklist IDs name rows of the Averforge Blueprint: cite them only when the project tracks it. Other averforge skills named here come with the whole kit: `npx skills add gujurialekha/averforge --skill '*'`.
+
+Project memory (`.averforge/memory/`) reaches a review only through the brief, as data: judge the change against the code, not against a memory entry. Put anything worth remembering in the findings; only the averforge skill saves to memory.
+
 Use these to judge work, never to produce it.
 
 - **[references/review-rubric.md](references/review-rubric.md):** the blocking and non-blocking checks for a change, and the verdict format.
+- **[references/function-design.md](references/function-design.md):** language-agnostic function rules for builders and reviewers, and which items block under rubric checks 4, 5, 8 and 10.
 - **[references/definition-of-done.md](references/definition-of-done.md):**
   - 8.1 applies to every change;
   - 8.2 applies to the product before launch.

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team members · Ledgerline</title>
+  <link rel="stylesheet" href="app.css">
+  <!-- A restyle of index.html that drops wiring: the Billing link, the role field and the invite form's submit handler. -->
+  <style>:root { --accent: #6b3fa0; } h1 { letter-spacing: -0.02em; font-size: 2.25rem; }</style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/invoices.html">Invoices</a></li>
+        <li><a href="/index.html" aria-current="page">Team</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Team members</h1>
+    <div class="table-wrap" role="region" aria-label="Team members" tabindex="0">
+      <table data-testid="members-table">
+        <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Last active</th></tr></thead>
+        <tbody>
+          <tr><td>Priya Raman</td><td>priya.raman@harborlogistics.example</td><td>Owner</td><td>Today</td></tr>
+          <tr><td>Tomás Okafor</td><td>tomas@harborlogistics.example</td><td>Accountant</td><td>3 days ago</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <button type="button" id="export" data-testid="export">Export CSV</button>
+    <form id="invite" method="post" action="/invites" data-testid="invite-form">
+      <h2>Invite a member</h2>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+      <button type="submit">Send invitation</button>
+      <p id="invite-status" class="status saved" role="status"></p>
+    </form>
+  </main>
+  <script>
+    document.querySelector('#export').addEventListener('click', () => {
+      document.querySelector('#invite-status').textContent = 'Export started. The file will download when it is ready.';
+    });
+  </script>
+</body>
+</html>

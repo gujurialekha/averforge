@@ -7,4 +7,4 @@ Read the matching domain detail for context.
 | ID | Item | Tag | Tier | Ph | Dep | Refs |
 |---|---|---|---|---|---|---|
 | DOC-07 | Trust/security overview, data-flow and sub-processor documentation | S: B2B | ENT | P4 | PRIV-05 | – |
-| DATA-08 | Retention schedule in code. Soft delete followed by a scheduled hard purge. Backups expire | M | MVP | P3 | PRIV-01 | 83, 266, 269 |
+| DATA-08 | Retention schedule in code; backups expire (M). Soft delete only where undo or recovery is required, always followed by a scheduled hard purge (S: undo or recovery) | M / S | MVP | P3 | PRIV-01 | 83, 266, 269 |

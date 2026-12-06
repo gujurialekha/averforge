@@ -1,0 +1,12 @@
+{
+  "_source": "From docs: https://docs.github.com/en/copilot/reference/hooks-configuration (preToolUse input: sessionId, timestamp, cwd, toolName, toolArgs), read 2026-12-03",
+  "_basis": "toolArgs typed 'unknown'; sent as a JSON string, as in the docs' own test command (use-hooks page: \"toolArgs\":\"{\\\"command\\\":\\\"ls\\\"}\")",
+  "_expect": "ask",
+  "event": {
+    "sessionId": "s-1",
+    "timestamp": 1704614400000,
+    "cwd": "/home/user/my-project",
+    "toolName": "bash",
+    "toolArgs": "{\"command\": \"terraform apply\"}"
+  }
+}

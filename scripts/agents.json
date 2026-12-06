@@ -1,0 +1,479 @@
+{
+  "_about": "The coding agents Averforge supports: one entry each. scripts/kit.py build writes the README install table from this file, kit.py check fails when the website or GUARD_TARGETS disagree with it, and kit.py install / skills-copy use `skills` and `detect`. `skills`: project skill folders the agent reads, the first is where skills-copy puts them. `guard`: the kit.py guard target, or null. `status`: verified (tested live), docs (built from the agent's documentation), unverified (paths from secondary sources). `site`: the website install panel that covers it. {tag} is replaced by the release tag.",
+  "agents": [
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "status": "verified",
+      "site": "panel-claude",
+      "install": "`/plugin marketplace add gujurialekha/averforge`, then `/plugin install averforge@averforge`",
+      "skills": [
+        ".claude/skills"
+      ],
+      "logo": "Yes",
+      "hook": "Yes, asks first. Also installs the ten agents",
+      "guard": "claude",
+      "detect": {
+        "paths": [
+          ".claude",
+          "CLAUDE.md"
+        ],
+        "commands": [
+          "claude"
+        ]
+      }
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "status": "docs",
+      "site": "panel-codex",
+      "install": "`codex plugin marketplace add gujurialekha/averforge@{tag}`, then `/plugins` and install Averforge",
+      "skills": [
+        ".agents/skills"
+      ],
+      "logo": "Yes",
+      "hook": "Yes, blocks, once you trust the hook in Codex's hook review",
+      "guard": "codex",
+      "detect": {
+        "paths": [
+          ".codex"
+        ],
+        "commands": [
+          "codex"
+        ]
+      }
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "status": "docs",
+      "site": "panel-antigravity",
+      "install": "`agy plugin install https://github.com/gujurialekha/averforge`",
+      "skills": [
+        ".agents/skills"
+      ],
+      "logo": "Yes",
+      "hook": "Yes, asks first",
+      "guard": "antigravity",
+      "detect": {
+        "paths": [
+          ".agents/agents",
+          ".agents/hooks.json"
+        ],
+        "commands": [
+          "agy"
+        ]
+      }
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "status": "docs",
+      "site": "panel-cursor",
+      "install": "Add the repository as a plugin (Teams: Import from Repo), or copy it to `~/.cursor/plugins/local/`",
+      "skills": [
+        ".agents/skills",
+        ".cursor/skills",
+        ".claude/skills"
+      ],
+      "logo": "Yes",
+      "hook": "Yes, blocks",
+      "guard": "cursor",
+      "detect": {
+        "paths": [
+          ".cursor"
+        ],
+        "commands": [
+          "cursor-agent"
+        ]
+      }
+    },
+    {
+      "id": "copilot-cli",
+      "name": "GitHub Copilot CLI",
+      "status": "docs",
+      "site": "panel-copilot-cli",
+      "install": "`copilot plugin marketplace add gujurialekha/averforge#{tag}`, then `copilot plugin install averforge@averforge`",
+      "skills": [
+        ".github/skills",
+        ".agents/skills",
+        ".claude/skills"
+      ],
+      "logo": "No (Copilot has no plugin icons)",
+      "hook": "Yes, asks first",
+      "guard": "copilot",
+      "detect": {
+        "paths": [
+          ".github/copilot-instructions.md",
+          ".github/agents",
+          ".github/skills"
+        ],
+        "commands": [
+          "copilot"
+        ]
+      }
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code (Copilot)",
+      "status": "docs",
+      "site": "panel-vscode",
+      "install": "Add `gujurialekha/averforge#{tag}` to the `chat.plugins.marketplaces` setting, then install Averforge",
+      "skills": [
+        ".github/skills",
+        ".agents/skills",
+        ".claude/skills"
+      ],
+      "logo": "No",
+      "hook": "Yes, asks first",
+      "guard": "copilot",
+      "detect": {
+        "paths": [],
+        "commands": []
+      }
+    },
+    {
+      "id": "devin",
+      "name": "Devin",
+      "status": "docs",
+      "site": "panel-devin",
+      "install": "`devin plugins install gujurialekha/averforge`",
+      "skills": [
+        ".devin/skills",
+        ".agents/skills"
+      ],
+      "logo": "Yes",
+      "hook": "Add it with `kit.py guard devin` (blocks)",
+      "guard": "devin",
+      "detect": {
+        "paths": [
+          ".devin"
+        ],
+        "commands": [
+          "devin"
+        ]
+      }
+    },
+    {
+      "id": "windsurf",
+      "name": "Windsurf",
+      "status": "docs",
+      "site": "panel-devin",
+      "install": "`npx skills add gujurialekha/averforge@{tag} --skill '*' -a windsurf`, or the Devin plugin",
+      "skills": [
+        ".windsurf/skills",
+        ".agents/skills"
+      ],
+      "logo": "No",
+      "hook": "Devin Desktop: `kit.py guard devin` (blocks); the legacy `.windsurf/hooks.json` isn't covered",
+      "guard": "devin",
+      "detect": {
+        "paths": [
+          ".windsurf",
+          ".windsurfrules"
+        ],
+        "commands": []
+      }
+    },
+    {
+      "id": "factory",
+      "name": "Factory",
+      "status": "docs",
+      "site": "panel-factory",
+      "install": "`droid plugin marketplace add https://github.com/gujurialekha/averforge#{tag}`, then `droid plugin install averforge@averforge`",
+      "skills": [
+        ".factory/skills",
+        ".agents/skills"
+      ],
+      "logo": "No",
+      "hook": "Yes, asks first",
+      "guard": "factory",
+      "detect": {
+        "paths": [
+          ".factory"
+        ],
+        "commands": [
+          "droid"
+        ]
+      }
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "status": "docs",
+      "site": "panel-gemini",
+      "install": "`gemini extensions install https://github.com/gujurialekha/averforge --ref {tag}`",
+      "skills": [
+        ".gemini/skills",
+        ".agents/skills"
+      ],
+      "logo": "No",
+      "hook": "Add it with `kit.py guard gemini`",
+      "guard": "gemini",
+      "detect": {
+        "paths": [
+          ".gemini",
+          "GEMINI.md"
+        ],
+        "commands": [
+          "gemini"
+        ]
+      }
+    },
+    {
+      "id": "goose",
+      "name": "Goose",
+      "status": "docs",
+      "site": "panel-goose",
+      "install": "`goose plugin install https://github.com/gujurialekha/averforge`",
+      "skills": [
+        ".agents/skills",
+        ".goose/skills"
+      ],
+      "logo": "No",
+      "hook": "Advisory rules only: `kit.py guard advisory` (Goose runs hooks only inside its own plugins)",
+      "guard": "advisory",
+      "detect": {
+        "paths": [
+          ".goose",
+          ".goosehints"
+        ],
+        "commands": [
+          "goose"
+        ]
+      }
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "status": "docs",
+      "site": "panel-kiro",
+      "install": "Powers panel, then Import power from GitHub",
+      "skills": [
+        ".kiro/skills",
+        ".agents/skills"
+      ],
+      "logo": "No",
+      "hook": "Add it with `kit.py guard kiro` (blocks)",
+      "guard": "kiro",
+      "detect": {
+        "paths": [
+          ".kiro"
+        ],
+        "commands": [
+          "kiro-cli"
+        ]
+      }
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "status": "docs",
+      "site": "panel-skillmd",
+      "install": "`npx skills add gujurialekha/averforge@{tag} --skill '*' -a opencode`",
+      "skills": [
+        ".agents/skills",
+        ".opencode/skills"
+      ],
+      "logo": "No",
+      "hook": "Add it with `kit.py guard opencode`",
+      "guard": "opencode",
+      "detect": {
+        "paths": [
+          ".opencode",
+          "opencode.json"
+        ],
+        "commands": [
+          "opencode"
+        ]
+      }
+    },
+    {
+      "id": "amp",
+      "name": "Amp",
+      "status": "docs",
+      "site": "panel-skillmd",
+      "install": "`npx skills add gujurialekha/averforge@{tag} --skill '*' -a amp`",
+      "skills": [
+        ".agents/skills"
+      ],
+      "logo": "No",
+      "hook": "Advisory rules only: `kit.py guard advisory`",
+      "guard": "advisory",
+      "detect": {
+        "paths": [],
+        "commands": [
+          "amp"
+        ]
+      }
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "status": "docs",
+      "site": "panel-skillmd",
+      "install": "`npx skills add gujurialekha/averforge@{tag} --skill '*' -a cline`",
+      "skills": [
+        ".cline/skills",
+        ".clinerules/skills"
+      ],
+      "logo": "No",
+      "hook": "Advisory rules only: `kit.py guard advisory`",
+      "guard": "advisory",
+      "detect": {
+        "paths": [
+          ".cline",
+          ".clinerules"
+        ],
+        "commands": [
+          "cline"
+        ]
+      }
+    },
+    {
+      "id": "roo",
+      "name": "Roo Code",
+      "status": "docs",
+      "site": "panel-skillmd",
+      "install": "`npx skills add gujurialekha/averforge@{tag} --skill '*' -a roo`",
+      "skills": [
+        ".roo/skills",
+        ".agents/skills"
+      ],
+      "logo": "No",
+      "hook": "Advisory rules only: `kit.py guard advisory` (Roo Code shut down in May 2026)",
+      "guard": "advisory",
+      "detect": {
+        "paths": [
+          ".roo",
+          ".roomodes"
+        ],
+        "commands": []
+      }
+    },
+    {
+      "id": "kilo",
+      "name": "Kilo Code",
+      "status": "docs",
+      "site": "panel-skillmd",
+      "install": "`npx skills add gujurialekha/averforge@{tag} --skill '*' -a kilo`",
+      "skills": [
+        ".kilo/skills",
+        ".agents/skills"
+      ],
+      "logo": "No",
+      "hook": "Advisory rules and agents: `kit.py guard kilo`",
+      "guard": "kilo",
+      "detect": {
+        "paths": [
+          ".kilo",
+          ".kilocode"
+        ],
+        "commands": []
+      }
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "status": "docs",
+      "site": "panel-skillmd",
+      "install": "`npx skills add gujurialekha/averforge@{tag} --skill '*' -a zed`",
+      "skills": [
+        ".agents/skills"
+      ],
+      "logo": "No",
+      "hook": "Advisory rules only: `kit.py guard advisory`",
+      "guard": "advisory",
+      "detect": {
+        "paths": [
+          ".zed"
+        ],
+        "commands": [
+          "zed"
+        ]
+      }
+    },
+    {
+      "id": "trae",
+      "name": "Trae",
+      "status": "unverified",
+      "site": "panel-skillmd",
+      "install": "`npx skills add gujurialekha/averforge@{tag} --skill '*' -a trae`",
+      "skills": [
+        ".trae/skills",
+        ".agents/skills"
+      ],
+      "logo": "No",
+      "hook": "Add it with `kit.py guard trae` (asks first; macOS and Linux)",
+      "guard": "trae",
+      "detect": {
+        "paths": [
+          ".trae"
+        ],
+        "commands": []
+      }
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "status": "docs",
+      "site": "panel-skillmd",
+      "install": "`npx skills add gujurialekha/averforge@{tag} --skill '*' -a openclaw`",
+      "skills": [
+        "skills",
+        ".agents/skills"
+      ],
+      "logo": "No",
+      "hook": "Not available",
+      "guard": null,
+      "detect": {
+        "paths": [
+          ".openclaw"
+        ],
+        "commands": [
+          "openclaw"
+        ]
+      }
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes Agent (Nous Research)",
+      "status": "docs",
+      "site": "panel-skillmd",
+      "install": "`npx skills add gujurialekha/averforge@{tag} --skill '*' -a hermes-agent`",
+      "skills": [
+        ".hermes/skills",
+        ".agents/skills"
+      ],
+      "logo": "No",
+      "hook": "Not available",
+      "guard": null,
+      "detect": {
+        "paths": [
+          ".hermes"
+        ],
+        "commands": [
+          "hermes"
+        ]
+      }
+    },
+    {
+      "id": "other",
+      "name": "Any other tool that reads SKILL.md",
+      "status": "docs",
+      "site": "panel-skillmd",
+      "install": "`npx skills add gujurialekha/averforge@{tag} --skill '*'` (add `-a <tool>`), or `gh skill install gujurialekha/averforge --pin {tag}`",
+      "skills": [
+        ".agents/skills"
+      ],
+      "logo": "Codex only (`$averforge` via `agents/openai.yaml`); No in tools without skill icons",
+      "hook": "Add it with `kit.py guard` where the tool has hooks",
+      "guard": null,
+      "detect": {
+        "paths": [],
+        "commands": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "averforge-plan",
+  "version": "2.0.0",
+  "description": "Product discovery, PRD, and software requirements rules covering brainstorming, problem framing, four product risks, sourced market and competitor research, user stories, acceptance criteria IDs, measurable NFR scenarios, regulatory screening, and build-vs-buy analysis. Use when turning a product idea into requirements, writing or reviewing a PRD, defining user stories or software scope, or specifying measurable non-functional requirements.",
+  "author": {
+    "name": "Gujuri Alekha",
+    "url": "https://github.com/gujurialekha"
+  },
+  "license": "MIT",
+  "homepage": "https://gujurialekha.github.io/averforge/",
+  "repository": "https://github.com/gujurialekha/averforge",
+  "icon": "./assets/logo.png",
+  "dependencies": [
+    {
+      "name": "averforge-guard",
+      "version": "^2.0.0"
+    }
+  ]
+}

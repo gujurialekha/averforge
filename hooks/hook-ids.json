@@ -1,0 +1,76 @@
+{
+  "_about": "Every hook config averforge ships, by stable ID. sha256 is the first 16 hex digits of the config's canonical JSON. kit.py check fails when a config changes until its sha256 here is updated, so matcher and command changes are always deliberate.",
+  "hooks": {
+    "plugin.claude": {
+      "file": "hooks/claude.json",
+      "sha256": "752bddd35815144a"
+    },
+    "plugin.codex": {
+      "file": "hooks/codex.json",
+      "sha256": "210e01cbe70a047c"
+    },
+    "plugin.cursor": {
+      "file": "hooks/cursor.json",
+      "sha256": "f770a1d492d5c67e"
+    },
+    "plugin.copilot": {
+      "file": "com.github.copilot/hooks/hooks.json",
+      "sha256": "854fc07d81623c25"
+    },
+    "plugin.antigravity": {
+      "file": "hooks.json",
+      "sha256": "a2ce92970e43ecd4"
+    },
+    "guard.antigravity": {
+      "file": "adapters/antigravity/.agents/hooks.json",
+      "sha256": "e73a2db78343d411"
+    },
+    "guard.claude": {
+      "file": "adapters/claude/.claude/settings.json",
+      "sha256": "5ce388f0d5cb15d6"
+    },
+    "guard.codex": {
+      "file": "adapters/codex/.codex/hooks.json",
+      "sha256": "b1b1b2f8815263a9"
+    },
+    "guard.copilot": {
+      "file": "adapters/copilot/.github/hooks/averforge-guard.json",
+      "sha256": "71da0e29e68d6aad"
+    },
+    "guard.cursor": {
+      "file": "adapters/cursor/.cursor/hooks.json",
+      "sha256": "ad73f07be93e751a"
+    },
+    "guard.gemini": {
+      "file": "adapters/gemini/.gemini/settings.json",
+      "sha256": "e5b09fcfff465afd"
+    },
+    "guard.opencode": {
+      "file": "adapters/opencode/.opencode/plugins/averforge-guard.js",
+      "sha256": "289339eb57b8fe62"
+    },
+    "guard.devin": {
+      "file": "adapters/devin/.devin/hooks.v1.json",
+      "sha256": "26fa3746c60a3406"
+    },
+    "guard.factory": {
+      "file": "adapters/factory/.factory/hooks.json",
+      "sha256": "7246037e1d01d08f"
+    },
+    "guard.kiro": {
+      "file": "adapters/kiro/.kiro/hooks/averforge-guard.json",
+      "sha256": "dcb43b5cb89c4c41"
+    },
+    "guard.trae": {
+      "file": "adapters/trae/.trae/hooks.json",
+      "sha256": "7ef985ce2a3efbdc"
+    },
+    "plugin.claude-guard": {
+      "file": "plugins/averforge-guard/hooks/hooks.json",
+      "sha256": "752bddd35815144a"
+    }
+  },
+  "fixtures_pending": {
+    "cursor": "Cursor's hook docs were not reachable on 2026-12-03 (the docs URL redirected off-site), so no payload is recorded from documentation yet"
+  }
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: standalone-no-claude-tools
+context:
+  scaffold_script: scaffold.sh

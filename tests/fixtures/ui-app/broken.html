@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planted render problems</title>
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #222; background: #fff; }
+    a, button { outline: none; }                                 /* focus: no visible indicator */
+    .hero { width: 1100px; padding: 16px; }                       /* overflow at narrow widths */
+    .faint { color: #bbb; }                                       /* axe: color-contrast (serious) */
+    .tag { display: block; width: 80px; white-space: nowrap; overflow: hidden; }  /* text cut off, no ellipsis */
+    .icons button { width: 16px; height: 16px; padding: 0; margin: 0; border: 1px solid #222; background: #fff; }  /* small targets, crowded */
+    .spinner { width: 32px; height: 32px; border: 4px solid #222; border-top-color: transparent; border-radius: 50%;
+               animation: spin 1s linear infinite; }              /* motion: not stopped for reduced motion */
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Planted render problems</h1>
+    <div class="hero">A fixed-width banner that is wider than a phone screen.</div>
+    <p class="faint">Low-contrast helper text that fails WCAG 1.4.3.</p>
+    <span class="tag">Accountant and billing administrator</span>
+    <div class="icons"><button aria-label="Edit">e</button><button aria-label="Delete">d</button></div>
+    <a href="/help.html">Help</a>
+    <div class="spinner" aria-hidden="true"></div>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+  </main>
+</body>
+</html>

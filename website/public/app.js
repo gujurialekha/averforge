@@ -229,4 +229,149 @@
       }
     });
   });
+
+  /* Click-to-play film stage (zero MP4 network fetch before Play click) */
+  var filmFigure = document.querySelector("figure.film");
+  if (filmFigure) {
+    var filmSrc = (filmFigure.getAttribute("data-film-src") || "").trim();
+    var filmCaptions = (filmFigure.getAttribute("data-film-captions") || "").trim();
+    var filmPoster = (filmFigure.getAttribute("data-film-poster") || "").trim();
+    var fallbackCap = filmFigure.querySelector(".film-fallback");
+
+    if (!filmSrc) {
+      if (fallbackCap) {
+        fallbackCap.textContent = "The film is in production.";
+        fallbackCap.className = "film-status";
+      }
+    } else {
+      if (fallbackCap) {
+        fallbackCap.remove();
+      }
+      var playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "film-play-btn";
+      playBtn.setAttribute("aria-label", "Play film · 1:25, Proof Before the Storm (85-second workflow overview)");
+
+      var playSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      playSvg.setAttribute("class", "film-play-icon");
+      playSvg.setAttribute("viewBox", "0 0 24 24");
+      playSvg.setAttribute("aria-hidden", "true");
+      var playPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      playPath.setAttribute("d", "M8 5v14l11-7z");
+      playPath.setAttribute("fill", "currentColor");
+      playSvg.appendChild(playPath);
+
+      var playText = document.createElement("span");
+      playText.textContent = "Play film · 1:25";
+      playBtn.appendChild(playSvg);
+      playBtn.appendChild(playText);
+      filmFigure.appendChild(playBtn);
+
+      function showFilmFallback() {
+        var errNote = document.createElement("p");
+        errNote.className = "film-status";
+        errNote.appendChild(document.createTextNode("Unable to load video inline. "));
+        var directLink = document.createElement("a");
+        directLink.href = filmSrc;
+        directLink.textContent = "Open MP4 directly";
+        errNote.appendChild(directLink);
+        filmFigure.textContent = "";
+        filmFigure.appendChild(errNote);
+      }
+
+      function mountFilmVideo(mutedAutoplay) {
+        if (filmFigure.querySelector("video")) {
+          return;
+        }
+        var video = document.createElement("video");
+        video.className = "film-video";
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = mutedAutoplay ? "metadata" : "none";
+        if (mutedAutoplay) {
+          video.muted = true;
+          video.autoplay = true;
+          video.loop = true;
+        }
+        if (filmPoster) {
+          video.poster = filmPoster;
+        }
+        video.src = filmSrc;
+        if (filmCaptions) {
+          var track = document.createElement("track");
+          track.kind = "captions";
+          track.src = filmCaptions;
+          track.srclang = "en";
+          track.label = "English";
+          track.default = true;
+          video.appendChild(track);
+        }
+        video.addEventListener("error", showFilmFallback);
+        filmFigure.textContent = "";
+        filmFigure.appendChild(video);
+        if (!mutedAutoplay) {
+          video.focus();
+        }
+        var playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function (err) {
+            if (err && (err.name === "AbortError" || err.name === "NotAllowedError")) {
+              video.controls = true;
+              return;
+            }
+            showFilmFallback();
+          });
+        }
+      }
+
+      playBtn.addEventListener("click", function () {
+        mountFilmVideo(false);
+      });
+
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reducedMotion && "IntersectionObserver" in window) {
+        var filmObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                filmObserver.disconnect();
+                mountFilmVideo(true);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        filmObserver.observe(filmFigure);
+      }
+    }
+  }
+
+  /* Reveal-on-scroll (JS + no-reduced-motion only; content stays visible without JS) */
+  var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealNodes = Array.prototype.slice.call(document.querySelectorAll(".is-reveal"));
+  if (!prefersReduced && "IntersectionObserver" in window && revealNodes.length) {
+    var viewportCutoff = window.innerHeight * 0.96;
+    revealNodes.forEach(function (node) {
+      if (node.getBoundingClientRect().top < viewportCutoff) {
+        node.classList.add("is-revealed");
+      }
+    });
+    document.documentElement.classList.add("js");
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0, rootMargin: "0px 0px -4% 0px" }
+    );
+    revealNodes.forEach(function (node) {
+      if (!node.classList.contains("is-revealed")) {
+        observer.observe(node);
+      }
+    });
+  }
 })();

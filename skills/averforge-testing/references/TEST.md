@@ -4,7 +4,7 @@
 
 | ID | Item | Tag | Tier | Ph | Dep | Refs |
 |---|---|---|---|---|---|---|
-| TEST-01 | Test strategy: test shape per architecture, quality gates, ownership | M | MVP | P1 | ARCH-03 | 140, 141 |
+| TEST-01 | Test strategy: test shape per architecture, quality gates, ownership. Each code change records its new test failing first and passing after (Red, Green) | M | MVP | P1 | ARCH-03 | 140, 141 |
 | TEST-02 | Unit tests plus integration tests against real backing services (the same engine and version as production) | M | MVP | P2 | TEST-01 | 140, 158 |
 | TEST-03 | Isolation suite: every endpoint called with another user's IDs, and another tenant's IDs in a multi-tenant app | M | MVP | P2 | IAM-09, SAAS-03 | 97, 102 |
 | TEST-04 | Contract tests: schema validation, plus consumer-driven contracts once there are 2 or more services | S | MVP | P2 | API-01 | 142 |

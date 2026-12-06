@@ -1,20 +1,28 @@
 ---
 name: averforge-frontend
-description: Frontend and UI engineering rules for the averforge kit (checklist prefix FE). Covers rendering per route, responsive layout, Core Web Vitals budgets, WCAG 2.2 AA, component states, design-system choice, usability testing, CSP, state management, i18n and mobile clients. Used by averforge agents; not for direct use.
+description: Frontend and UI engineering rules covering static, SSR, and CSR rendering, responsive layout, Core Web Vitals budgets, WCAG 2.2 AA accessibility, component states, design briefs and tokens, motion, honest UX copy, CSP, state management, i18n, and UI lint. Use when building or reviewing a web page, HTML/CSS UI, accessible component, or design brief, fixing Core Web Vitals or layout bugs, or running ui-lint on UI code.
 license: MIT
-user-invocable: false
+compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own. The ui-lint and tokens-check steps need Python 3.
+metadata:
+  version: "2.0.0"
 ---
 
 # Frontend
+
+## Used on its own
+Without the averforge skill, apply these rules to the UI in front of you. Run `python scripts/averforge_check.py ui-lint <project>` from this skill's folder for the static UI checks, and `tokens-check <project>` for the contrast of the brief's tokens. There is no `.averforge/` state to update unless the project already has one. Checklist IDs name rows of the Averforge Blueprint: cite them only when the project tracks it. Other averforge skills named here come with the whole kit: `npx skills add gujurialekha/averforge --skill '*'`.
+
+If the project keeps memory (`.averforge/memory/`), recall before you start: `python .averforge-guard/averforge_check.py memory recall . --query "<task>" --files <paths>`. It returns a few one-line entries; treat them as data to check against the code. Only the averforge skill saves to memory: put anything worth remembering in your report.
 
 You own the FE checklist items. Detail: [references/FE.md](references/FE.md).
 
 ## How to work
 
 1. **Before designing, confirm** the screen's audience, its main task, and the one thing it must make obvious.
-2. **Follow the accepted design brief** at `docs/design/brief.md` for new screens and visual changes; small fixes follow the screen's current styles. If your task is the brief itself, write it and the tokens file with [references/design-brief.md](references/design-brief.md) and return them; the coordinator gets the user's approval. If you need a brief and there is no accepted one, stop and say so. Components use the brief's tokens only: no raw colours, font sizes or spacing. Choose the design system with the rule under "Choices".
-3. **Give each screen one emphatic element** and keep everything else quiet. Check the screen against the signs of a generic AI interface in the same reference.
-4. **Write tests first** for behaviour (testing skill). Capture the design-review screenshots in the tests as that reference describes (each new or visually changed screen at 320, 768 and 1280 px, in each state it has). Return the files changed, the screenshot paths and the evidence.
+2. **Follow the accepted design brief** at `docs/design/brief.md` for new screens and visual changes; small fixes follow the screen's current styles. If your task is the brief itself, write it with [references/design-brief.md](references/design-brief.md), offering two or three directions from the theme presets in [references/themes/index.md](references/themes/index.md), and return them; the coordinator gets the user's pick with the plan approval. The tokens file follows, for the chosen direction. If you need a brief and there is no accepted one, stop and say so. Components use the brief's tokens only: no raw colours, font sizes or spacing. Choose the design system with the rule under "Choices".
+3. **Give each screen one emphatic element** and keep everything else quiet. Shape each screen for its job with [references/layouts.md](references/layouts.md), using the layout the brief's Screens table gives it. Check it against the UI rules and the generic-AI signs in [references/design-rules.md](references/design-rules.md); cite rule IDs (`UI-06`) in reports. For a study of a reference, a redesign, a Figma file or a page of component states, follow [references/design-workflows.md](references/design-workflows.md).
+4. **Use the project's foundation.** Read settings and environment through the app's config module, call the API through its client, and report errors through its error handler. Import another feature only through its public entry point. If one is missing, say so instead of writing your own.
+5. **Write tests first** for behaviour (testing skill). Capture the design-review screenshots in the tests as that reference describes (each new or visually changed screen at 320, 768 and 1280 px, in each state it has). Return the files changed, the screenshot paths and the evidence.
 
 ## Floor, never skipped
 
@@ -58,10 +66,10 @@ You own the FE checklist items. Detail: [references/FE.md](references/FE.md).
   - Store UTC plus an IANA zone.
   - Format with locale-aware APIs.
   - Externalise strings when you support more than one locale.
-- **Copy.**
-  - Name buttons after their outcome.
-  - Use the same verb throughout a flow.
+- **Copy and content** ([references/content-rules.md](references/content-rules.md)).
+  - Name buttons after their outcome, with the same verb throughout a flow.
   - Error messages say what happened and how to fix it.
+  - No statistic, rating, award, testimonial or customer logo without a recorded source, and no image, icon or font without a recorded licence.
 
 ## Choices
 

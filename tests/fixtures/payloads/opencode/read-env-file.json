@@ -1,0 +1,11 @@
+{
+  "_source": "From docs: OpenCode PermissionEvaluation (opencode.ai/docs/build/plugins/server, Permissions) and the read action, whose resource is the normalized path (opencode.ai/docs/tools), read 2026-12-03",
+  "_basis": "the object adapters/opencode/.opencode/plugins/averforge-guard.js sends",
+  "_expect": "ask",
+  "event": {
+    "action": "read",
+    "resources": ["/workspace/project/.env"],
+    "agent": "build",
+    "cwd": "/workspace/project"
+  }
+}

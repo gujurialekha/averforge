@@ -5,7 +5,7 @@
 | ID | Item | Tag | Tier | Ph | Dep | Refs |
 |---|---|---|---|---|---|---|
 | DOC-01 | README and onboarding (local setup is scripted). Architecture overview | M | MVP | P1 | – | – |
-| DOC-02 | Design docs for significant changes (goals, non-goals, alternatives), alongside ADRs | M | MVP | P1 | – | 28 |
+| DOC-02 | Design docs for significant changes (goals, non-goals, alternatives), alongside ADRs, written to one writing standard in the glossary's terms | M | MVP | P1 | – | 28 |
 | DOC-05 | Docs as code, reviewed in PRs. User docs organised by a clear type structure (e.g. Diátaxis) | M | MVP | P2 | – | 14, 25 |
 | DOC-06 | Standards enforced by formatters and linters, not prose | M | MVP | P1 | – | – |
 

@@ -4,7 +4,7 @@
     "preToolUse": [
       {
         "type": "command",
-        "bash": "P=python3; $P -c '' 2>/dev/null || P=python; $P \"$PLUGIN_ROOT/hooks/risk_gate.py\" --target copilot",
+        "bash": "P=python3; $P -c '' 2>/dev/null || P=python; $P -c '' 2>/dev/null || { echo '{\"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"averforge risk gate: python3 or python not found, so this tool call cannot be checked. Blocked.\"}'; exit 0; }; $P \"$PLUGIN_ROOT/hooks/risk_gate.py\" --target copilot",
         "powershell": "python \"$env:PLUGIN_ROOT/hooks/risk_gate.py\" --target copilot",
         "timeoutSec": 10
       }

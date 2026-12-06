@@ -1,0 +1,25 @@
+body {
+  font-family: Inter, sans-serif;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.card {
+  padding: 24px;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.heading { font-family: "Poppins", sans-serif; }
+
+button:focus { outline: none; }
+
+.blob { animation: float 6s ease-in-out infinite; }
+
+@keyframes float { 50% { transform: translateY(-12px); } }
+
+.badge { color: #b91c1c; } /* averforge-allow UI-06: brand red from the logo file, agreed with the designer */
+
+.chip { color: #22c55e; } /* averforge-allow UI-06 */
+
+.drawer { transition: width 200ms ease-out; }

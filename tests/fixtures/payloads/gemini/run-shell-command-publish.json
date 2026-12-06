@@ -1,0 +1,19 @@
+{
+  "_source": "From docs: https://geminicli.com/docs/hooks/reference/ and /docs/reference/tools/ (BeforeTool fields, tool argument keys), read 2026-12-02",
+  "_basis": "documented argument keys",
+  "_expect": "ask",
+  "event": {
+    "session_id": "s-1",
+    "transcript_path": "/home/user/.gemini/tmp/x/chat.json",
+    "cwd": "/home/user/my-project",
+    "hook_event_name": "BeforeTool",
+    "timestamp": "2026-12-02T10:00:00Z",
+    "tool_name": "run_shell_command",
+    "tool_input": {
+      "command": "npm publish",
+      "description": "publish",
+      "dir_path": ".",
+      "is_background": false
+    }
+  }
+}

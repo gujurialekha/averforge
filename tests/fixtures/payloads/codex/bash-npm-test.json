@@ -1,0 +1,19 @@
+{
+  "_source": "From docs: https://learn.chatgpt.com/docs/hooks (PreToolUse fields; no literal sample is published), read 2026-12-02",
+  "_basis": "documented fields",
+  "_expect": "pass",
+  "event": {
+    "session_id": "s-1",
+    "turn_id": "t-1",
+    "transcript_path": null,
+    "cwd": "/home/user/my-project",
+    "hook_event_name": "PreToolUse",
+    "model": "gpt-5",
+    "permission_mode": "default",
+    "tool_use_id": "call_1",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "npm test"
+    }
+  }
+}

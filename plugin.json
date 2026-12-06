@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "averforge",
-  "version": "1.0.0",
-  "description": "Takes any web app, from a simple site to a multi-tenant SaaS, from idea to production: plan, design, build, test, review, deploy and operate, with safety gates before risky steps.",
+  "version": "2.0.0",
+  "description": "Open-source AI software engineering toolkit with 11 Agent Skills, 10 specialist agents, and blind read-only reviewers. Plans, builds, tests, reviews, secures, and deploys web and SaaS apps with safety gates and evidence verification.",
   "author": { "name": "Gujuri Alekha", "url": "https://github.com/gujurialekha" },
-  "homepage": "https://github.com/gujurialekha/averforge",
+  "homepage": "https://gujurialekha.github.io/averforge/",
   "repository": "https://github.com/gujurialekha/averforge",
   "license": "MIT",
-  "keywords": ["web-app", "saas", "multi-tenant", "architecture", "security", "devops", "checklist"]
+  "keywords": ["averforge", "agent-skills", "claude-code", "claude-code-plugin", "ai-coding", "ai-agents", "agent-orchestration", "multi-agent", "software-engineering", "full-stack-development", "web-app", "saas-development", "architecture", "code-review", "automated-testing", "security-review", "devops", "production-readiness"]
 }

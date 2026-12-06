@@ -1,0 +1,19 @@
+{
+  "name": "averforge-testing",
+  "version": "2.0.0",
+  "description": "Testing, test-driven development (TDD Red/Green), systematic debugging, and verification rules covering failing tests first, unit and edge-case tests, tenant isolation and API contract suites, Playwright E2E and browser QA, load testing, and migration rehearsal. Use when writing or reviewing unit, integration, or E2E tests, reproducing a bug with a failing test, debugging a failure, or planning a test strategy.",
+  "author": {
+    "name": "Gujuri Alekha",
+    "url": "https://github.com/gujurialekha"
+  },
+  "license": "MIT",
+  "homepage": "https://gujurialekha.github.io/averforge/",
+  "repository": "https://github.com/gujurialekha/averforge",
+  "icon": "./assets/logo.png",
+  "dependencies": [
+    {
+      "name": "averforge-guard",
+      "version": "^2.0.0"
+    }
+  ]
+}

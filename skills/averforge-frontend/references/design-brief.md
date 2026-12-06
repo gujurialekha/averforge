@@ -4,7 +4,7 @@ A UI looks designed, rather than generated, when every screen follows one delibe
 
 ## When, and who
 - **A brief is needed before the first new screen or visual change.** Small fixes inside an existing screen (a label, a bug) follow the screen's current styles.
-- **The brief is its own task.** When the plan has UI work and there is no accepted brief, the coordinator makes the first UI task "design brief and tokens file". Its Files column lists `docs/design/brief.md` and the tokens file. The frontend engineer writes both and returns them. The coordinator shows the brief to the user, and on approval sets `Status: accepted` with the date. Only then are the other UI tasks delegated.
+- **The brief is settled with the plan.** When the plan has UI work and there is no accepted brief, the frontend engineer drafts `docs/design/brief.md` while the plan is written, with two or three directions (step 3), and returns them. The coordinator shows them in the plan's review summary; the user's pick, given with the plan approval, accepts the brief, and the coordinator sets `Status: accepted` with the date and the chosen direction. The first UI task writes the tokens file for that direction, so the build never waits for a design decision.
 - **An existing app with no brief:** the brief records the current look (the type, colours and spacing already in use, tidied into tokens) instead of inventing a new one, unless the user asks for a redesign.
 - **The user already has a brand guide, a Figma file or a design system:** the brief records it and maps it to tokens.
 - **Changing an accepted brief is a decision.** Ask the user.
@@ -14,8 +14,8 @@ A UI looks designed, rather than generated, when every screen follows one delibe
    - Who uses it and how: all day, now and then, or a marketing visit.
    - Three words it must feel like (for example calm, dense, exact) and three it must not (playful, loud, generic).
 2. **References.** Name two or three products *this audience* uses and respects. For each, write the one thing to borrow, such as table density, type hierarchy or how empty states are handled. Don't default to the products every brief names; never copy a whole brand.
-3. **One signature choice.** Pick the one deliberate thing that makes this product recognisable: a typeface with character, an unexpected but fitting accent hue, a distinctive layout or data treatment. Write down why it suits the audience. Everything else stays quiet so the signature can lead.
-4. **Tokens.** Decide each of these:
+3. **Two or three directions.** Each direction is a theme from [themes/index.md](themes/index.md), or a custom one, plus **one signature choice**: the deliberate thing that makes this product recognisable (a typeface with character, an unexpected but fitting accent hue, a distinctive layout or data treatment), with why it suits the audience. Directions differ in at least two of paper, display class and accent hue. Optionally, render each as one static page with a real screen's content and the direction's tokens (`docs/design/directions/<n>.html`), and screenshot it. The user picks one; record the others under Directions considered. In the chosen direction everything else stays quiet so the signature can lead.
+4. **Tokens.** Start from the chosen theme's token block and change what the signature needs; record each change. Decide each of these:
    - **Type:** one family, two at most. A fixed scale ratio (1.2 to 1.25 for apps), body 14 to 16 px, two or three weights, tabular figures for numbers.
    - **Colour roles:** a neutral ramp that carries most of the interface, tinted towards the brand rather than default grey; one accent for the primary action, links and focus; success, warning, danger and info for meaning, never decoration. Check contrast, and decide dark mode yes or no.
    - **Space:** a 4 px base scale. Density chosen on purpose: compact for data-heavy tools, comfortable for occasional use. Content maximum widths.
@@ -26,21 +26,9 @@ A UI looks designed, rather than generated, when every screen follows one delibe
    - **States:** how empty, error and loading look. Each one says what happened and what to do next.
    - **Voice:** the tone of the copy, with one example line.
 5. **Write the tokens as CSS custom properties** in one file, or as the component library's theme. Components use tokens only: no raw hex colours, pixel spacing or font sizes.
+6. **Screens.** List every screen from the PRD's Screens table with its job and its layout fingerprint from [layouts.md](layouts.md). Screens with different jobs get different shapes.
 
-## Signs of a generic AI interface
-Each sign is a design finding in review (rubric check 11).
-- A component library's default theme left untouched: default font, radius and greys.
-- The stock look: a system font or Inter, slate greys and an indigo or blue accent, with nothing chosen on purpose.
-- Purple-to-blue gradients, glassmorphism, glowing blobs or noise used as decoration.
-- Buzzword copy: "Supercharge your workflow", "Unlock the power of", "Seamless".
-- Everything centred. Rows of identical cards, each with an icon, a title and two lines.
-- Emoji as icons, or icons from mixed sets.
-- Several accent colours, or colour with no meaning.
-- Border, shadow and tinted background all on the same element.
-- Low-contrast grey body text.
-- Nothing leads: every element has the same visual weight.
-- Placeholder content left in: "Lorem ipsum", "John Doe", "Item 1".
-- Missing empty or error states, or a bare "No data".
+Every screen is checked against [design-rules.md](design-rules.md): the UI rule catalogue (`UI-01`…) and the generic-AI signs. Each broken rule is a design finding in review (rubric check 11).
 
 ## Template: `docs/design/brief.md`
 ```markdown
@@ -50,6 +38,8 @@ Product and audience:
 Use: all day | now and then | marketing
 Feel: <three words>        Not: <three words>
 References: <product>, borrow <one thing>; <product>, borrow <one thing>
+Directions considered: 1 <theme or custom> + <signature>; 2 ...; 3 ...   Chosen: <n>, by <user>
+Theme: <slug from themes/index.md, or custom>; changed: <what was changed on purpose>
 Signature: <the one deliberate choice>, because <reason>
 Existing assets: <brand guide, Figma file, design system, current styles, or none>
 Type: family <..>, scale ratio <..>, body <px>, weights <..>, tabular figures
@@ -62,10 +52,15 @@ Data display: <row height, alignment, number and date formats>
 States: <empty, error, loading style>
 Voice: <tone>, for example "<one line>"
 Tokens file: <path>
+
+## Screens
+| Screen | Job | Layout | States |
+|---|---|---|---|
+| <name, from the PRD> | <job from layouts.md> | <shape>; lead: <..>; grid: <..>; separation: <..>; action: <..>; imagery: <..> | <default, empty, error, loading, ...> |
 ```
 
 ## Screenshots for design review
 - **What:** every new or visually changed screen at 320, 768 and 1280 px, in each state the screen has: default, plus empty, error and loading where they exist.
-- **How:** with the project's end-to-end tool, so they can be made again (for example Playwright's `page.screenshot({ path, fullPage: true })`). If the project has no such tool yet, adding it is part of the task; rule 10 still applies, so its setup goes to the reviewer before it runs.
+- **How:** with the project's end-to-end tool, so they can be made again. With Playwright, the testing skill's `ui-checks.spec.ts` template takes them and runs the rendered checks (axe, overflow, targets, focus, motion) at the same time. If the project has no such tool yet, adding it is part of the task; rule 10 still applies, so its setup goes to the reviewer before it runs.
 - **Where:** `test-results/design/<screen>-<width>-<state>.png` (keep `test-results/` git-ignored). The coordinator copies them into `.averforge/evidence/<task>/browser/` for review.
 - **When they can't be taken** (no browser available, a native client): the user may waive them for the task, recorded under Waivers in `state.md`. The reviewer then judges the code and the brief, and says that the screenshots were waived.

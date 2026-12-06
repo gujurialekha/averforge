@@ -4,8 +4,8 @@
 
 | ID | Item | Tag | Tier | Ph | Dep | Refs |
 |---|---|---|---|---|---|---|
-| PERF-01 | Capacity model from the NFRs (peak RPS, data growth) with headroom and growth alerts | M | MVP | P3 | DISC-04 | 234 |
-| PERF-02 | Query discipline: EXPLAIN plans, N+1 detection, indexes leading with tenant_id | M | MVP | P2 | DATA-01 | 55, 65 |
+| PERF-01 | Capacity model from the NFRs (peak RPS, data growth) with headroom and growth alerts. A recorded perf check gates Enterprise changes (perf-budget) | M | MVP | P3 | DISC-04 | 234 |
+| PERF-02 | Query discipline: EXPLAIN plans, N+1 detection. In a multi-tenant app, indexes for tenant-scoped queries lead with tenant_id | M | MVP | P2 | DATA-01 | 55, 65 |
 | PERF-03 | CDN for static assets (M). App-level cache only when measurements justify it, then with soft and hard TTL, per-key request coalescing, tenant-keyed entries and a cold-cache test (S) | M / S | MVP | P3 | – | 207 |
 | PERF-04 | Queue-based load levelling, with consumer concurrency bounded by downstream capacity | M | MVP | P3 | API-10 | 205 |
 | PERF-05 | Autoscaling with limits. Pre-provision capacity so recovery does not depend on the control plane | S | MVP | P3 | – | 178, 219 |
