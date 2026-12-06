@@ -1,7 +1,7 @@
 {
   "name": "averforge-guard",
   "description": "Averforge's safety hook for Claude Code: asks before risky commands, writes and network calls, and shows the project's Handoff notes at session start. Installed with any single Averforge skill plugin.",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "author": {
     "name": "Gujuri Alekha",
     "url": "https://github.com/gujurialekha"

@@ -1,6 +1,6 @@
 {
   "name": "averforge-operate",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "SRE, observability, reliability, and production operations rules covering SLIs/SLOs and burn-rate alerts, structured logs, metrics, and traces, database backups and disaster recovery (RPO/RTO), peak-load testing, launch readiness reviews, runbooks, and incident response. Use when defining SLOs or alerts, adding telemetry, planning backups or DR drills, running a pre-launch readiness check, or handling production incidents.",
   "author": {
     "name": "Gujuri Alekha",
@@ -13,7 +13,7 @@
   "dependencies": [
     {
       "name": "averforge-guard",
-      "version": "^2.0.0"
+      "version": "^2.1.0"
     }
   ]
 }

@@ -549,7 +549,7 @@ test.describe('Averforge landing page (dark-only Brief v2)', () => {
 
     await vscodeTab.click();
     await page.locator('#panel-vscode .copy-btn').click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('gujurialekha/averforge#v2.0.0');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('gujurialekha/averforge#v2.1.0');
 
     await kiroTab.click();
     await page.locator('#panel-kiro .copy-btn').click();

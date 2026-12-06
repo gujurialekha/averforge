@@ -33,7 +33,7 @@ Tokens file: public/styles.css
 ## Screens
 | Screen | Job | Layout | States |
 |---|---|---|---|
-| Landing (`/` — `index.html`) | Explain Averforge, demonstrate proof-first workflow, and drive `@v2.0.0` install | 10-section dark-only editorial sequence (see Section layouts below) | Default, JS-enhanced (film video, tabs, copy, mobile menu, reveal), no-JS fallback, empty film-src, reduced-motion |
+| Landing (`/` — `index.html`) | Explain Averforge, demonstrate proof-first workflow, and drive `@v2.1.0` install | 10-section dark-only editorial sequence (see Section layouts below) | Default, JS-enhanced (film video, tabs, copy, mobile menu, reveal), no-JS fallback, empty film-src, reduced-motion |
 | Not found (`404.html`) | Recover broken links with brand lockup and navigation back to `/` | Single centered dark-only Ink frame matching header lockup and footer links | Default, no-JS |
 
 ## Section layouts (10 distinct sections on `/`)

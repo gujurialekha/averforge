@@ -4,7 +4,7 @@ description: Privacy engineering and regulatory readiness rules covering GDPR, U
 license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Compliance

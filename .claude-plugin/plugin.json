@@ -1,6 +1,6 @@
 {
   "name": "averforge",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Open-source Claude Code plugin and 11 Agent Skills for full-stack and SaaS engineering. Coordinates 10 specialist agents (7 builders and 3 blind read-only code, security, and design reviewers) against a 241-item blueprint with safety hooks and evidence verification.",
   "author": {
     "name": "Gujuri Alekha",

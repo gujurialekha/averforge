@@ -334,10 +334,10 @@ class VersionTest(unittest.TestCase):
     def test_skills_carry_the_plugin_version(self):
         """A release bumps the manifests; every skill's metadata.version must move with them."""
         version = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"]
-        self.assertEqual(version, "2.0.0")
+        self.assertEqual(version, "2.1.0")
         self.assertEqual(kitmod.version_problems(version), [])
         self.assertTrue(kitmod.version_problems("9.9.9"))
-        self.assertEqual(kitmod.averforge_check.skill_version('---\nname: x\nmetadata:\n  version: "2.0.0"\n---\n'), "2.0.0")
+        self.assertEqual(kitmod.averforge_check.skill_version('---\nname: x\nmetadata:\n  version: "2.1.0"\n---\n'), "2.1.0")
         self.assertIsNone(kitmod.averforge_check.skill_version("---\nname: x\n---\n"))
 
 
@@ -439,7 +439,7 @@ class StandaloneSkillTest(unittest.TestCase):
             self.assertIn("SKILL.md: missing", " | ".join(kitmod.standalone_problems(d)))
 
     def test_version_like_skill_names_are_rejected(self):
-        for name in ("latest", "v2", "v2.0.0", "2.0.0", "next"):
+        for name in ("latest", "v2", "v2.1.0", "2.1.0", "next"):
             self.assertTrue(kitmod.version_like(name), name)
         for name in ("averforge", "averforge-plan", "averforge-v2-notes"):
             self.assertFalse(kitmod.version_like(name), name)
@@ -456,7 +456,7 @@ class StandaloneSkillTest(unittest.TestCase):
                 self.assertNotIn("not for direct use", head, name)
                 self.assertRegex(head, r"Use when", name)
                 self.assertIn("## Used on its own", body, name)
-        self.assertEqual(versions, {"2.0.0"})
+        self.assertEqual(versions, {"2.1.0"})
 
     def test_entry_skill_checks_for_every_sibling(self):
         text = (ROOT / "skills/averforge/SKILL.md").read_text(encoding="utf-8")

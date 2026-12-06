@@ -1,6 +1,6 @@
 {
   "name": "averforge-security",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Application security, identity, and threat modeling rules covering NIST 800-63B-4 passwords, MFA and passkeys, OAuth 2.1/RFC 9700, sessions, RBAC authorisation, OWASP Top 10:2025, API Security Top 10, ASVS 5.0, secrets management, SSRF, XSS, and LLM security risks. Use when designing or auditing authentication, authorisation, sessions, secrets handling, or security-sensitive web code, or when creating a threat model.",
   "author": {
     "name": "Gujuri Alekha",
@@ -13,7 +13,7 @@
   "dependencies": [
     {
       "name": "averforge-guard",
-      "version": "^2.0.0"
+      "version": "^2.1.0"
     }
   ]
 }
