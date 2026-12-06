@@ -4,7 +4,7 @@ description: Frontend and UI engineering rules covering static, SSR, and CSR ren
 license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own. The ui-lint and tokens-check steps need Python 3.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Frontend

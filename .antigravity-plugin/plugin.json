@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "averforge",
   "displayName": "Averforge",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Open-source AI software engineering toolkit with 11 Agent Skills, 10 specialist agents, and blind read-only reviewers. Plans, builds, tests, reviews, secures, and deploys web and SaaS apps with safety gates and evidence verification.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

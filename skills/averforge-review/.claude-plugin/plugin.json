@@ -1,6 +1,6 @@
 {
   "name": "averforge-review",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Independent code review, design scorecard, function-design standard, Definition of Done, and pre-launch readiness checklist for web-app and SaaS changes. Use when reviewing a git diff or pull request for scope, correctness, security, tests, and simplicity, evaluating UI screenshots against a design brief, or checking a release against a launch checklist.",
   "author": {
     "name": "Gujuri Alekha",
@@ -13,7 +13,7 @@
   "dependencies": [
     {
       "name": "averforge-guard",
-      "version": "^2.0.0"
+      "version": "^2.1.0"
     }
   ]
 }

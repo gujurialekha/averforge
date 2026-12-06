@@ -7,7 +7,7 @@ argument-hint: "<idea | feature | bug | refactor | assess | design | research | 
 disable-model-invocation: true
 allowed-tools: Read Grep Glob Agent
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Averforge build

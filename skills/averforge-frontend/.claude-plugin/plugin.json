@@ -1,6 +1,6 @@
 {
   "name": "averforge-frontend",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Frontend and UI engineering rules covering static, SSR, and CSR rendering, responsive layout, Core Web Vitals budgets, WCAG 2.2 AA accessibility, component states, design briefs and tokens, motion, honest UX copy, CSP, state management, i18n, and UI lint. Use when building or reviewing a web page, HTML/CSS UI, accessible component, or design brief, fixing Core Web Vitals or layout bugs, or running ui-lint on UI code.",
   "author": {
     "name": "Gujuri Alekha",
@@ -13,7 +13,7 @@
   "dependencies": [
     {
       "name": "averforge-guard",
-      "version": "^2.0.0"
+      "version": "^2.1.0"
     }
   ]
 }

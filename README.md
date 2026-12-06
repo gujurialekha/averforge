@@ -36,7 +36,7 @@ Averforge is an open-source AI software engineering toolkit and plugin. Give it 
 
 **Any `SKILL.md` tool (`npx skills`):**
 ```bash
-npx skills add gujurialekha/averforge@v2.0.0 --skill '*'
+npx skills add gujurialekha/averforge@v2.1.0 --skill '*'
 ```
 
 Then start with an idea, feature, or bug:
@@ -52,27 +52,27 @@ Averforge asks a few clarifying questions, proposes a plan, and waits for your a
 | Tool | Install | Skills folder (project) | Logo shown | Safety hook included |
 |---|---|---|---|---|
 | Claude Code | `/plugin marketplace add gujurialekha/averforge`, then `/plugin install averforge@averforge` | `.claude/skills` | Yes | Yes, asks first. Also installs the ten agents |
-| Codex | `codex plugin marketplace add gujurialekha/averforge@v2.0.0`, then `/plugins` and install Averforge | `.agents/skills` | Yes | Yes, blocks, once you trust the hook in Codex's hook review |
+| Codex | `codex plugin marketplace add gujurialekha/averforge@v2.1.0`, then `/plugins` and install Averforge | `.agents/skills` | Yes | Yes, blocks, once you trust the hook in Codex's hook review |
 | Antigravity | `agy plugin install https://github.com/gujurialekha/averforge` | `.agents/skills` | Yes | Yes, asks first |
 | Cursor | Add the repository as a plugin (Teams: Import from Repo), or copy it to `~/.cursor/plugins/local/` | `.agents/skills`, `.cursor/skills`, `.claude/skills` | Yes | Yes, blocks |
-| GitHub Copilot CLI | `copilot plugin marketplace add gujurialekha/averforge#v2.0.0`, then `copilot plugin install averforge@averforge` | `.github/skills`, `.agents/skills`, `.claude/skills` | No (Copilot has no plugin icons) | Yes, asks first |
-| VS Code (Copilot) | Add `gujurialekha/averforge#v2.0.0` to the `chat.plugins.marketplaces` setting, then install Averforge | `.github/skills`, `.agents/skills`, `.claude/skills` | No | Yes, asks first |
+| GitHub Copilot CLI | `copilot plugin marketplace add gujurialekha/averforge#v2.1.0`, then `copilot plugin install averforge@averforge` | `.github/skills`, `.agents/skills`, `.claude/skills` | No (Copilot has no plugin icons) | Yes, asks first |
+| VS Code (Copilot) | Add `gujurialekha/averforge#v2.1.0` to the `chat.plugins.marketplaces` setting, then install Averforge | `.github/skills`, `.agents/skills`, `.claude/skills` | No | Yes, asks first |
 | Devin | `devin plugins install gujurialekha/averforge` | `.devin/skills`, `.agents/skills` | Yes | Add it with `kit.py guard devin` (blocks) |
-| Windsurf | `npx skills add gujurialekha/averforge@v2.0.0 --skill '*' -a windsurf`, or the Devin plugin | `.windsurf/skills`, `.agents/skills` | No | Devin Desktop: `kit.py guard devin` (blocks); the legacy `.windsurf/hooks.json` isn't covered |
-| Factory | `droid plugin marketplace add https://github.com/gujurialekha/averforge#v2.0.0`, then `droid plugin install averforge@averforge` | `.factory/skills`, `.agents/skills` | No | Yes, asks first |
-| Gemini CLI | `gemini extensions install https://github.com/gujurialekha/averforge --ref v2.0.0` | `.gemini/skills`, `.agents/skills` | No | Add it with `kit.py guard gemini` |
+| Windsurf | `npx skills add gujurialekha/averforge@v2.1.0 --skill '*' -a windsurf`, or the Devin plugin | `.windsurf/skills`, `.agents/skills` | No | Devin Desktop: `kit.py guard devin` (blocks); the legacy `.windsurf/hooks.json` isn't covered |
+| Factory | `droid plugin marketplace add https://github.com/gujurialekha/averforge#v2.1.0`, then `droid plugin install averforge@averforge` | `.factory/skills`, `.agents/skills` | No | Yes, asks first |
+| Gemini CLI | `gemini extensions install https://github.com/gujurialekha/averforge --ref v2.1.0` | `.gemini/skills`, `.agents/skills` | No | Add it with `kit.py guard gemini` |
 | Goose | `goose plugin install https://github.com/gujurialekha/averforge` | `.agents/skills`, `.goose/skills` | No | Advisory rules only: `kit.py guard advisory` (Goose runs hooks only inside its own plugins) |
 | Kiro | Powers panel, then Import power from GitHub | `.kiro/skills`, `.agents/skills` | No | Add it with `kit.py guard kiro` (blocks) |
-| OpenCode | `npx skills add gujurialekha/averforge@v2.0.0 --skill '*' -a opencode` | `.agents/skills`, `.opencode/skills` | No | Add it with `kit.py guard opencode` |
-| Amp | `npx skills add gujurialekha/averforge@v2.0.0 --skill '*' -a amp` | `.agents/skills` | No | Advisory rules only: `kit.py guard advisory` |
-| Cline | `npx skills add gujurialekha/averforge@v2.0.0 --skill '*' -a cline` | `.cline/skills`, `.clinerules/skills` | No | Advisory rules only: `kit.py guard advisory` |
-| Roo Code | `npx skills add gujurialekha/averforge@v2.0.0 --skill '*' -a roo` | `.roo/skills`, `.agents/skills` | No | Advisory rules only: `kit.py guard advisory` (Roo Code shut down in May 2026) |
-| Kilo Code | `npx skills add gujurialekha/averforge@v2.0.0 --skill '*' -a kilo` | `.kilo/skills`, `.agents/skills` | No | Advisory rules and agents: `kit.py guard kilo` |
-| Zed | `npx skills add gujurialekha/averforge@v2.0.0 --skill '*' -a zed` | `.agents/skills` | No | Advisory rules only: `kit.py guard advisory` |
-| Trae | `npx skills add gujurialekha/averforge@v2.0.0 --skill '*' -a trae` | `.trae/skills`, `.agents/skills` (unverified) | No | Add it with `kit.py guard trae` (asks first; macOS and Linux) |
-| OpenClaw | `npx skills add gujurialekha/averforge@v2.0.0 --skill '*' -a openclaw` | `skills`, `.agents/skills` | No | Not available |
-| Hermes Agent (Nous Research) | `npx skills add gujurialekha/averforge@v2.0.0 --skill '*' -a hermes-agent` | `.hermes/skills`, `.agents/skills` | No | Not available |
-| Any other tool that reads SKILL.md | `npx skills add gujurialekha/averforge@v2.0.0 --skill '*'` (add `-a <tool>`), or `gh skill install gujurialekha/averforge --pin v2.0.0` | `.agents/skills` | Codex only (`$averforge` via `agents/openai.yaml`); No in tools without skill icons | Add it with `kit.py guard` where the tool has hooks |
+| OpenCode | `npx skills add gujurialekha/averforge@v2.1.0 --skill '*' -a opencode` | `.agents/skills`, `.opencode/skills` | No | Add it with `kit.py guard opencode` |
+| Amp | `npx skills add gujurialekha/averforge@v2.1.0 --skill '*' -a amp` | `.agents/skills` | No | Advisory rules only: `kit.py guard advisory` |
+| Cline | `npx skills add gujurialekha/averforge@v2.1.0 --skill '*' -a cline` | `.cline/skills`, `.clinerules/skills` | No | Advisory rules only: `kit.py guard advisory` |
+| Roo Code | `npx skills add gujurialekha/averforge@v2.1.0 --skill '*' -a roo` | `.roo/skills`, `.agents/skills` | No | Advisory rules only: `kit.py guard advisory` (Roo Code shut down in May 2026) |
+| Kilo Code | `npx skills add gujurialekha/averforge@v2.1.0 --skill '*' -a kilo` | `.kilo/skills`, `.agents/skills` | No | Advisory rules and agents: `kit.py guard kilo` |
+| Zed | `npx skills add gujurialekha/averforge@v2.1.0 --skill '*' -a zed` | `.agents/skills` | No | Advisory rules only: `kit.py guard advisory` |
+| Trae | `npx skills add gujurialekha/averforge@v2.1.0 --skill '*' -a trae` | `.trae/skills`, `.agents/skills` (unverified) | No | Add it with `kit.py guard trae` (asks first; macOS and Linux) |
+| OpenClaw | `npx skills add gujurialekha/averforge@v2.1.0 --skill '*' -a openclaw` | `skills`, `.agents/skills` | No | Not available |
+| Hermes Agent (Nous Research) | `npx skills add gujurialekha/averforge@v2.1.0 --skill '*' -a hermes-agent` | `.hermes/skills`, `.agents/skills` | No | Not available |
+| Any other tool that reads SKILL.md | `npx skills add gujurialekha/averforge@v2.1.0 --skill '*'` (add `-a <tool>`), or `gh skill install gujurialekha/averforge --pin v2.1.0` | `.agents/skills` | Codex only (`$averforge` via `agents/openai.yaml`); No in tools without skill icons | Add it with `kit.py guard` where the tool has hooks |
 <!-- agents:end -->
 
 **From a local clone (no plugin manager or `npx`):**
@@ -150,7 +150,7 @@ The blueprint's phases and gates are also available in [diagrams/](diagrams/).
 <summary><b>Frequently Asked Questions</b></summary>
 
 - **How is Averforge different from ordinary Claude Code skills?** Ordinary skills are single-file prompt rules. Averforge enforces a versioned plan-approval gate, separates 7 builders from 3 blind reviewers, blocks risky commands via `hooks/risk_gate.py`, and re-runs checks via `averforge_check.py verify`.
-- **Can I install a single skill instead of the full kit?** Yes. Any of the 10 knowledge skills (for example `averforge-frontend`, `averforge-backend`, `averforge-security`, or `averforge-testing`) works standalone via `/plugin install <skill>@averforge` or `npx skills add gujurialekha/averforge@v2.0.0 --skill <name>`.
+- **Can I install a single skill instead of the full kit?** Yes. Any of the 10 knowledge skills (for example `averforge-frontend`, `averforge-backend`, `averforge-security`, or `averforge-testing`) works standalone via `/plugin install <skill>@averforge` or `npx skills add gujurialekha/averforge@v2.1.0 --skill <name>`.
 - **Does it commit, push, or deploy automatically?** No. Agents never commit without your approval and never push, open PRs, or deploy.
 - **Does it send my code or collect telemetry?** No. Averforge has zero runtime dependencies, makes no network calls, and collects no telemetry.
 

@@ -43,11 +43,11 @@
     "description": "Open-source AI software engineering kit and Claude Code plugin with 11 Agent Skills, 10 specialist roles, blind code/security/design reviewers, safety hooks, and evidence verification.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, macOS, Linux",
-    "softwareVersion": "2.0.0",
+    "softwareVersion": "2.1.0",
     "isAccessibleForFree": true,
     "license": "https://opensource.org/licenses/MIT",
     "codeRepository": "https://github.com/gujurialekha/averforge",
-    "downloadUrl": "https://github.com/gujurialekha/averforge/releases/tag/v2.0.0",
+    "downloadUrl": "https://github.com/gujurialekha/averforge/releases/tag/v2.1.0",
     "installUrl": "https://gujurialekha.github.io/averforge/#install",
     "softwareHelp": "https://github.com/gujurialekha/averforge#readme",
     "url": "https://gujurialekha.github.io/averforge/",
@@ -212,7 +212,7 @@
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">MIT open source · v2.0.0 · <a class="eyebrow-link" href="https://github.com/gujurialekha/averforge/releases/tag/v2.0.0" rel="noopener noreferrer">Release notes</a></p>
+          <p class="eyebrow">MIT open source · v2.1.0 · <a class="eyebrow-link" href="https://github.com/gujurialekha/averforge/releases/tag/v2.1.0" rel="noopener noreferrer">Release notes</a></p>
           <h1 id="hero-heading">Idea to production. <span class="hero-title-accent">Proven.</span></h1>
           <p class="hero-lead">AI can generate code. Averforge brings the engineering discipline to turn it into reliable software.</p>
           <p class="hero-sub">Averforge is an AI engineering kit for your coding agent. Give it an idea, a feature or a bug, and it plans the work, hands it to specialist roles, sends every change to a reviewer that can't edit the code, stops for your approval before risky steps, and records evidence that each check really passed.</p>
@@ -707,7 +707,7 @@ Open: none</code></pre>
                 <li><strong>Safety net, not a boundary:</strong> <code>risk_gate.py</code> misses commands inside neutral scripts (<code>./ship.sh</code>), piped code, or shell writes (<code>sed -i</code>, <code>echo &gt;</code>). Keep your tool's OS sandbox enabled.</li>
                 <li><strong>Reviews are model judgement:</strong> verdicts check code against a rubric; they catch mistakes, not prove there are none.</li>
                 <li><strong>Host verification:</strong> only Claude Code is verified live; all other host integrations are built from documentation.</li>
-                <li><strong>v2.0.0 benchmarks:</strong> cost and quality comparisons (<code>evals/bench.py --release</code>) have not been run for 2.0.0 yet.</li>
+                <li><strong>v2.1.0 benchmarks:</strong> cost and quality comparisons (<code>evals/bench.py --release</code>) have not been run for 2.1.0 yet.</li>
               </ul>
             </aside>
           </div>
@@ -720,14 +720,14 @@ Open: none</code></pre>
         <div class="section-header">
           <p class="eyebrow">07 — Install</p>
           <h2 id="install-heading">Install Averforge in your AI coding tool</h2>
-          <p>Pin release <code>v2.0.0</code> rather than tracking <code>main</code>, and install in only one way per project so skills are not loaded twice.</p>
+          <p>Pin release <code>v2.1.0</code> rather than tracking <code>main</code>, and install in only one way per project so skills are not loaded twice.</p>
         </div>
 
         <ol class="quick-start">
           <li>
             <span class="quick-start-num">01 · Install</span>
             <strong>Add the plugin or skills</strong>
-            <p>Choose your AI coding tool below and copy its pinned <code>v2.0.0</code> install command.</p>
+            <p>Choose your AI coding tool below and copy its pinned <code>v2.1.0</code> install command.</p>
           </li>
           <li>
             <span class="quick-start-num">02 · Run</span>
@@ -797,7 +797,7 @@ Open: none</code></pre>
                 </div>
               </div>
               <div class="panel-cmd-box">
-                <pre><code id="cmd-codex">codex plugin marketplace add gujurialekha/averforge@v2.0.0</code></pre>
+                <pre><code id="cmd-codex">codex plugin marketplace add gujurialekha/averforge@v2.1.0</code></pre>
                 <button type="button" class="copy-btn" data-copy-target="cmd-codex" data-label="Copy" hidden>
                   <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
                   <span class="copy-label">Copy</span>
@@ -858,7 +858,7 @@ Open: none</code></pre>
                 </div>
               </div>
               <div class="panel-cmd-box">
-                <pre><code id="cmd-copilot-cli">copilot plugin marketplace add gujurialekha/averforge#v2.0.0
+                <pre><code id="cmd-copilot-cli">copilot plugin marketplace add gujurialekha/averforge#v2.1.0
 copilot plugin install averforge@averforge</code></pre>
                 <button type="button" class="copy-btn" data-copy-target="cmd-copilot-cli" data-label="Copy" hidden>
                   <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
@@ -879,8 +879,8 @@ copilot plugin install averforge@averforge</code></pre>
                 </div>
               </div>
               <div class="panel-cmd-box">
-                <pre><code id="cmd-vscode">Add gujurialekha/averforge#v2.0.0 to the chat.plugins.marketplaces setting, then install Averforge</code></pre>
-                <button type="button" class="copy-btn" data-copy-text="gujurialekha/averforge#v2.0.0" data-label="Copy setting value" hidden>
+                <pre><code id="cmd-vscode">Add gujurialekha/averforge#v2.1.0 to the chat.plugins.marketplaces setting, then install Averforge</code></pre>
+                <button type="button" class="copy-btn" data-copy-text="gujurialekha/averforge#v2.1.0" data-label="Copy setting value" hidden>
                   <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
                   <span class="copy-label">Copy setting value</span>
                 </button>
@@ -919,7 +919,7 @@ copilot plugin install averforge@averforge</code></pre>
                 </div>
               </div>
               <div class="panel-cmd-box">
-                <pre><code id="cmd-factory">droid plugin marketplace add https://github.com/gujurialekha/averforge#v2.0.0
+                <pre><code id="cmd-factory">droid plugin marketplace add https://github.com/gujurialekha/averforge#v2.1.0
 droid plugin install averforge@averforge</code></pre>
                 <button type="button" class="copy-btn" data-copy-target="cmd-factory" data-label="Copy" hidden>
                   <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
@@ -940,7 +940,7 @@ droid plugin install averforge@averforge</code></pre>
                 </div>
               </div>
               <div class="panel-cmd-box">
-                <pre><code id="cmd-gemini">gemini extensions install https://github.com/gujurialekha/averforge --ref v2.0.0</code></pre>
+                <pre><code id="cmd-gemini">gemini extensions install https://github.com/gujurialekha/averforge --ref v2.1.0</code></pre>
                 <button type="button" class="copy-btn" data-copy-target="cmd-gemini" data-label="Copy" hidden>
                   <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
                   <span class="copy-label">Copy</span>
@@ -1000,14 +1000,14 @@ droid plugin install averforge@averforge</code></pre>
                 </div>
               </div>
               <div class="panel-cmd-box">
-                <pre><code id="cmd-skillmd">npx skills add gujurialekha/averforge@v2.0.0 --skill '*'</code></pre>
+                <pre><code id="cmd-skillmd">npx skills add gujurialekha/averforge@v2.1.0 --skill '*'</code></pre>
                 <button type="button" class="copy-btn" data-copy-target="cmd-skillmd" data-label="Copy" hidden>
                   <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
                   <span class="copy-label">Copy</span>
                 </button>
               </div>
               <p class="panel-note">Covers Roo Code (<code>-a roo</code>), Kilo Code (<code>-a kilo</code>), Zed (<code>-a zed</code>), Windsurf (<code>-a windsurf</code>), OpenClaw (<code>-a openclaw</code>), Hermes Agent (Nous Research) (<code>-a hermes-agent</code>) and, with paths not yet verified, Trae (<code>-a trae</code>). One copy in <code>.agents/skills/</code> serves most of these tools; Claude Code reads only <code>.claude/skills/</code>.</p>
-              <p class="panel-note">Add <code>-a &lt;tool&gt;</code> to choose the tool, or use <code>gh skill install gujurialekha/averforge --pin v2.0.0</code>. <code>npx skills</code> sends anonymous usage data; set <code>DISABLE_TELEMETRY=1</code> to turn it off.</p>
+              <p class="panel-note">Add <code>-a &lt;tool&gt;</code> to choose the tool, or use <code>gh skill install gujurialekha/averforge --pin v2.1.0</code>. <code>npx skills</code> sends anonymous usage data; set <code>DISABLE_TELEMETRY=1</code> to turn it off.</p>
               <dl class="panel-facts">
                 <div><dt>Logo shown:</dt><dd>Codex only (<code>$averforge</code> via <code>agents/openai.yaml</code>); No in tools without skill icons</dd></div>
                 <div><dt>Safety hook included:</dt><dd>Add it with <code>kit.py guard &lt;tool&gt;</code> where the tool has hooks (OpenCode, Trae); elsewhere <code>kit.py guard advisory</code> adds advisory AGENTS.md rules</dd></div>
@@ -1123,7 +1123,7 @@ droid plugin install averforge@averforge</code></pre>
         <a href="https://github.com/gujurialekha/averforge#readme" rel="noopener noreferrer">Documentation</a>
         <a href="https://github.com/gujurialekha/averforge/blob/main/averforge-blueprint.md" rel="noopener noreferrer">Blueprint</a>
         <a href="https://github.com/gujurialekha/averforge/blob/main/CHANGELOG.md" rel="noopener noreferrer">Changelog</a>
-        <a href="https://github.com/gujurialekha/averforge/releases/tag/v2.0.0" rel="noopener noreferrer">Release notes</a>
+        <a href="https://github.com/gujurialekha/averforge/releases/tag/v2.1.0" rel="noopener noreferrer">Release notes</a>
         <a href="https://github.com/gujurialekha/averforge/blob/main/SECURITY.md" rel="noopener noreferrer">Security policy</a>
         <a href="https://github.com/gujurialekha/averforge/blob/main/LICENSE" rel="noopener noreferrer">MIT licence</a>
         <a href="https://github.com/gujurialekha/averforge/blob/main/NOTICE.md" rel="noopener noreferrer">NOTICE</a>

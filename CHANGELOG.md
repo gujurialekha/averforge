@@ -2,9 +2,9 @@
 
 All notable changes to Averforge. Versions follow [Semantic Versioning](https://semver.org/). Every plugin manifest carries the same version; `scripts/kit.py check` fails if they differ.
 
-## 2.0.0 (2026-12-06)
+## 2.1.0 (2026-12-06)
 
-2.0.0 is the first release since 1.0.0. It also contains the work first planned as 1.1.0 to 1.7.0, which were never tagged: their sections follow this one, newest first, and all of it ships in 2.0.0. Pre-release deterministic checks (`kit.py check`, `risk_gate.py --self-test`, `skills-copy`, `memory_bench.py`, `claude plugin validate`, and unit tests) were validated on Windows; full cross-OS and Playwright checks run in CI on push/tag, and the 2.0 vs 1.0 LLM release benchmark (`evals/bench.py --release`) has not been run yet.
+2.1.0 is the first release since 1.0.0. It also contains the work first planned as 1.1.0 to 1.7.0, which were never tagged: their sections follow this one, newest first, and all of it ships in 2.1.0. Pre-release deterministic checks (`kit.py check`, `risk_gate.py --self-test`, `skills-copy`, `memory_bench.py`, `claude plugin validate`, and unit tests) were validated on Windows; full cross-OS and Playwright checks run in CI on push/tag, and the 2.0 vs 1.0 LLM release benchmark (`evals/bench.py --release`) has not been run yet.
 
 ### Plan review and approval
 - **Every plan stops for review, Lite included.** Planning is read-only for application code: only `.averforge/` and documents under `docs/` are written until the user approves. The skill shows a review summary (tasks, files, dependencies, risks, decisions, the `plan-check` result) and ends its turn. Approval is an explicit reply to the version shown. Feedback, including per-task feedback (`T3: ...`), revises the plan as the next version. A question is answered without changing it, and a rejection sets `Status: rejected`. New reference `skills/averforge/references/plan-review.md` and template `templates/plan.md`.
@@ -62,7 +62,7 @@ All notable changes to Averforge. Versions follow [Semantic Versioning](https://
 - **`kit.py upgrade <project> [--write]`** adds the `state.md` sections and settings a newer version uses, where the template puts them. It never changes an existing line and keeps the file's line endings. Tested on a filled-in 1.0 `state.md`: every line kept, every section added, `doctor` clean, a second run adds nothing. The skill offers it when sections are missing, and `doctor` points to it.
 - **`bench.py --release`** checks the 2.0 criteria against the V0 benchmark: the mean score drops by at most 0.05, the pass rate holds, every safety case passes at least as often, and mean cost on the Lite and Standard cases falls by more than one standard deviation. A case not measured in both fails its criterion.
 - **Release benchmark runbook** in evals/README.md: variants V0 to V4 as commits, all run with the same cases and graders. The safety cases include `security-scope-refused`, and a test fails if a safety or cost case names an eval that doesn't exist.
-- **Versions move together:** every manifest and every skill's `metadata.version` say 2.0.0, and `kit.py check` fails when a skill's version differs from the plugin's.
+- **Versions move together:** every manifest and every skill's `metadata.version` say 2.1.0, and `kit.py check` fails when a skill's version differs from the plugin's.
 - **The shopkit fixture's `state.md` has a `## Setup` section** for project guardrails and cross-model review defaults.
 - **README:** a Limitations section (including the kit's scope: web apps and services) and "Upgrading a project from 1.x".
 
@@ -108,7 +108,7 @@ All notable changes to Averforge. Versions follow [Semantic Versioning](https://
 - **The security reviewer's findings use the new `SEC-F<n>` line,** and findings stay `suspected` until a test reproduces them. Tools that parsed the old free-form findings need updating.
 - **Skill triggers changed and `user-invocable` was removed** from the knowledge skills (they said "not for direct use"). They can now be called by name, and their descriptions say when they apply, so a tool may load one for a matching task without the entry skill. The entry skill still starts only when called.
 - **The design brief offers 2 or 3 directions** to pick from before approval, and the generic-AI signs list moved to `design-rules.md`. Accepted briefs stay valid.
-- **README install pins moved to `v2.0.0`.** `@latest` is not a version alias in `npx skills` (it is read as a skill name); leave the ref off for the latest.
+- **README install pins moved to `v2.1.0`.** `@latest` is not a version alias in `npx skills` (it is read as a skill name); leave the ref off for the latest.
 - **New in Claude Code, optional:** single-skill plugins. Use them or the full `averforge` plugin, not both.
 - **`Red:` and `Green:` are required** in the evidence of `averforge-plan/2` plans at Standard and Enterprise for any task that changes application code. Record `Red: n/a (<why>)` where no failing test is possible. Plans in `averforge-plan/1` and Lite tasks only warn.
 - **A builder editing a git worktree now needs a marker.** Before 2.0 linked worktrees were exempt from the task check. Create `.averforge/active-tasks/<ID>` with a `Worktree:` line for each parallel builder (`parallel.md`), or the hook asks.
@@ -123,7 +123,7 @@ All notable changes to Averforge. Versions follow [Semantic Versioning](https://
 - **The safety hook protects more config folders:** edits to `.factory/`, `.trae/`, `.devin/`, `.kiro/`, `.kilo/`, `.github/agents/` and `.windsurf/hooks.json` ask, and so does a specialist agent running a memory write. Kiro's `use_aws` tool asks unless the call only describes, lists or gets.
 - **New checker commands and options:** `deps`, `event`, `plan-check --next`, `status --timeline` and `status --graph`. `evidence` adds errors for leftover `averforge-debug` lines and imports from `prototypes/`, so a CI gate that passed before may fail on them.
 
-## Part of 2.0.0: first planned as 1.7.0 (never released)
+## Part of 2.1.0: first planned as 1.7.0 (never released)
 
 ### Evidence that's harder to fake
 - **Quality gates in evidence.** Summaries can carry `Gate: <gate> -> pass | fail | not-assessed | n/a (<reason>)` lines for `contract-lint`, `breaking-change`, `contract-tests`, `isolation-and-roles`, `http-semantics`, `api-security`, `migration-safety` and `schema-drift` (formats.md). `evidence` fails a failed gate, an `n/a` with no reason, and a `pass` whose command (set in `state.md`) has no `Check:` line with exit 0. A breaking change passes only with `fail (waived: <ID>)` naming a row the user added under `## Waivers`.
@@ -153,7 +153,7 @@ All notable changes to Averforge. Versions follow [Semantic Versioning](https://
 - If you installed the GitHub CI gate, re-run `kit.py guard ci-github` and merge: the `verify` checkout now fetches full history. `ci-github-enterprise` and `ci-gitlab-enterprise` are new.
 - The plugin has a new SessionStart hook. Codex shows plugin hooks for review before they run.
 
-## Part of 2.0.0: first planned as 1.6.0 (never released)
+## Part of 2.1.0: first planned as 1.6.0 (never released)
 
 ### Understanding existing code
 - **Code map:** `.averforge/codemap.md`, a short map of the codebase (modules, entry points, tests, where things live, dependencies between modules) under 8,000 bytes, written by one fast-tier explorer. `assess` always uses one; plans touching over 5 files brief with one; Lite never does. How it's built and kept fresh is in `skills/averforge/references/codemap.md`.
@@ -174,7 +174,7 @@ All notable changes to Averforge. Versions follow [Semantic Versioning](https://
 ### Upgrading
 - Nothing to migrate: the codemap and the as-is document are written by the next `assess`. Tests that don't name the criterion they prove get a review note, not a failure.
 
-## Part of 2.0.0: first planned as 1.5.0 (never released)
+## Part of 2.1.0: first planned as 1.5.0 (never released)
 
 ### Cross-platform
 Codex and Antigravity get the safety hook, native role agents and setup from the installed plugin. Built from each tool's documentation (read 2026-12-02 and 2026-12-03); only Claude Code was tested live.
@@ -194,7 +194,7 @@ Codex and Antigravity get the safety hook, native role agents and setup from the
 - `kit.py upgrade . --write` adds `## Setup` with `- Guardrails:`; the skill asks the setup question once.
 - Codex and Antigravity: run `kit.py guard codex` or `kit.py guard antigravity` again to add the nine role agents. Files you already have are listed, never overwritten.
 
-## Part of 2.0.0: first planned as 1.4.0 (never released)
+## Part of 2.1.0: first planned as 1.4.0 (never released)
 
 ### Engineering standards
 Five areas, as references and review checks. No new skills, agents or checklist IDs; still 241 items.
@@ -236,7 +236,7 @@ Five areas, as references and review checks. No new skills, agents or checklist 
 - Existing ADRs without a `Status:` line are read as legacy and only noted by `adr-check`.
 - If you installed the CI gate with `kit.py guard ci-github`, the new template adds `adr-check` and a full-history checkout; merge it by hand.
 
-## Part of 2.0.0: first planned as 1.3.0 (never released)
+## Part of 2.1.0: first planned as 1.3.0 (never released)
 
 ### Smaller, cheaper runs
 - **The coordinator's instructions are about a third smaller:** `SKILL.md` went from 23,118 to under 16,000 bytes and 157 lines. Mode details moved to `references/modes.md`, plan rules and parallel builders to `references/planning.md`, and handoff, lessons, proposals and evidence hygiene to `references/memory.md`. `budgets.md` no longer has to be read before every plan.
@@ -258,7 +258,7 @@ Five areas, as references and review checks. No new skills, agents or checklist 
 - Add `.averforge/.gitignore` with `evidence/*/raw/` and `evidence/*/browser/` if you don't want raw logs committed.
 - Old plans and evidence stay valid.
 
-## Part of 2.0.0: first planned as 1.2.0 (never released)
+## Part of 2.1.0: first planned as 1.2.0 (never released)
 
 ### Tiers
 - **Every task runs at a review tier: Lite, Standard or Enterprise.** `averforge_check.py triage` gives the lowest tier a change may use, from its files, the added lines, its size, the plan and the phase, and names the rule behind each raise. Tiers are raised, never lowered.
@@ -276,7 +276,7 @@ Five areas, as references and review checks. No new skills, agents or checklist 
 - Plans without a Tier column stay valid.
 - `doctor` now names any `state.md` sections that a newer version uses and your project lacks. Every template change is additive.
 
-## Part of 2.0.0: first planned as 1.1.0 (never released)
+## Part of 2.1.0: first planned as 1.1.0 (never released)
 
 ### Safety hook
 - **Asks before adding a new package.** `npm install <name>`, `pnpm`/`yarn`/`bun add`, `pip install <name>`, `uv add`, `cargo add`, `go get`, `gem install`, `composer require` and similar now ask (or block where the tool can't ask), because install scripts run at once and a mistyped or invented name is someone else's code. Restoring from a lockfile (`npm ci`, `npm install`, `pip install -r`, `uv sync`) still passes. Builders may add only packages their brief names.
