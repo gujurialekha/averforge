@@ -1,0 +1,20 @@
+/* Design tokens: the only place raw colour, size and spacing values live. */
+:root {
+  --color-bg: #fbf8f3;
+  --color-text: #1f2a24;
+  --color-accent: oklch(42% 0.09 160);
+  --color-focus: #1d5c3f;
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --duration-fast: 150ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #121614;
+    --color-text: #e9efe9;
+  }
+}

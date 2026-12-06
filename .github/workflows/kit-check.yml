@@ -4,9 +4,15 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_call:  # release.yml runs these same checks on a version tag
 
 permissions:
   contents: read
+
+# A newer push to the same pull request cancels the run still going; runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -14,6 +20,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       # Pin actions to a full commit SHA (CICD-03). Dependabot proposes SHA updates; review them, don't track tags.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -26,6 +33,32 @@ jobs:
         run: python scripts/kit.py check
       - name: Risk gate self-test
         run: python hooks/risk_gate.py --self-test
+      # The eleven skills copied alone into each agent's skill folder (scripts/agents.json) still work there.
+      - name: Skills install into every agent's folder
+        shell: bash
+        run: |
+          for id in $(python -c "import json; print(' '.join(a['id'] for a in json.load(open('scripts/agents.json'))['agents']))"); do
+            mkdir -p "$RUNNER_TEMP/agents/$id"
+            python scripts/kit.py skills-copy "$id" "$RUNNER_TEMP/agents/$id" > /dev/null || { echo "::error::skills-copy $id"; exit 1; }
+          done
       # Includes installing each tool's guardrails and running its hook command as written (needs sh: Git Bash on Windows).
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+
+  # Claude Code's own manifest and marketplace checks. Needs no credentials (checked with an empty, logged-out config).
+  plugin-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLAUDE_VERSION: "2.1.317"  # same pin as evals.yml; README's verified version
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "22"
+      - name: Install Claude Code
+        run: npm install -g "@anthropic-ai/claude-code@$CLAUDE_VERSION" && claude --version
+      - name: Validate plugin and marketplace
+        run: claude plugin validate . --strict

@@ -1,0 +1,19 @@
+{
+  "name": "averforge-backend",
+  "version": "2.0.0",
+  "description": "Backend engineering, REST/HTTP API, SQL database, multi-tenancy, billing, and integration rules covering API contracts, HTTP semantics, data modelling, migrations, transactions, concurrency, tenant isolation, RBAC/auth boundaries, billing webhooks, and outbound integrations. Use when designing or reviewing server code, REST APIs, database schemas or queries, migrations, multi-tenant isolation, billing, or third-party integrations.",
+  "author": {
+    "name": "Gujuri Alekha",
+    "url": "https://github.com/gujurialekha"
+  },
+  "license": "MIT",
+  "homepage": "https://gujurialekha.github.io/averforge/",
+  "repository": "https://github.com/gujurialekha/averforge",
+  "icon": "./assets/logo.png",
+  "dependencies": [
+    {
+      "name": "averforge-guard",
+      "version": "^2.0.0"
+    }
+  ]
+}

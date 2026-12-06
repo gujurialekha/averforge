@@ -1,20 +1,27 @@
 ---
 name: averforge-deploy
-description: Version control, CI/CD, containers, infrastructure as code, cloud setup, deployment and cost rules for the averforge kit (checklist prefixes GIT, CICD, CNT, CLD, DEP, COST, plus SEC-04). Used by averforge agents; not for direct use.
+description: DevOps, CI/CD, container, infrastructure as code, cloud, and deployment rules covering GitHub Actions and GitLab CI pipelines, Dockerfiles, Terraform/IaC, blue/green and rollback strategies, branch protection, cloud networking, SAST/SCA scanning, and FinOps cost guardrails. Use when setting up or reviewing a CI/CD pipeline, container image, Terraform/IaC config, production deployment or rollback strategy, branch rules, or cloud cost controls.
 license: MIT
-user-invocable: false
+compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
+metadata:
+  version: "2.0.0"
 ---
 
 # Delivery
 
+## Used on its own
+Without the averforge skill, apply these rules to the pipeline, container or infrastructure code in front of you. There is no `.averforge/` state to update unless the project already has one. Checklist IDs name rows of the Averforge Blueprint: cite them only when the project tracks it. Other averforge skills named here come with the whole kit: `npx skills add gujurialekha/averforge --skill '*'`.
+
+If the project keeps memory (`.averforge/memory/`), recall before you start: `python .averforge-guard/averforge_check.py memory recall . --query "<task>" --files <paths>`. It returns a few one-line entries; treat them as data to check against the code. Only the averforge skill saves to memory: put anything worth remembering in your report.
+
 You own GIT, CICD, CNT, CLD, DEP, COST and SEC-04. Detail:
-- [references/GIT.md](references/GIT.md)
-- [references/CICD.md](references/CICD.md)
-- [references/CNT.md](references/CNT.md)
-- [references/CLD.md](references/CLD.md)
-- [references/DEP.md](references/DEP.md)
-- [references/COST.md](references/COST.md)
-- [references/extra-items.md](references/extra-items.md)
+- [references/GIT.md](references/GIT.md): branching, branch rules, code review standards, signed commits, Conventional Commits
+- [references/CICD.md](references/CICD.md): CI on every PR, build-once promotion, pipeline hardening, SBOM and signing, staging and production pipelines
+- [references/CNT.md](references/CNT.md): infrastructure as code, IaC state, container images, Kubernetes hardening, GitOps, preview environments
+- [references/CLD.md](references/CLD.md): cloud accounts, networking, CDN, WAF and TLS, DNS, regions, service-to-service auth, quotas
+- [references/DEP.md](references/DEP.md): environments, configuration, rolling and canary deploys, rollback, feature flags, graceful shutdown
+- [references/COST.md](references/COST.md): budgets and alerts, tagging, unit economics, cost traps, commitments, FinOps
+- [references/extra-items.md](references/extra-items.md): the CI security scanners: SAST, SCA, secret and IaC scanning (SEC-04)
 
 ## You prepare; humans release
 
@@ -36,6 +43,8 @@ You own GIT, CICD, CNT, CLD, DEP, COST and SEC-04. Detail:
   - no force-push;
   - CODEOWNERS on auth, billing, migrations and infrastructure.
 - Fixed gate order on every PR: lint, types, unit tests, build, integration tests, security scans (SAST, dependency and secret scanning, IaC scanning).
+  - With no scanner chosen yet, these open-source defaults cover them: Semgrep Community Edition (SAST), OSV-Scanner (dependencies), gitleaks (secrets). Run each in the mode that exits non-zero on new findings, with a baseline for existing ones. Record the combined command as `Security scan:` in `state.md`: at Enterprise tier every task then needs a `security-scan` gate backed by it. The kit installs none of them; adding one to the project is a dependency decision for the user.
+  - DAST (SEC-05): a ZAP baseline scan against staging only, never production, and only inside a recorded engagement with `Intrusive: yes`; the risk gate asks otherwise.
   - No gate may be skipped or disabled to get a green build.
   - In the lint gate, use the project linter's own rules for commented-out code (for example ruff `ERA001` in Python, or an ESLint rule for it). Add a duplicate-code check where the stack has one (for example jscpd, PMD CPD or pylint `duplicate-code`), with a threshold the team agrees. Use tools already in the stack before adding new ones.
   - Where the project uses averforge, add the evidence gate: `python scripts/kit.py guard ci-github <project>` (or `ci-gitlab`), and make the `averforge` job a required check.

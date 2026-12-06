@@ -1,0 +1,23 @@
+{
+  "averforge-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "P=python3; $P -c '' 2>/dev/null || P=python; $P -c '' 2>/dev/null || { echo '{\"decision\": \"deny\", \"reason\": \"averforge risk gate: python3 or python not found, so this tool call cannot be checked. Blocked.\"}'; exit 0; }; $P ./hooks/risk_gate.py --target antigravity"
+          }
+        ]
+      }
+    ]
+  },
+  "averforge-handoff": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "P=python3; $P -c '' 2>/dev/null || P=python; $P ./hooks/handoff.py --target antigravity"
+      }
+    ]
+  }
+}

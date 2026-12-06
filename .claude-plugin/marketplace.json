@@ -1,6 +1,6 @@
 {
   "name": "averforge",
-  "description": "Claude Code plugin for planning, building, deploying and running web apps, including multi-tenant SaaS, with the Averforge Blueprint.",
+  "description": "Claude Code plugin marketplace for Averforge: open-source AI software engineering kit with 11 Agent Skills, 10 specialist roles, safety hooks, and evidence-based verification.",
   "owner": {
     "name": "Gujuri Alekha",
     "url": "https://github.com/gujurialekha"
@@ -9,7 +9,62 @@
     {
       "name": "averforge",
       "source": "./",
-      "description": "Master build skill plus specialist agents for web app and SaaS development, based on the Averforge Blueprint."
+      "description": "Full Averforge engineering kit for Claude Code: /averforge orchestrator, 11 Agent Skills, 7 builder agents, 3 read-only reviewers, and safety hooks for full-stack and SaaS development."
+    },
+    {
+      "name": "averforge-backend",
+      "source": "./skills/averforge-backend",
+      "description": "Backend engineering, REST/HTTP API, SQL database, multi-tenancy, billing, and integration rules covering API contracts, HTTP semantics, data modelling, migrations, transactions, concurrency, tenant isolation, RBAC/auth boundaries, billing webhooks, and outbound integrations. Use when designing or reviewing server code, REST APIs, database schemas or queries, migrations, multi-tenant isolation, billing, or third-party integrations."
+    },
+    {
+      "name": "averforge-compliance",
+      "source": "./skills/averforge-compliance",
+      "description": "Privacy engineering and regulatory readiness rules covering GDPR, UK GDPR, India DPDP, and CCPA/CPRA trigger registers, records of processing (RoPA), DSAR and erasure, breach response, DPAs and sub-processors, EU Data Act, CRA, AI Act, and accessibility conformance. Use when a feature collects or processes personal data, when assessing regulatory obligations, or when preparing privacy and compliance documentation. Not legal advice."
+    },
+    {
+      "name": "averforge-deploy",
+      "source": "./skills/averforge-deploy",
+      "description": "DevOps, CI/CD, container, infrastructure as code, cloud, and deployment rules covering GitHub Actions and GitLab CI pipelines, Dockerfiles, Terraform/IaC, blue/green and rollback strategies, branch protection, cloud networking, SAST/SCA scanning, and FinOps cost guardrails. Use when setting up or reviewing a CI/CD pipeline, container image, Terraform/IaC config, production deployment or rollback strategy, branch rules, or cloud cost controls."
+    },
+    {
+      "name": "averforge-design",
+      "source": "./skills/averforge-design",
+      "description": "Software architecture, technology selection, and documentation rules covering ADRs, C4 diagrams, modular monolith vs microservices, multi-tenancy and decomposition decisions, stack and database selection, open-source licence risk, and codebase architecture assessment. Use when choosing a tech stack or data store, designing system architecture, writing an ADR or HLD/LLD, deciding how to split a service, or documenting an existing codebase."
+    },
+    {
+      "name": "averforge-frontend",
+      "source": "./skills/averforge-frontend",
+      "description": "Frontend and UI engineering rules covering static, SSR, and CSR rendering, responsive layout, Core Web Vitals budgets, WCAG 2.2 AA accessibility, component states, design briefs and tokens, motion, honest UX copy, CSP, state management, i18n, and UI lint. Use when building or reviewing a web page, HTML/CSS UI, accessible component, or design brief, fixing Core Web Vitals or layout bugs, or running ui-lint on UI code."
+    },
+    {
+      "name": "averforge-operate",
+      "source": "./skills/averforge-operate",
+      "description": "SRE, observability, reliability, and production operations rules covering SLIs/SLOs and burn-rate alerts, structured logs, metrics, and traces, database backups and disaster recovery (RPO/RTO), peak-load testing, launch readiness reviews, runbooks, and incident response. Use when defining SLOs or alerts, adding telemetry, planning backups or DR drills, running a pre-launch readiness check, or handling production incidents."
+    },
+    {
+      "name": "averforge-plan",
+      "source": "./skills/averforge-plan",
+      "description": "Product discovery, PRD, and software requirements rules covering brainstorming, problem framing, four product risks, sourced market and competitor research, user stories, acceptance criteria IDs, measurable NFR scenarios, regulatory screening, and build-vs-buy analysis. Use when turning a product idea into requirements, writing or reviewing a PRD, defining user stories or software scope, or specifying measurable non-functional requirements."
+    },
+    {
+      "name": "averforge-security",
+      "source": "./skills/averforge-security",
+      "description": "Application security, identity, and threat modeling rules covering NIST 800-63B-4 passwords, MFA and passkeys, OAuth 2.1/RFC 9700, sessions, RBAC authorisation, OWASP Top 10:2025, API Security Top 10, ASVS 5.0, secrets management, SSRF, XSS, and LLM security risks. Use when designing or auditing authentication, authorisation, sessions, secrets handling, or security-sensitive web code, or when creating a threat model."
+    },
+    {
+      "name": "averforge-testing",
+      "source": "./skills/averforge-testing",
+      "description": "Testing, test-driven development (TDD Red/Green), systematic debugging, and verification rules covering failing tests first, unit and edge-case tests, tenant isolation and API contract suites, Playwright E2E and browser QA, load testing, and migration rehearsal. Use when writing or reviewing unit, integration, or E2E tests, reproducing a bug with a failing test, debugging a failure, or planning a test strategy."
+    },
+    {
+      "name": "averforge-review",
+      "source": "./skills/averforge-review",
+      "description": "Independent code review, design scorecard, function-design standard, Definition of Done, and pre-launch readiness checklist for web-app and SaaS changes. Use when reviewing a git diff or pull request for scope, correctness, security, tests, and simplicity, evaluating UI screenshots against a design brief, or checking a release against a launch checklist."
+    },
+    {
+      "name": "averforge-guard",
+      "source": "./plugins/averforge-guard",
+      "description": "Averforge's safety hook on its own. Installed with any single Averforge skill plugin; the full averforge plugin already includes it."
     }
   ]
 }

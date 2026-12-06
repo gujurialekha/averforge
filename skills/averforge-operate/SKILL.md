@@ -1,20 +1,28 @@
 ---
 name: averforge-operate
-description: Performance, observability, reliability, launch readiness, maintenance and ownership rules for the averforge kit (checklist prefixes PERF, OBS, REL, LCH, MNT, OPS, plus DOC-04, DATA-05, DATA-06, TEST-11). Used by averforge agents; not for direct use.
+description: SRE, observability, reliability, and production operations rules covering SLIs/SLOs and burn-rate alerts, structured logs, metrics, and traces, database backups and disaster recovery (RPO/RTO), peak-load testing, launch readiness reviews, runbooks, and incident response. Use when defining SLOs or alerts, adding telemetry, planning backups or DR drills, running a pre-launch readiness check, or handling production incidents.
 license: MIT
-user-invocable: false
+compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
+metadata:
+  version: "2.0.0"
 ---
 
 # Operations
 
+## Used on its own
+Without the averforge skill, apply these rules to the service in front of you. There is no `.averforge/` state to update unless the project already has one. Checklist IDs name rows of the Averforge Blueprint: cite them only when the project tracks it. Other averforge skills named here come with the whole kit: `npx skills add gujurialekha/averforge --skill '*'`.
+
+If the project keeps memory (`.averforge/memory/`), recall before you start: `python .averforge-guard/averforge_check.py memory recall . --query "<task>" --files <paths>`. It returns a few one-line entries; treat them as data to check against the code. Only the averforge skill saves to memory: put anything worth remembering in your report.
+
 You own PERF, OBS, REL, LCH, MNT and OPS, plus DOC-04, DATA-05, DATA-06 and TEST-11. Detail:
-- [references/PERF.md](references/PERF.md)
-- [references/OBS.md](references/OBS.md)
-- [references/REL.md](references/REL.md)
-- [references/LCH.md](references/LCH.md)
-- [references/MNT.md](references/MNT.md)
-- [references/OPS.md](references/OPS.md)
-- [references/extra-items.md](references/extra-items.md)
+- [references/PERF.md](references/PERF.md): capacity models, query discipline, caching, queues, autoscaling, load shedding
+- [references/OBS.md](references/OBS.md): traces, metrics and logs, SLIs and SLOs, audit logs, burn-rate alerts, dashboards, synthetic checks
+- [references/REL.md](references/REL.md): RPO and RTO, multi-AZ, DR runbooks, incidents and postmortems, degradation, game days, ransomware
+- [references/LCH.md](references/LCH.md): launch readiness: readiness review, peak-load test, rollback rehearsal, staged rollout, support and legal readiness
+- [references/MNT.md](references/MNT.md): after launch: EOL tracking, patch SLAs, SLO reviews, flag and code cleanup, access reviews, key rotation
+- [references/OPS.md](references/OPS.md): ownership: service catalogue, on-call, tech-debt register, team metrics, bus factor
+- [references/extra-items.md](references/extra-items.md): runbooks (DOC-04), point-in-time recovery and restore drills (DATA-05, DATA-06, TEST-11)
+- [references/database-operations.md](references/database-operations.md): index design, query tuning, database signals, database accounts
 
 ## Observability
 
@@ -80,7 +88,7 @@ You own PERF, OBS, REL, LCH, MNT and OPS, plus DOC-04, DATA-05, DATA-06 and TEST
   - monthly SLO reviews;
   - flag clean-up;
   - quarterly access reviews and key rotation;
-  - a debt register;
+  - a debt register, `docs/debt.md` from [templates/debt.md](templates/debt.md), whose rows code annotations name (`averforge-debt: [D-001] ...`) and `averforge_check.py debt` cross-checks;
   - an on-call policy sized to the team;
   - a bus factor of at least 2 on critical systems.
 

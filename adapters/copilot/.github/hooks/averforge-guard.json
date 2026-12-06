@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "P=python3; $P -c '' 2>/dev/null || P=python; $P -c '' 2>/dev/null || { echo '{\"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"averforge risk gate: python3 or python not found, so this tool call cannot be checked. Blocked.\"}'; exit 0; }; $P .averforge-guard/risk_gate.py --target copilot",
+        "powershell": "python .averforge-guard/risk_gate.py --target copilot",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | DISC-01 | Problem statement, target segment, outcome metrics (one north-star plus guardrail metrics) | M | MVP | P0 | – | 32 |
 | DISC-02 | Four-risk assessment per major feature (value, usability, feasibility, viability). Test the riskiest assumption first | M | MVP | P0 | DISC-01 | 31 |
-| DISC-03 | Functional requirements as user stories or jobs with acceptance criteria. Explicit non-goals | M | MVP | P0 | DISC-01 | 28 |
+| DISC-03 | Functional requirements as user stories or jobs with acceptance criteria. Explicit non-goals. A domain glossary and business rules with IDs (BR-001) once the domain has terms or rules worth fixing | M | MVP | P0 | DISC-01 | 28 |
 | DISC-04 | NFRs as measurable quality-attribute scenarios: availability SLO, p95/p99 latency, RPO/RTO, throughput, data residency, accessibility level, browser support, retention. Checked against ISO/IEC 25010:2023 | M | MVP | P0 | DISC-01 | 29, 30 |
 | DISC-05 | Customer model: B2C, SMB B2B or enterprise. Drives SSO, audit, DPA, residency and tenancy needs | M | MVP | P0 | DISC-01 | – |
 | DISC-06 | Regulatory scoping screen: personal data, EU/UK/India/California users, consumer-facing, payments, PHI, AI features, products with a cloud back-end | M | MVP | P0 | DISC-05 | – |

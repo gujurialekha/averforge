@@ -1,0 +1,30 @@
+name: release
+
+# Runs on a version tag (v1.2.3). Fails if the tag doesn't match the plugin version, then runs every kit check
+# (kit-check.yml: kit.py check, risk-gate self-test, unit tests on three OSes, claude plugin validate --strict).
+# It only checks the release; it publishes nothing.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      # kit.py check already fails when the manifests disagree with each other, so one manifest stands for all.
+      - name: Tag matches the plugin version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 -c 'import json,os,sys; v=json.load(open(".claude-plugin/plugin.json"))["version"]; t=os.environ["TAG"]; sys.exit(0 if t=="v"+v else f"tag {t} does not match plugin version {v}")'
+
+  checks:
+    needs: version
+    uses: ./.github/workflows/kit-check.yml

@@ -1,0 +1,17 @@
+{
+  "_source": "From docs: https://code.claude.com/docs/en/hooks (PreToolUse input), read 2026-12-02; Glob input keys (pattern, path) from Claude Code's Glob tool schema, 2026-12-03",
+  "_basis": "documented fields",
+  "_expect": "ask",
+  "event": {
+    "session_id": "abc123",
+    "transcript_path": "/home/user/.claude/projects/x/transcript.jsonl",
+    "cwd": "/home/user/my-project",
+    "permission_mode": "default",
+    "hook_event_name": "PreToolUse",
+    "tool_use_id": "toolu_01ABC127",
+    "tool_name": "Glob",
+    "tool_input": {
+      "pattern": "**/*.pem"
+    }
+  }
+}

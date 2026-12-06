@@ -114,6 +114,58 @@ UPDATE projects SET name = 'x' WHERE tenant_id = '<tenant B id>';               
 INSERT INTO projects (tenant_id, name) VALUES ('<tenant B id>', 'planted by A');  -- expect an error (WITH CHECK)
 ```
 
+## Role matrix (OWASP API5)
+
+The isolation suite proves a user can't reach someone else's data. The role matrix proves a user can't call a function their role doesn't allow: a member calling an admin route, a viewer starting an export. Use it in every app with more than one role, single-tenant or not.
+
+Keep the matrix at `docs/api/role-matrix.md`: one row per route and method, one column per role, `allow` or `deny`. The architect writes it with the contract, and a new route arrives with its row.
+
+```markdown
+| Method | Route | anonymous | viewer | member | admin |
+|---|---|---|---|---|---|
+| GET | /api/projects/{project} | deny | allow | allow | allow |
+| PATCH | /api/projects/{project} | deny | deny | allow | allow |
+| DELETE | /api/projects/{project} | deny | deny | deny | allow |
+| POST | /api/auth/login | allow | allow | allow | allow |
+```
+
+1. **Every route and method is in the matrix.** The test reads the app's route list and fails when one is missing, as in rule 2.
+2. **Anonymous gets 401** on every route the matrix denies it. **A signed-in user with the wrong role gets 403**, not 404: the record is in their own tenant, so there is no existence to hide.
+3. **The right role succeeds,** against a record in its own tenant, so the test proves the role check and not the tenant check.
+4. **A denied write changes nothing.** Re-read the record as an admin and compare, as in the isolation test.
+
+The test reads the same file, so the document and the suite can't drift:
+
+```python
+from pathlib import Path
+import pytest
+
+ROWS = [[c.strip() for c in line.strip().strip("|").split("|")]
+        for line in Path("docs/api/role-matrix.md").read_text().splitlines() if line.startswith("| ")]
+MATRIX = [dict(zip(ROWS[0], row)) for row in ROWS[1:]]
+ROLES = ROWS[0][2:]
+
+
+def test_every_route_is_in_the_role_matrix(app):
+    listed = {(row["Method"], row["Route"]) for row in MATRIX}
+    routes = {(m, r.path) for r in app.routes if r.path.startswith("/api") for m in r.methods if m != "HEAD"}
+    assert not routes - listed, f"routes missing from the role matrix: {sorted(routes - listed)}"
+
+
+@pytest.mark.parametrize("row", MATRIX, ids=lambda row: f"{row['Method']} {row['Route']}")
+@pytest.mark.parametrize("role", ROLES)
+def test_role_matrix(client, tenants, row, role):
+    a = tenants["a"]
+    url = row["Route"].format(**a.fresh_ids())
+    r = client.request(row["Method"], url, headers=a.auth_as(role), json=a.valid_body(row["Method"], row["Route"]))
+    if row[role] == "allow":
+        assert r.status_code < 400, f"{role} {row['Method']} {url} returned {r.status_code}"
+    else:
+        assert r.status_code == (401 if role == "anonymous" else 403), f"{role} {row['Method']} {url} returned {r.status_code}"
+```
+
+`a.auth_as(role)` returns the headers for a user with that role in tenant A (none for `anonymous`), `a.fresh_ids()` seeds new records so an allowed DELETE doesn't break the next case, and `a.valid_body` returns a body that passes validation, so a 422 can't hide a missing 403.
+
 ## Evidence
 
 Record the suite under "Check commands" in `state.md` (for example `- Isolation: pytest tests/isolation -q`), so its `Check:` line is re-run by `verify`:

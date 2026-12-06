@@ -63,7 +63,7 @@ Columns: **Tag** = M/S/O · **Tier** = MVP/ENT · **Ph** = phase · **Dep** = it
 |---|---|---|---|---|---|---|
 | DISC-01 | Problem statement, target segment, outcome metrics (one north-star plus guardrail metrics) | M | MVP | P0 | – | 32 |
 | DISC-02 | Four-risk assessment per major feature (value, usability, feasibility, viability). Test the riskiest assumption first | M | MVP | P0 | DISC-01 | 31 |
-| DISC-03 | Functional requirements as user stories or jobs with acceptance criteria. Explicit non-goals | M | MVP | P0 | DISC-01 | 28 |
+| DISC-03 | Functional requirements as user stories or jobs with acceptance criteria. Explicit non-goals. A domain glossary and business rules with IDs (BR-001) once the domain has terms or rules worth fixing | M | MVP | P0 | DISC-01 | 28 |
 | DISC-04 | NFRs as measurable quality-attribute scenarios: availability SLO, p95/p99 latency, RPO/RTO, throughput, data residency, accessibility level, browser support, retention. Checked against ISO/IEC 25010:2023 | M | MVP | P0 | DISC-01 | 29, 30 |
 | DISC-05 | Customer model: B2C, SMB B2B or enterprise. Drives SSO, audit, DPA, residency and tenancy needs | M | MVP | P0 | DISC-01 | – |
 | DISC-06 | Regulatory scoping screen: personal data, EU/UK/India/California users, consumer-facing, payments, PHI, AI features, products with a cloud back-end | M | MVP | P0 | DISC-05 | – |
@@ -84,7 +84,7 @@ Columns: **Tag** = M/S/O · **Tier** = MVP/ENT · **Ph** = phase · **Dep** = it
 | ARCH-06 | Transactional outbox for DB write plus event publish. Idempotent consumers | S: any async publish | MVP | P2 | ARCH-05 | 66, 79 |
 | ARCH-07 | Sagas with compensating actions for cross-service workflows | S: distributed workflow | ENT | P2 | ARCH-05 | 36 |
 | ARCH-08 | Well-Architected self-review against the common pillars (operational excellence, security, reliability, performance, cost, sustainability). Lightweight for MVP | M | MVP | P3 | ARCH-01 | 12, 13, 33 |
-| ARCH-09 | Architecture fitness functions in CI (dependency and module rules) | O | ENT | P2 | ARCH-03 | 11 |
+| ARCH-09 | Architecture fitness functions in CI (dependency and module rules). Import cycles (`deps`) count | S: two or more modules | MVP | P2 | ARCH-03 | 11 |
 | ARCH-10 | Cell or deployment-stamp architecture for blast-radius containment | S: large scale / isolation tier | ENT | P6 | ARCH-04 | 75, 190 |
 | ARCH-11 | Dependency failure-mode analysis: timeouts, single-layer retries, circuit breakers, degraded modes | M | MVP | P1 | ARCH-01 | 68, 188 |
 
@@ -134,14 +134,14 @@ Columns: **Tag** = M/S/O · **Tier** = MVP/ENT · **Ph** = phase · **Dep** = it
 ### 06 Data (DATA)
 | ID | Item | Tag | Tier | Ph | Dep | Refs |
 |---|---|---|---|---|---|---|
-| DATA-01 | Data model with time-ordered keys (UUIDv7). In a multi-tenant app, tenant_id on every tenant-owned table | M | MVP | P1 | ARCH-02, ARCH-04 | 54, 56 |
+| DATA-01 | Data model with the key strategy decided in an ADR (bigint identity or UUIDv7). IDs are never security capabilities. In a multi-tenant app, tenant_id on every tenant-owned table | M | MVP | P1 | ARCH-02, ARCH-04 | 54, 56 |
 | DATA-02 | Migrations as code with expand/contract. Bound DDL lock waits and statement time (e.g. PostgreSQL lock_timeout/statement_timeout). Batched backfills run outside the deploy | M | MVP | P2 | DATA-01 | 70, 150, 156 |
 | DATA-03 | Integrity in the DB: FK, unique (tenant-scoped), CHECK and NOT NULL constraints | M | MVP | P2 | DATA-01 | – |
 | DATA-04 | Connection pooling. Under transaction-level pooling keep no session state and scope tenant context to the transaction (e.g. PostgreSQL SET LOCAL) | M | MVP | P2 | DATA-01 | 67 |
 | DATA-05 | Point-in-time recovery (base backup plus continuous transaction-log archiving, e.g. PostgreSQL WAL). Alert on archive gaps. Encrypted copy in a separate account plus an offline copy. **Enabled before any real customer data lands** | M | MVP | P2 | – | 80, 189, 202 |
 | DATA-06 | Scheduled restore drills that measure RPO and RTO | M | MVP | P4 | DATA-05 | 189 |
 | DATA-07 | Data classification. Encryption in transit and at rest. Field-level encryption for high-sensitivity fields | M | MVP | P2 | DISC-06 | 111 |
-| DATA-08 | Retention schedule in code. Soft delete followed by a scheduled hard purge. Backups expire | M | MVP | P3 | PRIV-01 | 83, 266, 269 |
+| DATA-08 | Retention schedule in code; backups expire (M). Soft delete only where undo or recovery is required, always followed by a scheduled hard purge (S: undo or recovery) | M / S | MVP | P3 | PRIV-01 | 83, 266, 269 |
 | DATA-09 | Read replicas with read-your-writes routing and lag alerts | S: read scaling | ENT | P6 | PERF-03 | 81, 217 |
 | DATA-10 | Partitioning when a table outgrows memory. Sharding only after partitioning is exhausted | S: scale | ENT | P6 | DATA-09 | 82, 218 |
 | DATA-11 | DB major-version upgrade plan within the support window | M | MVP | P5 | STACK-04 | 53 |
@@ -207,7 +207,7 @@ Columns: **Tag** = M/S/O · **Tier** = MVP/ENT · **Ph** = phase · **Dep** = it
 ### 10 Testing and QA (TEST)
 | ID | Item | Tag | Tier | Ph | Dep | Refs |
 |---|---|---|---|---|---|---|
-| TEST-01 | Test strategy: test shape per architecture, quality gates, ownership | M | MVP | P1 | ARCH-03 | 140, 141 |
+| TEST-01 | Test strategy: test shape per architecture, quality gates, ownership. Each code change records its new test failing first and passing after (Red, Green) | M | MVP | P1 | ARCH-03 | 140, 141 |
 | TEST-02 | Unit tests plus integration tests against real backing services (the same engine and version as production) | M | MVP | P2 | TEST-01 | 140, 158 |
 | TEST-03 | Isolation suite: every endpoint called with another user's IDs, and another tenant's IDs in a multi-tenant app | M | MVP | P2 | IAM-09, SAAS-03 | 97, 102 |
 | TEST-04 | Contract tests: schema validation, plus consumer-driven contracts once there are 2 or more services | S | MVP | P2 | API-01 | 142 |
@@ -281,8 +281,8 @@ Columns: **Tag** = M/S/O · **Tier** = MVP/ENT · **Ph** = phase · **Dep** = it
 ### 16 Performance and scalability (PERF)
 | ID | Item | Tag | Tier | Ph | Dep | Refs |
 |---|---|---|---|---|---|---|
-| PERF-01 | Capacity model from the NFRs (peak RPS, data growth) with headroom and growth alerts | M | MVP | P3 | DISC-04 | 234 |
-| PERF-02 | Query discipline: EXPLAIN plans, N+1 detection, indexes leading with tenant_id | M | MVP | P2 | DATA-01 | 55, 65 |
+| PERF-01 | Capacity model from the NFRs (peak RPS, data growth) with headroom and growth alerts. A recorded perf check gates Enterprise changes (perf-budget) | M | MVP | P3 | DISC-04 | 234 |
+| PERF-02 | Query discipline: EXPLAIN plans, N+1 detection. In a multi-tenant app, indexes for tenant-scoped queries lead with tenant_id | M | MVP | P2 | DATA-01 | 55, 65 |
 | PERF-03 | CDN for static assets (M). App-level cache only when measurements justify it, then with soft and hard TTL, per-key request coalescing, tenant-keyed entries and a cold-cache test (S) | M / S | MVP | P3 | – | 207 |
 | PERF-04 | Queue-based load levelling, with consumer concurrency bounded by downstream capacity | M | MVP | P3 | API-10 | 205 |
 | PERF-05 | Autoscaling with limits. Pre-provision capacity so recovery does not depend on the control plane | S | MVP | P3 | – | 178, 219 |
@@ -291,7 +291,7 @@ Columns: **Tag** = M/S/O · **Tier** = MVP/ENT · **Ph** = phase · **Dep** = it
 ### 17 Observability (OBS)
 | ID | Item | Tag | Tier | Ph | Dep | Refs |
 |---|---|---|---|---|---|---|
-| OBS-01 | OpenTelemetry traces, metrics and logs with correlation IDs. tenant_id on spans and logs | M | MVP | P2 | – | 184, 204 |
+| OBS-01 | OpenTelemetry traces, metrics and logs with correlation IDs. tenant_id on spans and logs. A recorded telemetry check gates Enterprise changes (observability) | M | MVP | P2 | – | 184, 204 |
 | OBS-02 | Structured logs. Never log secrets, tokens or PII. Retention set | M | MVP | P2 | – | 197 |
 | OBS-03 | SLIs and SLOs per critical journey. Error-budget policy | M | MVP | P3 | DISC-04 | 187 |
 | OBS-04 | Immutable security and tenant audit log with its own retention | M | MVP | P3 | – | 197 |
@@ -345,7 +345,7 @@ Columns: **Tag** = M/S/O · **Tier** = MVP/ENT · **Ph** = phase · **Dep** = it
 | ID | Item | Tag | Tier | Ph | Dep | Refs |
 |---|---|---|---|---|---|---|
 | DOC-01 | README and onboarding (local setup is scripted). Architecture overview | M | MVP | P1 | – | – |
-| DOC-02 | Design docs for significant changes (goals, non-goals, alternatives), alongside ADRs | M | MVP | P1 | – | 28 |
+| DOC-02 | Design docs for significant changes (goals, non-goals, alternatives), alongside ADRs, written to one writing standard in the glossary's terms | M | MVP | P1 | – | 28 |
 | DOC-03 | API reference generated from OpenAPI. Public changelog | M | MVP | P2 | API-01 | 52 |
 | DOC-04 | A runbook for every alert and operational task, updated whenever it is used | M | MVP | P3 | OBS-05 | 44 |
 | DOC-05 | Docs as code, reviewed in PRs. User docs organised by a clear type structure (e.g. Diátaxis) | M | MVP | P2 | – | 14, 25 |
@@ -393,7 +393,7 @@ Columns: **Tag** = M/S/O · **Tier** = MVP/ENT · **Ph** = phase · **Dep** = it
 |---|---|---|---|---|---|---|
 | OPS-01 | Service catalogue: owner, on-call, runbooks, SLOs, dependencies | S (MVP) / M (ENT) | MVP | P4 | – | 238 |
 | OPS-02 | On-call policy sized to the team: paging hours, escalation path (including vendor or managed support), load tracked per shift, compensation. Google's benchmark (≤ 25% of time on-call, ≤ 2 incidents per 12 h shift) is a target for larger teams, not an MVP rule | M | MVP | P5 | REL-04 | 262 |
-| OPS-03 | Tech-debt register using the debt quadrant. Capacity reserved every cycle | M | MVP | P5 | – | 235 |
+| OPS-03 | Tech-debt register using the debt quadrant, each row with an owner and a trigger, and code shortcuts naming their row. Capacity reserved every cycle | M | MVP | P5 | – | 235 |
 | OPS-04 | Team-level metrics (DORA, SPACE). Never individual targets | S: 2 or more teams | ENT | P5 | CICD-06 | 237, 261 |
 | OPS-05 | Bus factor of at least 2 on every critical system | M | MVP | P5 | DOC-04 | 263 |
 | OPS-06 | Platform as a product (golden paths) | S: multiple teams | ENT | P6 | – | 236 |
@@ -587,7 +587,7 @@ Every domain uses the same template. "Implement" refers to the IDs in §1 and ad
   - Outbound call resilience.
 - **Why it matters.** The API is a long-lived contract with customers and integrators. In practice, many production incidents in this layer come from retries, timeouts, duplicates and partial failures rather than from business rules [188].
 - **Implement.** API-01…13. API-13 covers file uploads.
-  - **OpenAPI.** The latest is 3.2.1. 3.2.0 (2025-09-23) added a `QUERY` method, streaming media types and hierarchical tags [52, 71].
+  - **OpenAPI.** The latest is 3.2.1 (2026-09-10), which adds clarifications. 3.2.0 (released 2025-09-19; announced 2025-09-23) added the `query` operation for the HTTP QUERY method (now RFC 10008), `additionalOperations` for other methods, streaming media types with `itemSchema` (`text/event-stream`, `application/jsonl`) and hierarchical tags [52, 71, 282].
   - **Errors.** Use RFC 9457 Problem Details [48].
   - **Idempotency.** The IETF Idempotency-Key header is still a draft (-09, 2026-11-21) [49]. The de facto reference behaviour:
     - store the first response for each key;
@@ -648,7 +648,7 @@ Every domain uses the same template. "Implement" refers to the IDs in §1 and ad
   - Scaling path.
 - **Why it matters.** Data loss and cross-tenant leaks are the incidents a SaaS company may not survive. AWS names a change of protocol or data format as the most common reason a rollback is impossible [156], and a schema change is a data-format change.
 - **Implement.** DATA-01…12. PostgreSQL appears below as the worked example. Every requirement has an equivalent in other relational engines (lock-wait bounds, transaction-scoped context, log-based PITR, DB-enforced row filtering or per-tenant schemas).
-  - **Keys.** UUIDv7 (RFC 9562, 2024) is time-ordered and index-friendly [56]. PostgreSQL 18 ships `uuidv7()` [54].
+  - **Keys.** Decide the key strategy in an ADR. A bigint identity suits keys generated by one database. UUIDv7 (RFC 9562, 2024) can be generated anywhere and is time-ordered, with better index locality than v4; RFC 9562 says to use v7 instead of v1 or v6 [56]. PostgreSQL 18 ships `uuidv7()` [54]. RFC 9562 also says UUIDs must not be used as security capabilities, so authorise every access (IAM-09).
   - **Zero-downtime migrations.**
     - `ALTER TABLE` can take an ACCESS EXCLUSIVE lock and queue all later traffic behind it, so set `lock_timeout` and retry [70].
     - Backfill in batches outside the deploy.
@@ -660,11 +660,11 @@ Every domain uses the same template. "Implement" refers to the IDs in §1 and ad
   - **Partitioning.** Worthwhile mainly when a table would exceed server memory. Dropping a partition beats `DELETE` for retention [82, 218].
 - **Practices.**
   - Put constraints in the database, not only in the application.
-  - Lead indexes with tenant_id.
+  - In a multi-tenant app, lead indexes for tenant-scoped queries with tenant_id.
   - Never run DDL from application startup.
   - Run migrations in their own pipeline step with a timeout.
   - Track schema-drift checks.
-  - Use soft delete with a scheduled hard purge.
+  - Use soft delete only where undo or recovery is required, always with a scheduled hard purge.
   - Write the retention policy as code.
 - **Mistakes, risks and edge cases.**
   - Unique constraints that are not tenant-scoped (email unique globally when it should be unique per tenant).
@@ -683,7 +683,7 @@ Every domain uses the same template. "Implement" refers to the IDs in §1 and ad
   - Migration playbook.
   - Backup/PITR configuration and a measured restore.
   - Retention schedule.
-  - Scaling-path ADR (index → replica → partition → shard).
+  - Scaling-path ADR (indexes → caching → read replicas → partitioning → sharding or cells).
 - **Depends on → feeds.** ARCH, SAAS → API, PRIV, REL, PERF.
 
 ## 2.7 Authentication, authorisation and access control
@@ -1827,7 +1827,7 @@ Each decision gets an ADR in P1. "Reversal cost" means the cost of changing your
 Tick every box, or record a signed exception that names an owner and a date.
 
 **Architecture and decisions**
-- [ ] ADRs accepted for DEC-01–DEC-16. C4 L1/L2 current. Dependency failure-mode table complete (ARCH-01/02/11).
+- [ ] ADRs accepted for DEC-01–DEC-16. HLD and its C4 L1/L2 current. Dependency failure-mode table complete (ARCH-01/02/11).
 - [ ] Well-Architected review done. High-risk items fixed or accepted (ARCH-08).
 
 **Security**

@@ -1,0 +1,19 @@
+{
+  "name": "averforge-design",
+  "version": "2.0.0",
+  "description": "Software architecture, technology selection, and documentation rules covering ADRs, C4 diagrams, modular monolith vs microservices, multi-tenancy and decomposition decisions, stack and database selection, open-source licence risk, and codebase architecture assessment. Use when choosing a tech stack or data store, designing system architecture, writing an ADR or HLD/LLD, deciding how to split a service, or documenting an existing codebase.",
+  "author": {
+    "name": "Gujuri Alekha",
+    "url": "https://github.com/gujurialekha"
+  },
+  "license": "MIT",
+  "homepage": "https://gujurialekha.github.io/averforge/",
+  "repository": "https://github.com/gujurialekha/averforge",
+  "icon": "./assets/logo.png",
+  "dependencies": [
+    {
+      "name": "averforge-guard",
+      "version": "^2.0.0"
+    }
+  ]
+}

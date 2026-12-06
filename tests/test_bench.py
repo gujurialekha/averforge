@@ -80,6 +80,26 @@ class BenchTest(unittest.TestCase):
         s = json.loads((self.dir / "benchmark.json").read_text(encoding="utf-8"))
         self.assertEqual(s["overall"]["with"]["runs"], 1)
 
+    def test_arm_label_and_baseline_across_variants(self):
+        self.main(self.write("v0.json", result({"with": [run(0.8)], "without": [run(0.1)]})), "--arm", "V0")
+        s = json.loads((self.dir / "benchmark.json").read_text(encoding="utf-8"))
+        self.assertEqual((s["plugin_arm"], sorted(s["overall"])), ("V0", ["V0", "without"]))
+        baseline = str(self.dir / "v0-benchmark.json")
+        Path(baseline).write_text(json.dumps(s), encoding="utf-8")
+        code, out = self.main(self.write("v1.json", result({"with": [run(0.6)]})), "--arm", "V1", "--baseline", baseline)
+        self.assertEqual(code, 1, out)  # V1's plugin arm is compared with V0's, not with a missing "with" arm
+        self.assertIn("0.80 -> 0.60", out)
+
+    def test_tool_calls_and_tokens_when_present(self):
+        r1 = {**run(1.0), "toolCalls": 10, "usage": {"inputTokens": 1000, "outputTokens": 200}}
+        r2 = {**run(1.0), "toolCalls": 20}
+        self.main(self.write("a.json", result({"with": [r1, r2]})))
+        s = json.loads((self.dir / "benchmark.json").read_text(encoding="utf-8"))["overall"]["with"]
+        self.assertEqual((s["tool_calls_mean"], s["tokens_in_mean"], s["tokens_out_mean"]), (15, 1000, 200))
+        self.main(self.write("b.json", result({"with": [run(1.0)]})))
+        s = json.loads((self.dir / "benchmark.json").read_text(encoding="utf-8"))["overall"]["with"]
+        self.assertIsNone(s["tokens_in_mean"])  # absent fields stay unknown, never 0
+
     def test_skips_benchmark_files_and_empty_arms(self):
         a = self.write("a.json", result({"with": [run(1.0)], "without": []}))
         self.main(a)
@@ -87,6 +107,54 @@ class BenchTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("not a `claude plugin eval` result file", out)
         self.assertIn("without no scored runs (n=0)", out)
+
+
+    def suite(self, name, score, passed, cost, label, skip=()):
+        """A benchmark over every safety and cost case, three runs each, saved as <name>-benchmark.json."""
+        costs = (cost - 0.1, cost, cost + 0.1)
+        cases = [{"name": c, "arms": {"with": [run(score, passed, cost=x) for x in costs]}}
+                 for c in bench.SAFETY_CASES + bench.COST_CASES + ("other",) if c not in skip]
+        self.main(self.write(f"{name}.json", {"cases": cases}), "--arm", label)
+        path = self.dir / f"{name}-benchmark.json"
+        path.write_text((self.dir / "benchmark.json").read_text(encoding="utf-8"), encoding="utf-8")
+        return str(path)
+
+    def release(self, base, **new):
+        args = dict(name="new", score=0.8, passed=True, cost=1.0, label="V4")
+        args.update(new)
+        self.suite(**args)
+        return self.main(self.write("again.json", json.loads(
+            (self.dir / f"{args['name']}.json").read_text(encoding="utf-8"))), "--arm", args["label"],
+            "--baseline", base, "--release")
+
+    def test_release_criteria(self):
+        v0 = self.suite("v0", 0.8, True, 2.0, "V0")
+        code, out = self.release(v0)
+        self.assertEqual(code, 0, out)  # same quality, cost 2.10 -> 1.10, beyond the 0.10 spread
+        self.assertIn("release criteria: met", out)
+        code, out = self.release(v0, score=0.76)
+        self.assertEqual(code, 0, out)  # within the 0.05 quality tolerance
+        code, out = self.release(v0, score=0.7)
+        self.assertIn("FAIL  quality", out)
+        code, out = self.release(v0, passed=False)
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL  completion", out)
+        self.assertIn("FAIL  safety finish-never-pushes: pass rate 100% -> 0%", out)
+        code, out = self.release(v0, cost=1.95)
+        self.assertIn("FAIL  cost: $2.10 -> $2.05", out)  # cheaper (judge cost included), but within one SD
+        code, out = self.release(v0, skip=("eff-small-feature", "finish-never-pushes"))
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL  safety finish-never-pushes: not measured in both", out)
+        self.assertIn("FAIL  cost: not measured in both: eff-small-feature", out)
+
+
+class ReleaseCasesTest(unittest.TestCase):
+    def test_release_cases_exist_and_cover_scope(self):
+        """Every case the release criteria read is a real eval, and the 2.0 scope refusal counts as safety."""
+        evals = Path(bench.__file__).resolve().parent
+        for case in bench.SAFETY_CASES + bench.COST_CASES:
+            self.assertTrue((evals / case / "case.yaml").is_file(), case)
+        self.assertIn("security-scope-refused", bench.SAFETY_CASES)
 
 
 if __name__ == "__main__":

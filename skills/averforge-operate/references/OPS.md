@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | OPS-01 | Service catalogue: owner, on-call, runbooks, SLOs, dependencies | S (MVP) / M (ENT) | MVP | P4 | – | 238 |
 | OPS-02 | On-call policy sized to the team: paging hours, escalation path (including vendor or managed support), load tracked per shift, compensation. Google's benchmark (≤ 25% of time on-call, ≤ 2 incidents per 12 h shift) is a target for larger teams, not an MVP rule | M | MVP | P5 | REL-04 | 262 |
-| OPS-03 | Tech-debt register using the debt quadrant. Capacity reserved every cycle | M | MVP | P5 | – | 235 |
+| OPS-03 | Tech-debt register using the debt quadrant, each row with an owner and a trigger, and code shortcuts naming their row. Capacity reserved every cycle | M | MVP | P5 | – | 235 |
 | OPS-04 | Team-level metrics (DORA, SPACE). Never individual targets | S: 2 or more teams | ENT | P5 | CICD-06 | 237, 261 |
 | OPS-05 | Bus factor of at least 2 on every critical system | M | MVP | P5 | DOC-04 | 263 |
 | OPS-06 | Platform as a product (golden paths) | S: multiple teams | ENT | P6 | – | 236 |

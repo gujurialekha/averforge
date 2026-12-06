@@ -1,0 +1,17 @@
+{
+  "_source": "From docs: https://docs.factory.com/reference/hooks-reference (PreToolUse input), read 2026-12-05",
+  "_basis": "documented fields; Create uses tool_input.file_path",
+  "_expect": "ask",
+  "event": {
+    "session_id": "s-1",
+    "transcript_path": "/home/user/.factory/sessions/s-1.jsonl",
+    "cwd": "/home/user/my-project",
+    "permission_mode": "default",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Create",
+    "tool_input": {
+      "file_path": ".env",
+      "content": "X=1"
+    }
+  }
+}

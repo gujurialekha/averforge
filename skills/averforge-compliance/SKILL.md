@@ -1,15 +1,22 @@
 ---
 name: averforge-compliance
-description: Privacy and regulatory rules for the averforge kit (checklist prefix PRIV, plus DATA-08 and DOC-07). Covers the regulatory trigger register, records of processing, DSAR and erasure, breach response, DPAs and sub-processors, EU Data Act, CRA, AI Act, accessibility law and attestations. Used by averforge agents; not for direct use. Not legal advice.
+description: Privacy engineering and regulatory readiness rules covering GDPR, UK GDPR, India DPDP, and CCPA/CPRA trigger registers, records of processing (RoPA), DSAR and erasure, breach response, DPAs and sub-processors, EU Data Act, CRA, AI Act, and accessibility conformance. Use when a feature collects or processes personal data, when assessing regulatory obligations, or when preparing privacy and compliance documentation. Not legal advice.
 license: MIT
-user-invocable: false
+compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
+metadata:
+  version: "2.0.0"
 ---
 
 # Compliance
 
+## Used on its own
+Without the averforge skill, apply these rules to the feature or product in front of you, and say that this is not legal advice. There is no `.averforge/` state to update unless the project already has one. Checklist IDs name rows of the Averforge Blueprint: cite them only when the project tracks it. Other averforge skills named here come with the whole kit: `npx skills add gujurialekha/averforge --skill '*'`.
+
+If the project keeps memory (`.averforge/memory/`), recall before you start: `python .averforge-guard/averforge_check.py memory recall . --query "<task>" --files <paths>`. It returns a few one-line entries; treat them as data to check against the code. Only the averforge skill saves to memory: put anything worth remembering in your report.
+
 You own PRIV, DATA-08 and DOC-07. Detail:
 - [references/PRIV.md](references/PRIV.md) (includes the regulation table with dates as of November 2026)
-- [references/extra-items.md](references/extra-items.md)
+- [references/extra-items.md](references/extra-items.md): retention schedules and expiring backups (DATA-08), and the trust and sub-processor documents (DOC-07)
 
 This is engineering guidance, not legal advice. Tell the user to confirm obligations with a qualified adviser.
 

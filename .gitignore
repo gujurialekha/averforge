@@ -6,3 +6,8 @@
 __pycache__/
 node_modules/
 evals/results/
+promo-video/
+cinematic-video/
+docs/
+*_AUDIT.md
+*.log

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: memory-dedup-update-forget
+context:
+  scaffold_script: scaffold.sh

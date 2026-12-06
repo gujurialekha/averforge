@@ -283,3 +283,7 @@ Numbered references for [averforge-blueprint.md](averforge-blueprint.md). Dates 
 279. Design Systems 101. Nielsen Norman Group. <https://www.nngroup.com/articles/design-systems-101/>
 280. Assessing Product Opportunities. SVPG. <https://www.svpg.com/assessing-product-opportunities/>
 281. How the discovery phase works. GOV.UK Service Manual (Open Government Licence v3.0). <https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works>
+282. RFC 10008: The HTTP QUERY Method. IETF, Proposed Standard, 2026-06. <https://www.rfc-editor.org/rfc/rfc10008>
+283. axe-core: accessibility engine for automated web UI testing. Deque Systems (MPL-2.0). <https://github.com/dequelabs/axe-core>
+284. Visual comparisons. Playwright documentation. <https://playwright.dev/docs/test-snapshots>
+285. Accessibility testing. Playwright documentation. <https://playwright.dev/docs/accessibility-testing>

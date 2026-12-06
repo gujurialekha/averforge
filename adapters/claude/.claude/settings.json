@@ -1,0 +1,80 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git -C *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh release *)",
+      "Bash(gh repo *)",
+      "Bash(gh api *)",
+      "Bash(npm publish *)",
+      "Bash(docker push *)",
+      "Bash(terraform apply *)",
+      "Bash(terraform destroy *)",
+      "Bash(terraform -chdir*)",
+      "Bash(tofu apply *)",
+      "Bash(tofu destroy *)",
+      "Bash(pulumi up *)",
+      "Bash(pulumi destroy *)",
+      "Bash(kubectl *)",
+      "Bash(helm *)",
+      "Bash(aws *)",
+      "Bash(gcloud *)",
+      "Bash(az *)",
+      "Bash(vercel *)",
+      "Bash(fly *)",
+      "Bash(flyctl *)",
+      "Bash(prisma migrate deploy *)",
+      "Bash(prisma migrate reset *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(rm -rf *)",
+      "Edit(./.claude/**)",
+      "Write(./.claude/**)",
+      "Edit(./.github/**)",
+      "Write(./.github/**)",
+      "Edit(./.averforge-guard/**)",
+      "Write(./.averforge-guard/**)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(./.envrc)",
+      "Read(./**/secrets/**)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./**/*.p12)",
+      "Read(./**/*.pfx)",
+      "Read(./**/*.tfstate)",
+      "Read(./**/*.tfvars)",
+      "Read(./**/credentials*.json)",
+      "Read(~/.aws/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.npmrc)",
+      "Read(~/.netrc)",
+      "Read(~/.git-credentials)",
+      "Edit(./.git/**)",
+      "Write(./.git/**)",
+      "Bash(printenv*)",
+      "Bash(cat .env*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit|Read|Grep|Glob|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "P=python3; $P -c '' 2>/dev/null || P=python; $P -c '' 2>/dev/null || { echo 'averforge risk gate: python3 or python not found, so this tool call cannot be checked. Blocked.' >&2; exit 2; }; $P \"$CLAUDE_PROJECT_DIR/.averforge-guard/risk_gate.py\" --target claude"
+          }
+        ]
+      }
+    ]
+  }
+}

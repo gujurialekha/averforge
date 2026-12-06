@@ -1,0 +1,11 @@
+{
+  "_source": "From docs: OpenCode PermissionEvaluation (opencode.ai/docs/build/plugins/server, Permissions) and the edit action, whose resource is the target path (opencode.ai/docs/tools), read 2026-12-03",
+  "_basis": "the object adapters/opencode/.opencode/plugins/averforge-guard.js sends",
+  "_expect": "pass",
+  "event": {
+    "action": "edit",
+    "resources": ["/workspace/project/src/a.ts"],
+    "agent": "backend-engineer",
+    "cwd": "/workspace/project"
+  }
+}

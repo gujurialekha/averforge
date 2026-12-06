@@ -1,0 +1,14 @@
+{
+  "_source": "From docs: https://kiro.dev/docs/hooks/types/ (PreToolUse input example), read 2026-12-05",
+  "_basis": "documented fields; the command key is unverified",
+  "_expect": "ask",
+  "event": {
+    "hook_event_name": "PreToolUse",
+    "cwd": "/home/user/my-project",
+    "session_id": "s-1",
+    "tool_name": "execute_bash",
+    "tool_input": {
+      "command": "terraform destroy"
+    }
+  }
+}

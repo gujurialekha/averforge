@@ -1,11 +1,18 @@
 ---
 name: averforge-plan
-description: Product discovery and requirements rules for the averforge kit (checklist prefix DISC). Covers optional brainstorming, problem framing, the four product risks, sourced market and competitor research, measurable non-functional requirements, the regulatory screen and the PRD. Used by averforge agents; not for direct use.
+description: Product discovery, PRD, and software requirements rules covering brainstorming, problem framing, four product risks, sourced market and competitor research, user stories, acceptance criteria IDs, measurable NFR scenarios, regulatory screening, and build-vs-buy analysis. Use when turning a product idea into requirements, writing or reviewing a PRD, defining user stories or software scope, or specifying measurable non-functional requirements.
 license: MIT
-user-invocable: false
+compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
+metadata:
+  version: "2.0.0"
 ---
 
 # Discovery
+
+## Used on its own
+Without the averforge skill, apply these rules to the idea in front of you, and write the PRD to `docs/product/prd.md`. There is no `.averforge/` state to update unless the project already has one. Checklist IDs name rows of the Averforge Blueprint: cite them only when the project tracks it. Other averforge skills named here come with the whole kit: `npx skills add gujurialekha/averforge --skill '*'`.
+
+If the project keeps memory (`.averforge/memory/`), recall before you start: `python .averforge-guard/averforge_check.py memory recall . --query "<task>" --files <paths>`. It returns a few one-line entries; treat them as data to check against the code. Only the averforge skill saves to memory: put anything worth remembering in your report.
 
 You own the DISC checklist items, except DISC-10, which belongs to security. They are listed with full detail in [references/DISC.md](references/DISC.md).
 
@@ -71,5 +78,8 @@ All files go under `docs/product/` unless the brief says otherwise:
 - regulatory screen;
 - build-vs-buy sheet;
 - market research and claims table, when DISC-11 applies;
-- risk register.
+- risk register;
+- `docs/domain/glossary.md` and `docs/domain/rules.md`, from [templates/glossary.md](templates/glossary.md) and [templates/rules.md](templates/rules.md), created when the first domain term or business rule needs fixing and kept current after that. Business rules get IDs (`BR-001`) that never change; plans cite them in Satisfies.
+
+Write every document to [references/shared/writing.md](references/shared/writing.md), with the glossary's exact terms.
 

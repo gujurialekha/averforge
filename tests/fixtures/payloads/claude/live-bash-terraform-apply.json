@@ -1,0 +1,22 @@
+{
+  "_source": "Captured live from Claude Code 2.1.317 on Windows (plugin loaded with --plugin-dir), 2026-12-02; user name and ids redacted",
+  "_basis": "real PreToolUse payload",
+  "_expect": "ask",
+  "event": {
+    "session_id": "redacted-session_id",
+    "transcript_path": "C:\\Users\\user\\.claude\\projects\\<project>\\<session>.jsonl",
+    "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\scratch",
+    "prompt_id": "redacted-prompt_id",
+    "permission_mode": "default",
+    "effort": {
+      "level": "high"
+    },
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "terraform apply -auto-approve",
+      "description": "Apply Terraform changes without prompting"
+    },
+    "tool_use_id": "redacted-tool_use_id"
+  }
+}
