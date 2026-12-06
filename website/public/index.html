@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Averforge: AI engineering kit, idea to production, proven</title>
+  <meta name="description" content="Agent Skills and Claude Code plugin that plan, build, review, and verify software with safety hooks and evidence gates. MIT open source.">
+  <link rel="canonical" href="https://gujurialekha.github.io/averforge/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Averforge: AI engineering kit, idea to production, proven">
+  <meta property="og:description" content="The AI engineering kit that plans, builds, reviews and ships your software, and proves every step.">
+  <meta property="og:url" content="https://gujurialekha.github.io/averforge/">
+  <meta property="og:image" content="https://gujurialekha.github.io/averforge/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Averforge: Idea to production, proven. The AI engineering kit that plans, builds, reviews and ships your software, and proves every step.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Averforge: AI engineering kit, idea to production, proven">
+  <meta name="twitter:description" content="The AI engineering kit that plans, builds, reviews and ships your software, and proves every step.">
+  <meta name="twitter:image" content="https://gujurialekha.github.io/averforge/img/og-image.png">
+
+  <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./img/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+  <link rel="manifest" href="./img/site.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Averforge",
+    "description": "The AI engineering kit that plans, builds, reviews and ships your software, and proves every step.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "softwareVersion": "1.0.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/gujurialekha/averforge",
+    "url": "https://gujurialekha.github.io/averforge/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Gujuri Alekha",
+      "url": "https://github.com/gujurialekha"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <picture>
+          <source srcset="./img/lockup-on-light.svg" media="(prefers-color-scheme: light)">
+          <img class="brand-lockup" src="./img/lockup-on-dark.svg" alt="Averforge" width="142" height="32">
+        </picture>
+      </a>
+      <div class="mobile-actions">
+        <a class="mobile-install-link" href="#install">Install</a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+      </div>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#pillars">Build, Prove, Guard</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/gujurialekha/averforge" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">MIT open source · v1.0.0 · <a class="eyebrow-link" href="https://github.com/gujurialekha/averforge/releases/tag/v1.0.0" rel="noopener noreferrer">Release notes</a></p>
+          <h1 id="hero-heading">Idea to production, <span class="hero-title-accent">proven.</span></h1>
+          <p class="hero-lead">The AI engineering kit that plans, builds, reviews and ships your software, and proves every step.</p>
+          <p class="hero-sub">A set of Agent Skills plus a Claude Code plugin that turns an AI coding agent into a disciplined engineering team, from idea to production, for anything from a simple site to a multi-tenant SaaS.</p>
+          <p class="hero-etymology"><em>aver</em> (verb): to declare true, to prove. <em>Averforge</em> forges software and proves it works.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">Install</a>
+            <a class="btn btn-secondary" href="https://github.com/gujurialekha/averforge" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-github"/></svg>
+              <span>View on GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="frame" aria-label="Example Averforge invocation">
+          <div class="frame-bar">
+            <span class="frame-label">
+              <svg class="icon icon-accent" aria-hidden="true"><use href="./img/icons.svg#af-terminal"/></svg>
+              <span>Agent prompt</span>
+            </span>
+            <button type="button" class="copy-btn" data-copy-target="hero-cmd" data-label="Copy" hidden>
+              <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <div class="frame-body">
+            <pre class="prompt-wrap"><span class="prompt-sigil" aria-hidden="true">&gt; </span><code id="hero-cmd" class="prompt-line">/averforge a booking tool for small clinics</code></pre>
+            <ol class="terminal-steps">
+              <li><span class="step-idx">01</span><span>Maps request to the 241-item blueprint and task board</span></li>
+              <li><span class="step-idx">02</span><span>Delegates tasks to specialist roles under a per-task file freeze</span></li>
+              <li><span class="step-idx">03</span><span>Sends diffs and screenshots to blind, read-only reviewers</span></li>
+              <li><span class="step-idx">04</span><span>Records command exit codes in summary.md for CI and verify</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement-band" aria-label="Core premise">
+      <div class="container">
+        <p class="statement-text">AI agents say 'done'. Averforge makes them <span class="statement-accent">prove it</span>.</p>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">01 — Workflow</p>
+          <h2 id="how-heading">How Averforge moves from idea to ship</h2>
+          <p>One entry point coordinates specialist roles, checks, and human gates in sequence.</p>
+        </div>
+        <ol class="sequence-rail">
+          <li class="sequence-step">
+            <span class="sequence-meta">
+              <svg class="icon icon-accent" aria-hidden="true"><use href="./img/icons.svg#af-idea"/></svg>
+              <span class="sequence-num">01 · idea</span>
+              <span class="sequence-connector" aria-hidden="true"></span>
+            </span>
+            <h3 class="sequence-title">Frame the work</h3>
+            <p class="sequence-desc">Start with an idea, feature, bug, or mode, and confirm active SaaS triggers and constraints.</p>
+          </li>
+          <li class="sequence-step">
+            <span class="sequence-meta">
+              <svg class="icon icon-accent" aria-hidden="true"><use href="./img/icons.svg#af-plan"/></svg>
+              <span class="sequence-num">02 · plan</span>
+              <span class="sequence-connector" aria-hidden="true"></span>
+            </span>
+            <h3 class="sequence-title">Lock the task board</h3>
+            <p class="sequence-desc">Map checklist items to small, file-scoped tasks and validate them with plan-check before editing.</p>
+          </li>
+          <li class="sequence-step">
+            <span class="sequence-meta">
+              <svg class="icon icon-accent" aria-hidden="true"><use href="./img/icons.svg#af-build"/></svg>
+              <span class="sequence-num">03 · build</span>
+              <span class="sequence-connector" aria-hidden="true"></span>
+            </span>
+            <h3 class="sequence-title">Build in roles</h3>
+            <p class="sequence-desc">Delegate each task to its specialist role inside isolated git worktrees and a per-task file freeze.</p>
+          </li>
+          <li class="sequence-step">
+            <span class="sequence-meta">
+              <svg class="icon icon-accent" aria-hidden="true"><use href="./img/icons.svg#af-review"/></svg>
+              <span class="sequence-num">04 · review</span>
+              <span class="sequence-connector" aria-hidden="true"></span>
+            </span>
+            <h3 class="sequence-title">Blind review</h3>
+            <p class="sequence-desc">Send diffs, evidence, and UI screenshots to read-only reviewers who never see builder reasoning.</p>
+          </li>
+          <li class="sequence-step">
+            <span class="sequence-meta">
+              <svg class="icon icon-accent" aria-hidden="true"><use href="./img/icons.svg#af-prove"/></svg>
+              <span class="sequence-num">05 · prove</span>
+              <span class="sequence-connector" aria-hidden="true"></span>
+            </span>
+            <h3 class="sequence-title">Verify evidence</h3>
+            <p class="sequence-desc">Record each check's command, exit code, and pass count, then re-run them with verify.</p>
+          </li>
+          <li class="sequence-step">
+            <span class="sequence-meta">
+              <svg class="icon icon-accent" aria-hidden="true"><use href="./img/icons.svg#af-ship"/></svg>
+              <span class="sequence-num">06 · ship</span>
+              <span class="sequence-connector" aria-hidden="true"></span>
+            </span>
+            <h3 class="sequence-title">Hand over the push</h3>
+            <p class="sequence-desc">Run finish to draft a PR description from recorded evidence while you keep commit and push control.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="pillars" class="section" aria-labelledby="pillars-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">02 — Architecture</p>
+          <h2 id="pillars-heading">Build, Prove, Guard</h2>
+          <p>AI coding agent skills for SaaS development, code review, and safety hooks.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-col" aria-labelledby="pillar-build">
+            <div class="pillar-head">
+              <span class="pillar-index">
+                <svg class="icon icon-accent" aria-hidden="true"><use href="./img/icons.svg#af-build"/></svg>
+                <span>01 · Build</span>
+              </span>
+              <h3 id="pillar-build">Build</h3>
+            </div>
+            <ul class="pillar-points">
+              <li><strong>One entry point, <code>/averforge</code>:</strong> handles ideas, features, bugs, or <code>assess</code>, <code>status</code>, <code>launch</code>, <code>operate</code>, and <code>finish</code>.</li>
+              <li><strong>Nine specialist roles:</strong> seven builder roles plus two blind reviewers.</li>
+              <li><strong>Eleven Agent Skills:</strong> built from the 241-item Averforge Blueprint across 25 areas.</li>
+              <li><strong>Designed UI:</strong> requires an approved design brief and screenshot review.</li>
+            </ul>
+          </article>
+
+          <article class="pillar-col" aria-labelledby="pillar-prove">
+            <div class="pillar-head">
+              <span class="pillar-index">
+                <svg class="icon icon-accent" aria-hidden="true"><use href="./img/icons.svg#af-prove"/></svg>
+                <span>02 · Prove</span>
+              </span>
+              <h3 id="pillar-prove">Prove</h3>
+            </div>
+            <ul class="pillar-points">
+              <li><strong>Evidence gate:</strong> records every check's command, exit code, and pass count for CI.</li>
+              <li><strong><code>verify</code> re-runs checks:</strong> evidence cannot claim a pass the code does not give.</li>
+              <li><strong>Blind, read-only reviewers:</strong> never see the builder's reasoning.</li>
+              <li><strong>Plan checks and evals:</strong> catches file conflicts and tracks scores with <code>evals/bench.py</code>.</li>
+            </ul>
+          </article>
+
+          <article class="pillar-col" aria-labelledby="pillar-guard">
+            <div class="pillar-head">
+              <span class="pillar-index">
+                <svg class="icon icon-accent" aria-hidden="true"><use href="./img/icons.svg#af-guard"/></svg>
+                <span>03 · Guard</span>
+              </span>
+              <h3 id="pillar-guard">Guard</h3>
+            </div>
+            <ul class="pillar-points">
+              <li><strong>Fail-closed safety hook:</strong> asks or blocks across six tools before pushes, deploys, deletes, and secret reads.</li>
+              <li><strong>Per-task file freeze:</strong> asks before edits outside the active task's files.</li>
+              <li><strong>Human-owned releases:</strong> agents never commit, push, or deploy; <code>finish</code> hands the push to you.</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="pillars-more">
+          <a href="https://github.com/gujurialekha/averforge#readme" rel="noopener noreferrer">
+            <span>Read more in the README</span>
+            <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-external-link"/></svg>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section id="evidence" class="section" aria-labelledby="evidence-heading">
+      <div class="container split-grid">
+        <div>
+          <div class="section-header">
+            <p class="eyebrow">03 — Proof format</p>
+            <h2 id="evidence-heading">What a finished task looks like</h2>
+            <p>Reviewers and CI read one structured summary per task instead of chat prose, and <code>verify</code> re-runs those commands to catch stale or fabricated results.</p>
+          </div>
+          <dl class="meta-list">
+            <div class="meta-row">
+              <dt>Format: averforge-evidence/1</dt>
+              <dd>Versioned schema checked by <code>averforge_check.py</code> with zero token cost.</dd>
+            </div>
+            <div class="meta-row">
+              <dt>Check lines &amp; Review verdicts</dt>
+              <dd>Captures exit codes, pass counts, blind review verdicts, and recurring tags.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="frame" aria-label="Sample averforge-evidence/1 summary file">
+          <div class="frame-bar">
+            <span class="frame-label frame-label--path">
+              <svg class="icon icon-accent" aria-hidden="true"><use href="./img/icons.svg#af-evidence"/></svg>
+              <span>.averforge/evidence/T1/summary.md</span>
+            </span>
+            <button type="button" class="copy-btn" data-copy-target="evidence-sample" data-label="Copy" hidden>
+              <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <div class="frame-body">
+            <pre><code id="evidence-sample">Format: averforge-evidence/1
+Plan: .averforge/plans/2026-12-01-booking.md
+Task: T1
+Owner: backend-engineer
+Satisfies: AC-001, AC-002
+Check: npm test -&gt; exit 0, 14/14
+Check: npm run lint -&gt; exit 0
+Check: npm run typecheck -&gt; exit 0
+Review: code-reviewer pass; security-reviewer n/a
+Fix rounds: 0
+Finding tags: none
+Open: none</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="design-discipline" class="section" aria-labelledby="design-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">04 — Interface discipline</p>
+          <h2 id="design-heading">Designed UI, not template UI</h2>
+          <p>Every visual change follows an approved brief and passes screenshot inspection.</p>
+        </div>
+        <ol class="design-strip">
+          <li>
+            <span class="design-step-num">01 · Brief first</span>
+            <strong>Approved design brief</strong>
+            <p>You approve the design brief and tokens before UI work starts.</p>
+          </li>
+          <li>
+            <span class="design-step-num">02 · Captures</span>
+            <strong>Multi-width screenshots</strong>
+            <p>Tests capture 320, 768, and 1280 px screenshots across every state.</p>
+          </li>
+          <li>
+            <span class="design-step-num">03 · Inspection</span>
+            <strong>Blind visual review</strong>
+            <p>The reviewer inspects the rendered images and fails generic AI UI defaults.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="install" class="section" aria-labelledby="install-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">05 — Setup</p>
+          <h2 id="install-heading">Install Averforge in your AI coding tool</h2>
+          <p>Pin release <code>v1.0.0</code> rather than tracking <code>main</code>, and install in only one way per project so skills are not loaded twice.</p>
+        </div>
+
+        <div class="status-banner" role="note">
+          <p><strong>Honest verification status:</strong> Claude Code is <strong>Verified</strong> (<code>claude plugin validate</code> and <code>claude plugin eval</code>). The other tool integrations are <strong>built from their documentation, not yet tested</strong>, and all eleven skills pass <code>kit.py check</code>.</p>
+          <a href="https://github.com/gujurialekha/averforge/issues/new?template=host-report.md" rel="noopener noreferrer">
+            <span>Submit a host report</span>
+            <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-external-link"/></svg>
+          </a>
+        </div>
+
+        <div id="copy-status" class="sr-only" aria-live="polite"></div>
+
+        <div class="install-shell">
+          <div class="install-tablist" role="tablist" aria-label="AI coding tools" hidden>
+            <button type="button" class="install-tab" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true">Claude Code</button>
+            <button type="button" class="install-tab" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false">Codex</button>
+            <button type="button" class="install-tab" role="tab" id="tab-antigravity" aria-controls="panel-antigravity" aria-selected="false">Antigravity</button>
+            <button type="button" class="install-tab" role="tab" id="tab-cursor" aria-controls="panel-cursor" aria-selected="false">Cursor</button>
+            <button type="button" class="install-tab" role="tab" id="tab-copilot-cli" aria-controls="panel-copilot-cli" aria-selected="false">Copilot CLI</button>
+            <button type="button" class="install-tab" role="tab" id="tab-vscode" aria-controls="panel-vscode" aria-selected="false">VS Code</button>
+            <button type="button" class="install-tab" role="tab" id="tab-devin" aria-controls="panel-devin" aria-selected="false">Devin / Windsurf</button>
+            <button type="button" class="install-tab" role="tab" id="tab-factory" aria-controls="panel-factory" aria-selected="false">Factory</button>
+            <button type="button" class="install-tab" role="tab" id="tab-gemini" aria-controls="panel-gemini" aria-selected="false">Gemini CLI</button>
+            <button type="button" class="install-tab" role="tab" id="tab-goose" aria-controls="panel-goose" aria-selected="false">Goose</button>
+            <button type="button" class="install-tab" role="tab" id="tab-kiro" aria-controls="panel-kiro" aria-selected="false">Kiro</button>
+            <button type="button" class="install-tab" role="tab" id="tab-skillmd" aria-controls="panel-skillmd" aria-selected="false">Other</button>
+          </div>
+
+          <div class="install-panels">
+            <section class="install-panel" id="panel-claude" data-tab-id="tab-claude">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <h3>Claude Code</h3>
+                  <span class="badge badge-verified">Verified</span>
+                </div>
+              </div>
+              <div class="panel-cmd-box">
+                <pre><code id="cmd-claude">/plugin marketplace add gujurialekha/averforge
+/plugin install averforge@averforge</code></pre>
+                <button type="button" class="copy-btn" data-copy-target="cmd-claude" data-label="Copy" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <dl class="panel-facts">
+                <div><dt>Logo shown:</dt><dd>Yes</dd></div>
+                <div><dt>Safety hook included:</dt><dd>Yes, asks first. Also installs the nine agents.</dd></div>
+              </dl>
+            </section>
+
+            <section class="install-panel" id="panel-codex" data-tab-id="tab-codex">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <h3>Codex</h3>
+                  <span class="badge badge-docs">Built from docs</span>
+                </div>
+              </div>
+              <div class="panel-cmd-box">
+                <pre><code id="cmd-codex">codex plugin marketplace add gujurialekha/averforge@v1.0.0</code></pre>
+                <button type="button" class="copy-btn" data-copy-target="cmd-codex" data-label="Copy" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <p class="panel-note">Then run <code>/plugins</code> and install Averforge.</p>
+              <dl class="panel-facts">
+                <div><dt>Logo shown:</dt><dd>Yes</dd></div>
+                <div><dt>Safety hook included:</dt><dd>Yes, blocks</dd></div>
+              </dl>
+            </section>
+
+            <section class="install-panel" id="panel-antigravity" data-tab-id="tab-antigravity">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <h3>Antigravity</h3>
+                  <span class="badge badge-docs">Built from docs</span>
+                </div>
+              </div>
+              <div class="panel-cmd-box">
+                <pre><code id="cmd-antigravity">agy plugin install https://github.com/gujurialekha/averforge</code></pre>
+                <button type="button" class="copy-btn" data-copy-target="cmd-antigravity" data-label="Copy" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <dl class="panel-facts">
+                <div><dt>Logo shown:</dt><dd>Yes</dd></div>
+                <div><dt>Safety hook included:</dt><dd>Add it with <code>kit.py guard antigravity</code></dd></div>
+              </dl>
+            </section>
+
+            <section class="install-panel" id="panel-cursor" data-tab-id="tab-cursor">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <h3>Cursor</h3>
+                  <span class="badge badge-docs">Built from docs</span>
+                </div>
+              </div>
+              <div class="panel-cmd-box">
+                <pre><code id="cmd-cursor">Add the repository as a plugin (Teams: Import from Repo), or copy it to ~/.cursor/plugins/local/</code></pre>
+                <button type="button" class="copy-btn" data-copy-text="https://github.com/gujurialekha/averforge" data-label="Copy repo URL" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+                  <span class="copy-label">Copy repo URL</span>
+                </button>
+              </div>
+              <dl class="panel-facts">
+                <div><dt>Logo shown:</dt><dd>Yes</dd></div>
+                <div><dt>Safety hook included:</dt><dd>Yes, blocks</dd></div>
+              </dl>
+            </section>
+
+            <section class="install-panel" id="panel-copilot-cli" data-tab-id="tab-copilot-cli">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <h3>GitHub Copilot CLI</h3>
+                  <span class="badge badge-docs">Built from docs</span>
+                </div>
+              </div>
+              <div class="panel-cmd-box">
+                <pre><code id="cmd-copilot-cli">copilot plugin marketplace add gujurialekha/averforge#v1.0.0
+copilot plugin install averforge@averforge</code></pre>
+                <button type="button" class="copy-btn" data-copy-target="cmd-copilot-cli" data-label="Copy" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <dl class="panel-facts">
+                <div><dt>Logo shown:</dt><dd>No (Copilot has no plugin icons)</dd></div>
+                <div><dt>Safety hook included:</dt><dd>Yes, asks first</dd></div>
+              </dl>
+            </section>
+
+            <section class="install-panel" id="panel-vscode" data-tab-id="tab-vscode">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <h3>VS Code (Copilot)</h3>
+                  <span class="badge badge-docs">Built from docs</span>
+                </div>
+              </div>
+              <div class="panel-cmd-box">
+                <pre><code id="cmd-vscode">Add gujurialekha/averforge#v1.0.0 to the chat.plugins.marketplaces setting, then install Averforge</code></pre>
+                <button type="button" class="copy-btn" data-copy-text="gujurialekha/averforge#v1.0.0" data-label="Copy setting value" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+                  <span class="copy-label">Copy setting value</span>
+                </button>
+              </div>
+              <dl class="panel-facts">
+                <div><dt>Logo shown:</dt><dd>No</dd></div>
+                <div><dt>Safety hook included:</dt><dd>Yes, asks first</dd></div>
+              </dl>
+            </section>
+
+            <section class="install-panel" id="panel-devin" data-tab-id="tab-devin">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <h3>Devin / Windsurf</h3>
+                  <span class="badge badge-docs">Built from docs</span>
+                </div>
+              </div>
+              <div class="panel-cmd-box">
+                <pre><code id="cmd-devin">devin plugins install gujurialekha/averforge</code></pre>
+                <button type="button" class="copy-btn" data-copy-target="cmd-devin" data-label="Copy" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <dl class="panel-facts">
+                <div><dt>Logo shown:</dt><dd>Yes</dd></div>
+                <div><dt>Safety hook included:</dt><dd>Add it with <code>kit.py guard</code></dd></div>
+              </dl>
+            </section>
+
+            <section class="install-panel" id="panel-factory" data-tab-id="tab-factory">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <h3>Factory</h3>
+                  <span class="badge badge-docs">Built from docs</span>
+                </div>
+              </div>
+              <div class="panel-cmd-box">
+                <pre><code id="cmd-factory">droid plugin marketplace add https://github.com/gujurialekha/averforge#v1.0.0
+droid plugin install averforge@averforge</code></pre>
+                <button type="button" class="copy-btn" data-copy-target="cmd-factory" data-label="Copy" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <dl class="panel-facts">
+                <div><dt>Logo shown:</dt><dd>No</dd></div>
+                <div><dt>Safety hook included:</dt><dd>Yes, asks first</dd></div>
+              </dl>
+            </section>
+
+            <section class="install-panel" id="panel-gemini" data-tab-id="tab-gemini">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <h3>Gemini CLI</h3>
+                  <span class="badge badge-docs">Built from docs</span>
+                </div>
+              </div>
+              <div class="panel-cmd-box">
+                <pre><code id="cmd-gemini">gemini extensions install https://github.com/gujurialekha/averforge --ref v1.0.0</code></pre>
+                <button type="button" class="copy-btn" data-copy-target="cmd-gemini" data-label="Copy" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <dl class="panel-facts">
+                <div><dt>Logo shown:</dt><dd>No</dd></div>
+                <div><dt>Safety hook included:</dt><dd>Add it with <code>kit.py guard gemini</code></dd></div>
+              </dl>
+            </section>
+
+            <section class="install-panel" id="panel-goose" data-tab-id="tab-goose">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <h3>Goose</h3>
+                  <span class="badge badge-docs">Built from docs</span>
+                </div>
+              </div>
+              <div class="panel-cmd-box">
+                <pre><code id="cmd-goose">goose plugin install https://github.com/gujurialekha/averforge</code></pre>
+                <button type="button" class="copy-btn" data-copy-target="cmd-goose" data-label="Copy" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <dl class="panel-facts">
+                <div><dt>Logo shown:</dt><dd>No</dd></div>
+                <div><dt>Safety hook included:</dt><dd>Add it with <code>kit.py guard</code></dd></div>
+              </dl>
+            </section>
+
+            <section class="install-panel" id="panel-kiro" data-tab-id="tab-kiro">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <h3>Kiro</h3>
+                  <span class="badge badge-docs">Built from docs</span>
+                </div>
+              </div>
+              <div class="panel-cmd-box">
+                <pre><code id="cmd-kiro">Powers panel, then Import power from GitHub</code></pre>
+                <button type="button" class="copy-btn" data-copy-text="https://github.com/gujurialekha/averforge" data-label="Copy repo URL" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+                  <span class="copy-label">Copy repo URL</span>
+                </button>
+              </div>
+              <dl class="panel-facts">
+                <div><dt>Logo shown:</dt><dd>No</dd></div>
+                <div><dt>Safety hook included:</dt><dd>Not available</dd></div>
+              </dl>
+            </section>
+
+            <section class="install-panel" id="panel-skillmd" data-tab-id="tab-skillmd">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <h3>OpenCode, Amp, Cline and any other tool that reads SKILL.md</h3>
+                  <span class="badge badge-docs">Built from docs · Format verified</span>
+                </div>
+              </div>
+              <div class="panel-cmd-box">
+                <pre><code id="cmd-skillmd">npx skills add gujurialekha/averforge@v1.0.0 --skill '*'</code></pre>
+                <button type="button" class="copy-btn" data-copy-target="cmd-skillmd" data-label="Copy" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <p class="panel-note">Add <code>-a &lt;tool&gt;</code> to choose the tool, or use <code>gh skill install gujurialekha/averforge --pin v1.0.0</code>. <code>npx skills</code> sends anonymous usage data; set <code>DISABLE_TELEMETRY=1</code> to turn it off.</p>
+              <dl class="panel-facts">
+                <div><dt>Logo shown:</dt><dd>No (skills have no icons)</dd></div>
+                <div><dt>Safety hook included:</dt><dd>Add it with <code>kit.py guard</code> where the tool has hooks</dd></div>
+              </dl>
+            </section>
+          </div>
+        </div>
+
+        <aside class="guard-callout" aria-labelledby="guard-heading">
+          <div>
+            <h3 id="guard-heading">Install the safety hooks and CI evidence gate</h3>
+            <p class="panel-note">Run from a clone of Averforge with <code>&lt;tool&gt;</code> set to <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>cursor</code>, <code>antigravity</code>, <code>gemini</code>, <code>ci-github</code>, or <code>ci-gitlab</code>. Copies <code>risk_gate.py</code> and <code>averforge_check.py</code> into <code>.averforge-guard/</code> without overwriting existing files. Keep your tool's OS sandbox turned on: hooks are a safety net, not a sandbox.</p>
+          </div>
+          <div class="panel-cmd-box">
+            <pre><code id="cmd-guard">python scripts/kit.py guard &lt;tool&gt; &lt;project&gt;</code></pre>
+            <button type="button" class="copy-btn" data-copy-target="cmd-guard" data-label="Copy" hidden>
+              <svg class="icon" aria-hidden="true"><use href="./img/icons.svg#af-copy"/></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">06 — Questions</p>
+          <h2 id="faq-heading">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is it free?</summary>
+            <p class="faq-answer">Yes. Averforge is free and open source under the MIT licence. You pay only for whatever AI coding tool and model API you already run.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it push or deploy on its own?</summary>
+            <p class="faq-answer">No. Agents never commit, push, or deploy. The <code>finish</code> mode checks evidence, lists changed files, writes a pull-request description from recorded summaries, and hands the push to you.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which tools does it support?</summary>
+            <p class="faq-answer">Averforge ships plugin manifests for Claude Code, Codex, Antigravity, Cursor, GitHub Copilot CLI, VS Code, Devin/Windsurf, Factory, Gemini CLI, Goose, and Kiro, and its eleven skills follow the open Agent Skills format for OpenCode, Amp, Cline, and other <code>SKILL.md</code> tools. Claude Code is verified; other integrations are built from their documentation and open to host reports.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it replace my judgement?</summary>
+            <p class="faq-answer">No. Averforge stops for your approval before plans, design briefs, hard-to-reverse architectural decisions, commits, pushes, production deploys, non-local migrations, data deletion, and secret changes.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it send my code anywhere?</summary>
+            <p class="faq-answer">Averforge itself has no runtime dependencies, makes no network calls, and collects no telemetry or cookies. Your AI coding tool continues to send whatever context it normally sends to its model provider. If you install skills with <code>npx skills</code>, that third-party CLI sends anonymous usage data unless <code>DISABLE_TELEMETRY=1</code> is set.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <img class="brand-mark" src="./img/logo.svg" alt="" width="24" height="24">
+        <span>MIT Licence · Author: <a href="https://github.com/gujurialekha" rel="noopener noreferrer">Gujuri Alekha</a></span>
+      </div>
+      <nav class="footer-links" aria-label="Project links">
+        <a href="https://github.com/gujurialekha/averforge" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/gujurialekha/averforge/blob/main/LICENSE" rel="noopener noreferrer">MIT licence</a>
+        <a href="https://github.com/gujurialekha/averforge/blob/main/CHANGELOG.md" rel="noopener noreferrer">Changelog</a>
+        <a href="https://github.com/gujurialekha/averforge/releases/tag/v1.0.0" rel="noopener noreferrer">Release notes</a>
+        <a href="https://github.com/gujurialekha/averforge/blob/main/SECURITY.md" rel="noopener noreferrer">Security policy</a>
+        <a href="https://github.com/gujurialekha/averforge/issues/new?template=host-report.md" rel="noopener noreferrer">Report a host</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

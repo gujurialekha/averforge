@@ -1,0 +1,4 @@
+# LF everywhere, so generated files match byte for byte on every OS (kit.py check compares them exactly).
+* text=auto eol=lf
+*.xlsx binary
+*.png binary

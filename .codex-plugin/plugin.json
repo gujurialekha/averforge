@@ -1,0 +1,24 @@
+{
+  "name": "averforge",
+  "version": "1.0.0",
+  "description": "Takes any web app, from a simple site to a multi-tenant SaaS, from idea to production: plan, design, build, test, review, deploy and operate, with safety gates before risky steps.",
+  "author": { "name": "Gujuri Alekha", "url": "https://github.com/gujurialekha" },
+  "homepage": "https://github.com/gujurialekha/averforge",
+  "repository": "https://github.com/gujurialekha/averforge",
+  "license": "MIT",
+  "keywords": ["web-app", "saas", "multi-tenant", "architecture", "security", "devops", "checklist"],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "Averforge",
+    "shortDescription": "Plan, build, deploy and run any web app, with safety gates.",
+    "longDescription": "One entry point, $averforge, plans the work against a 241-item web app and SaaS engineering checklist, runs each specialist role, sends every change to an independent reviewer and stops before risky steps. The safety hook blocks pushes, deploys, infrastructure changes and edits to protected files until you run them yourself.",
+    "developerName": "Gujuri Alekha",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": "Use $averforge to plan and build a booking tool for small clinics",
+    "websiteURL": "https://github.com/gujurialekha/averforge",
+    "composerIcon": "./assets/composer-icon.svg",
+    "logo": "./assets/logo.png"
+  }
+}

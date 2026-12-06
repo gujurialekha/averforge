@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "P=python3; $P -c '' 2>/dev/null || P=python; $P \"$CURSOR_PLUGIN_ROOT/hooks/risk_gate.py\" --target cursor",
+        "failClosed": true
+      }
+    ]
+  }
+}
