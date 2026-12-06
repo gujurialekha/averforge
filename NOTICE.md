@@ -1,0 +1,11 @@
+# Notices
+
+## Public-sector guidance
+
+`skills/averforge-frontend/references/usability-testing.md` cites the GOV.UK Service Manual. Contains public sector information licensed under the Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+## Third-party assets
+
+- `assets/icons/icons.svg` contains icons from [Lucide](https://lucide.dev) v1.84.0 (ISC License, Copyright (c) Lucide Icons and Contributors; some icons derive from Feather, MIT). The full licence is in `assets/icons/LICENSE-lucide.txt`.
+- `assets/icons/icons.svg` contains the GitHub mark from [Octicons](https://primer.style/octicons) v19.43.0 (MIT License, Copyright (c) GitHub Inc.). The full licence is in `assets/icons/LICENSE-octicons.txt`. Use of the mark follows GitHub's logo guidelines: it links to GitHub.
+- The Averforge mark, wordmark, banners and social images are original to this project.

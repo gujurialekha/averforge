@@ -1,0 +1,15 @@
+{
+  "name": "averforge",
+  "description": "Claude Code plugin for planning, building, deploying and running web apps, including multi-tenant SaaS, with the Averforge Blueprint.",
+  "owner": {
+    "name": "Gujuri Alekha",
+    "url": "https://github.com/gujurialekha"
+  },
+  "plugins": [
+    {
+      "name": "averforge",
+      "source": "./",
+      "description": "Master build skill plus specialist agents for web app and SaaS development, based on the Averforge Blueprint."
+    }
+  ]
+}

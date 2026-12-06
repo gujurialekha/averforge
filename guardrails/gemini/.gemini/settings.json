@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command|write_file|replace",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "P=python3; $P -c '' 2>/dev/null || P=python; $P .averforge-guard/risk_gate.py --target gemini"
+          }
+        ]
+      }
+    ]
+  }
+}

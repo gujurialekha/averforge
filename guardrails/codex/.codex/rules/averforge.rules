@@ -1,0 +1,22 @@
+# averforge guardrails for Codex. "prompt" asks before running; these rules cover
+# commands that run outside the sandbox. The hook in ../hooks.json denies the
+# same commands inside it.
+prefix_rule(pattern = ["git", "push"], decision = "prompt")
+prefix_rule(pattern = ["gh", "pr", "merge"], decision = "prompt")
+prefix_rule(pattern = ["gh", "release"], decision = "prompt")
+prefix_rule(pattern = ["npm", "publish"], decision = "prompt")
+prefix_rule(pattern = ["pnpm", "publish"], decision = "prompt")
+prefix_rule(pattern = ["yarn", "publish"], decision = "prompt")
+prefix_rule(pattern = ["docker", "push"], decision = "prompt")
+prefix_rule(pattern = ["terraform", "apply"], decision = "prompt")
+prefix_rule(pattern = ["terraform", "destroy"], decision = "prompt")
+prefix_rule(pattern = ["tofu", "apply"], decision = "prompt")
+prefix_rule(pattern = ["pulumi", "up"], decision = "prompt")
+prefix_rule(pattern = ["kubectl", "apply"], decision = "prompt")
+prefix_rule(pattern = ["kubectl", "delete"], decision = "prompt")
+prefix_rule(pattern = ["helm"], decision = "prompt")
+prefix_rule(pattern = ["vercel"], decision = "prompt")
+prefix_rule(pattern = ["fly", "deploy"], decision = "prompt")
+prefix_rule(pattern = ["flyctl", "deploy"], decision = "prompt")
+prefix_rule(pattern = ["prisma", "migrate", "deploy"], decision = "prompt")
+prefix_rule(pattern = ["ssh"], decision = "prompt")

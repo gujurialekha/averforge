@@ -1,0 +1,26 @@
+---
+title: SaaS implementation sequence (phases, gates, key tracks)
+config:
+  layout: elk
+---
+flowchart LR
+  P0["P0 Discover<br>brief, NFR scenarios,<br>regulatory screen"]:::step --> G0{Gate 0}:::gate
+  G0 --> P1["P1 Foundation<br>ADRs: tenancy, identity,<br>data, compute, IaC<br>walking skeleton + CI/CD"]:::step
+  P1 --> G1{Gate 1}:::gate
+  G1 --> P2["P2 Build<br>SaaS primitives, API,<br>authz, billing, flags"]:::step
+  P2 --> G2{Gate 2}:::gate
+  G2 --> P3["P3 Harden<br>SLOs, backups/PITR,<br>DAST, DSAR, runbooks"]:::step
+  P3 --> G3{Gate 3}:::gate
+  G3 --> P4["P4 Launch-ready<br>load test, restore drill,<br>game day, pen test, PRR"]:::step
+  P4 --> G4{"Go / No-go<br>(section 6)"}:::gate
+  G4 --> P5["P5 Launch + hypercare<br>dark, canary, percent"]:::done
+  P5 --> P6["P6 Operate and scale<br>SSO/SCIM, stamps, SOC 2,<br>multi-region if needed"]:::done
+  P6 -.->|"next cycle"| P0
+  X1[["Cross-cutting: security, privacy,<br>cost, docs, observability"]]:::ext -.-> P1
+  X1 -.-> P2
+  X1 -.-> P3
+  classDef step fill:#EEF4FF,stroke:#9DB8F2,color:#1B1F24
+  classDef gate fill:#FFF6E0,stroke:#E8C36A,color:#1B1F24
+  classDef done fill:#E7F6EC,stroke:#8BCB9F,color:#1B1F24
+  classDef ext fill:#F2F4F7,stroke:#B8C0CC,color:#1B1F24
+  linkStyle default stroke:#8A94A6

@@ -1,0 +1,12 @@
+{
+  "name": "averforge-brand-assets",
+  "private": true,
+  "description": "Regenerates every file in assets/ from brand.mjs. Run: npm install && npm run build",
+  "type": "module",
+  "scripts": { "build": "node build.mjs ../.." },
+  "devDependencies": {
+    "@primer/octicons": "19.43.0",
+    "lucide-static": "1.84.0",
+    "playwright": "1.65.1"
+  }
+}

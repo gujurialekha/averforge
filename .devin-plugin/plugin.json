@@ -1,0 +1,11 @@
+{
+  "name": "averforge",
+  "version": "1.0.0",
+  "description": "Takes any web app, from a simple site to a multi-tenant SaaS, from idea to production: plan, design, build, test, review, deploy and operate, with safety gates before risky steps.",
+  "author": { "name": "Gujuri Alekha", "url": "https://github.com/gujurialekha" },
+  "homepage": "https://github.com/gujurialekha/averforge",
+  "repository": "https://github.com/gujurialekha/averforge",
+  "license": "MIT",
+  "keywords": ["web-app", "saas", "multi-tenant", "architecture", "security", "devops", "checklist"],
+  "logo": "assets/logo.png"
+}

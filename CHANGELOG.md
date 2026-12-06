@@ -1,0 +1,53 @@
+# Changelog
+
+All notable changes to Averforge. Versions follow [Semantic Versioning](https://semver.org/). Every plugin manifest carries the same version; `scripts/kit.py check` fails if they differ.
+
+## 1.0.0
+
+First release. **Averforge: idea to production, proven.** The AI engineering kit that plans, builds, reviews and ships your software, and proves every step.
+
+### Build
+- **One entry point, `/averforge`,** for an idea, a feature, a bug, or the modes `assess`, `status`, `launch`, `operate` and `finish`. It keeps project state in `.averforge/`, maps each request to checklist items and phases, plans the next slice, and delegates the work.
+- **Nine specialist roles:** product analyst, architect, backend, frontend, QA, DevOps and SRE engineers, plus two blind reviewers. In Claude Code they run as plugin agents; elsewhere from role files.
+- **Ten knowledge skills** built from the Averforge Blueprint: a 241-item web app and SaaS checklist across 25 areas, with phases, gates, decisions, risks and an operating cadence. Tenancy items apply only when the app is multi-tenant.
+- **Parallel builders in separate git worktrees**, with changes applied back one at a time and checked after each.
+- **Designed UI, not template UI.**
+  - Before the first new screen, the plan's first UI task writes a design brief (`docs/design/brief.md`) and a tokens file. You approve the brief as a decision.
+  - The brief covers audience and feel, references, one signature choice, type, colour roles, density, shape, icons, motion, data display, states and voice. An existing app's brief records its current look.
+  - Screens use only the brief's tokens. The end-to-end tests capture each new or visually changed screen at 320, 768 and 1280 px, in every state it has.
+  - The reviewer opens the screenshots and fails any screen that breaks the brief or shows a sign of a generic AI interface (rubric check 11).
+  - Where no browser exists, you can waive the screenshots per task, and the review judges the code instead.
+- **Brand assets.** An original mark: a check whose long stroke is a hammer handle, for proof and forge. Also a vector wordmark, lockups, README banners for dark and light themes, social images, a favicon set and an 18-icon interface sprite. A guide in `assets/brand/README.md` covers colours with contrast ratios, type, clear space and minimum sizes. A deterministic generator in `assets/brand/source/` rebuilds every file.
+- **Code discipline:** reuse before writing, minimum code, no commented-out code, test first, fix bugs at the root.
+
+### Prove
+- **Evidence gate.** Each task leaves `.averforge/evidence/<task>/summary.md` with every check's command, exit code and pass count, plus the review verdicts. `averforge_check.py evidence` fails when a check or review failed, or a done task has no evidence.
+- **`verify`** re-runs the recorded check commands, so evidence can't claim a pass the code doesn't give.
+- **Plan check.** Fails when parallel tasks share a file, a PRD criterion has no task, or a plan cites a missing or retired ADR, an unknown checklist item or a superseded PRD.
+- **CI templates** for GitHub Actions and GitLab run the evidence gate on every pull request.
+- **Task board, report and improvement proposals.** Status per task, first-pass review rate per role, and proposals when a review finding recurs. A proposal is accepted only if the evals don't get worse.
+- **Evals.** Eleven cases in `claude plugin eval` format, `evals/bench.py` for mean +/- spread, pass rate and cost per run with a `--baseline` rule, and a manual Linux workflow that runs them with the agent's shell sandboxed.
+
+### Guard
+- **Safety hook for six tools** (Claude Code, Codex, Copilot, Cursor, Gemini CLI, Antigravity). It asks before, or blocks, the following:
+  - pushes, deploys, infrastructure changes and data deletion;
+  - inline interpreter code that starts programs;
+  - commands hidden behind wrappers, aliases or variables;
+  - deploy and release scripts;
+  - reads of `.env` and key files;
+  - edits to protected config.
+
+  It fails closed and covers Claude Code's Bash and PowerShell tools.
+- **Per-task file freeze.** While `.averforge/active-task` is fresh, edits outside that task's files ask first.
+- **Blind, read-only reviewers.** In Claude Code by tool allowlist, in Cursor with `readonly: true`; they never see the builder's reasoning.
+- **Agents never commit, push or deploy.** `finish` writes a pull-request description from the evidence and hands the push to you.
+- **Guardrail packs** installed with `kit.py guard <tool>`: hook settings, permission rules and sandbox settings per tool.
+
+### Test guidance
+- Browser QA with Playwright MCP: walk UI criteria in a real browser, prove them with a Playwright test, include an accessibility pass.
+- Tenant-isolation test template: two seeded tenants and a route-and-method coverage guard, with pytest and Jest examples.
+
+### Validation
+- 52 unit tests, the hook self-test and `kit.py check` pass on Windows (Python 3.10) and Linux (Python 3.12); CI runs them on Linux, Windows and macOS.
+- A unit test installs each tool's guardrails and runs its hook command as written, with a risky and a safe call.
+- Claude Code is verified: the plugin loads and runs its agents. The other tools are built from their documentation; see the README's verified table.

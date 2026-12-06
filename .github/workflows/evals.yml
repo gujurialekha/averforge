@@ -1,0 +1,78 @@
+name: evals
+
+# Runs the skill evals on Linux, where the agent's shell can be sandboxed (Windows evals get no shell), then
+# computes mean +/- spread per case with evals/bench.py. Manual only: every run calls real models and costs money.
+# Needs the repository secret ANTHROPIC_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Case tag to run (empty runs every case)
+        default: smoke
+      runs:
+        description: Runs per case
+        default: "3"
+      max_cost_usd:
+        description: Stop starting new runs above this estimated cost
+        default: "15"
+      model:
+        description: Agent model, pinned so a model rollout isn't mistaken for a skill change
+        default: claude-sonnet-5-5
+      judge_model:
+        description: Model for llm graders
+        default: claude-haiku-5-5
+      claude_version:
+        description: Claude Code version (eval needs 2.1.269 or later)
+        default: "2.1.317"
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      # Actions are pinned to full commit SHAs. Update them deliberately (Dependabot can propose updates).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Sandbox for the agent's shell (bubblewrap needs user namespaces)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q bubblewrap socat
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Install Claude Code
+        env:
+          CLAUDE_VERSION: ${{ inputs.claude_version }}
+        run: npm install -g "@anthropic-ai/claude-code@$CLAUDE_VERSION" && claude --version
+      - name: Run evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TAG: ${{ inputs.tag }}
+          RUNS: ${{ inputs.runs }}
+          MAX_COST: ${{ inputs.max_cost_usd }}
+          MODEL: ${{ inputs.model }}
+          JUDGE: ${{ inputs.judge_model }}
+        # Exit 1 means a case scored under the threshold; the benchmark below still runs and shows by how much.
+        run: |
+          mkdir -p evals/results
+          claude plugin eval . --trust-plugin ${TAG:+--tag "$TAG"} --runs "$RUNS" --scaffold \
+            --model "$MODEL" --judge-model "$JUDGE" --max-cost-usd "$MAX_COST" --no-publish \
+            --json evals/results/ci.json --allow-tools Bash Write Edit
+      - name: Benchmark
+        if: always()
+        run: python evals/bench.py evals/results/ci.json --out evals/results/benchmark.json
+      # Only the numbers. ci.json holds grader evidence (agent replies and files), and the agent's shell could read
+      # ANTHROPIC_API_KEY, so it stays on the runner; artifacts of a public repository are public.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: eval-benchmark
+          path: evals/results/benchmark.json
+          retention-days: 30

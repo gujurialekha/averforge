@@ -1,0 +1,5 @@
+{
+  "name": "averforge",
+  "version": "1.0.0",
+  "description": "Takes any web app, from a simple site to a multi-tenant SaaS, from idea to production: plan, design, build, test, review, deploy and operate, with safety gates before risky steps."
+}
