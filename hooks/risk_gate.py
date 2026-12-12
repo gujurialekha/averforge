@@ -535,9 +535,10 @@ def normalise(event):
         paths += re.findall(r"(?m)^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+?)\s*$", patch)
     # Claude's Glob `pattern` and Grep `glob` filter are file globs: `**/.env*` and `**/*.pem` reach secrets too.
     # Read them as paths, with each wildcard as one name character, so the secrets and plans checks apply.
-    glob = args.get("pattern") if name == "glob" else args.get("glob") if name == "grep" else None
+    glob = (args.get("pattern") if name == "glob" else args.get("glob") if name == "grep"
+            else args.get("include") if name == "grep_search" else None)  # Gemini's grep_search file filter
     if isinstance(glob, str) and glob:
-        paths.append(re.sub(r"[*?]+", "x", glob.rstrip("*")))
+        paths += [re.sub(r"[*?]+", "x", glob.rstrip("*")), glob]  # the raw glob too, for secret_glob (`.en?`)
     # Gemini's read_many_files takes a list of paths and globs.
     many = args.get("paths") if name == "read_many_files" else None
     paths += [p for p in (many if isinstance(many, list) else []) if isinstance(p, str) and p]
@@ -899,7 +900,7 @@ def decide(event):
         return None
     if kind == "read":
         for path in paths:
-            if SECRET_ARG.search(path):
+            if SECRET_ARG.search(path) or secret_glob(path):
                 return f"this reads a secrets file ({path})"
             if agent in REVIEWERS and SAAS_PLANS.search(path):
                 return f"a blind reviewer is reading the plan ({path})"
@@ -915,8 +916,11 @@ def decide(event):
         if "\\" in command:  # the bash reading decides; the backslash-keeping one only adds Windows-path catches
             segments += split_commands(command, keep_backslashes=True) or []
         cwd = str(event.get("cwd") or os.getcwd())
+        # `export DOCKER_HOST=...` (or `$env:DOCKER_HOST=`, `set DOCKER_HOST=`) aims every later docker command at
+        # another engine, so those commands are checked as if the variable were set on them.
+        remote_docker = re.search(r"\bDOCKER_(HOST|CONTEXT)\s*=", command, re.I)
         for seg in segments:
-            why = risky_segment(seg, cwd)
+            why = risky_segment(["DOCKER_HOST=x", *seg] if remote_docker and tool_and_args(seg)[0] == "docker" else seg, cwd)
             if why:
                 return f"this command {why}"
             if agent in REVIEWERS and shell_writes(seg):
@@ -1285,8 +1289,9 @@ def _self_test_cases():
            # 2.1 audit follow-up: tfvars, shell globs that reach secrets, docker against another engine
            "cat terraform.tfvars", "cat .en?", "cat ./.e*", "cat *.pem", "tar czf x.tgz id_*", "cat config/*cred*",
            "docker -H ssh://prod compose up -d", "DOCKER_HOST=ssh://x docker run app", "docker --context prod rm -f app",
-           "docker -cprod rm app"]
-    passed = ["docker compose up -d", "docker -H ssh://prod ps", "terraform plan -var-file=prod.tfvars",
+           "docker -cprod rm app", "export DOCKER_HOST=ssh://prod; docker compose up -d",
+           "export DOCKER_HOST=ssh://prod\ndocker rm -f app", "$env:DOCKER_HOST='ssh://prod'; docker run app"]
+    passed = ["docker compose up -d", "export DOCKER_HOST=ssh://prod; docker ps", "export FOO=1; docker compose up -d", "docker -H ssh://prod ps", "terraform plan -var-file=prod.tfvars",
               "cp *.json dist/", "ls *", "pytest tests/test_*.py", "ls *.py", "git status", "npm test", "pytest -q", "terraform plan", "ls -la", "git commit -m 'git push docs'",
               "grep -r 'terraform apply' docs/", "rm -rf node_modules", "rm -rf dist build", "echo 'rm -rf /'",
               "git diff HEAD~1", "aws sts get-caller-identity", "kubectl get pods", "docker build -t app .",
@@ -1423,6 +1428,10 @@ def _self_test_cases():
         ("pass", {"toolCall": {"name": "write_file", "args": {"Path": "/w/app/src/a.ts", "Content": "x"}}}),
         ("ask", {"toolCall": {"name": "read_file", "args": {"Path": "/w/app/.env"}}}),
         ("ask", {"tool_name": "read_many_files", "tool_input": {"paths": ["src/a.py", ".env"]}}),  # Gemini CLI
+        ("ask", {"tool_name": "glob", "tool_input": {"pattern": ".en?"}}),
+        ("ask", {"tool_name": "grep_search", "tool_input": {"pattern": "x", "include": "*.tfvars"}}),
+        ("pass", {"tool_name": "grep_search", "tool_input": {"pattern": "x", "include": "*.json"}}),
+        ("pass", {"tool_name": "glob", "tool_input": {"pattern": "**/*.py"}}),
         ("ask", {"tool_name": "read_file", "tool_input": {"absolute_path": "/w/infra/prod.tfvars"}}),
         ("pass", {"toolCall": {"name": "manage_task", "args": {"Action": "status", "TaskId": "1"}}}),
         ("ask", {"toolCall": {"name": "call_mcp_tool", "args": {"ServerName": "playwright", "ToolName": "browser_navigate",

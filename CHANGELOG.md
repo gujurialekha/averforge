@@ -13,6 +13,7 @@ All notable changes to Averforge. Versions follow [Semantic Versioning](https://
 - **Docker against another engine asks** (`docker -H ssh://prod compose up`, `--context`, `DOCKER_HOST=`); reads such as `ps` and `logs` pass, and so does a local `docker compose up`.
 - **Copilot on PowerShell blocks when Python is missing**, as the bash variant already did; it tries `python3`, `python`, then `py`.
 - **Gemini CLI gates its read tools** (`read_file`, `read_many_files`, `glob`, `grep_search`), so reading a secrets file asks there too.
+- `export DOCKER_HOST=...` (or `$env:DOCKER_HOST=`) earlier in a command makes the later docker commands ask too. File globs given to Glob, Grep, Gemini `glob` and `grep_search` (`.en?`, `*.tfvars`) ask when they match a secrets file.
 
 ### Release
 - `release.yml` publishes a GitHub Release from the protected `release` environment, with the source archive, `SHA256SUMS`, a CycloneDX SBOM and a signed build-provenance attestation (`gh attestation verify`).
