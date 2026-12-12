@@ -5,7 +5,7 @@
       {
         "type": "command",
         "bash": "P=python3; $P -c '' 2>/dev/null || P=python; $P -c '' 2>/dev/null || { echo '{\"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"averforge risk gate: python3 or python not found, so this tool call cannot be checked. Blocked.\"}'; exit 0; }; $P \"$PLUGIN_ROOT/hooks/risk_gate.py\" --target copilot",
-        "powershell": "python \"$env:PLUGIN_ROOT/hooks/risk_gate.py\" --target copilot",
+        "powershell": "$P=$null; foreach ($c in 'python3','python','py') { try { $global:LASTEXITCODE=1; & $c -c 0 2>$null; if ($LASTEXITCODE -eq 0) { $P=$c; break } } catch {} }; if (-not $P) { '{\"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"averforge risk gate: python3 or python not found, so this tool call cannot be checked. Blocked.\"}'; exit 0 }; & $P \"$env:PLUGIN_ROOT/hooks/risk_gate.py\" --target copilot",
         "timeoutSec": 10
       }
     ]

@@ -9,6 +9,10 @@ All notable changes to Averforge. Versions follow [Semantic Versioning](https://
 - **More risky commands ask:** `git -c alias.*`, `git send-pack`, `gh api` with a write method or `-f`/`-F`/`--input`, `twine upload`, `cargo publish`, `gem push`, `poetry publish`, `uv publish`, `dotnet nuget push`, `ansible-playbook` and `rsync` to a remote host. Secret reads also cover `*.tfstate`, `credentials*.json`, `secrets.y(a)ml` and `.git-credentials`.
 - **Reviewers stay read-only through the shell.** When the tool names the subagent, a reviewer's shell write, web fetch, web search or new agent asks.
 - A crash while writing the hook's answer blocks the call instead of letting it through.
+- **Secrets reached another way now ask:** `*.tfvars` files (Terraform and OpenTofu still read their own `-var-file`), and shell globs that match a secrets file (`cat .en?`, `cat *.pem`, `tar czf x.tgz id_*`). A plain `ls *` or `cp *.json dist/` passes.
+- **Docker against another engine asks** (`docker -H ssh://prod compose up`, `--context`, `DOCKER_HOST=`); reads such as `ps` and `logs` pass, and so does a local `docker compose up`.
+- **Copilot on PowerShell blocks when Python is missing**, as the bash variant already did; it tries `python3`, `python`, then `py`.
+- **Gemini CLI gates its read tools** (`read_file`, `read_many_files`, `glob`, `grep_search`), so reading a secrets file asks there too.
 
 ### Release
 - `release.yml` publishes a GitHub Release from the protected `release` environment, with the source archive, `SHA256SUMS`, a CycloneDX SBOM and a signed build-provenance attestation (`gh attestation verify`).

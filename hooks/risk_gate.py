@@ -39,6 +39,7 @@ interpreter (`echo ... | python`), files written by inline interpreter code or a
 rules, your tool's OS sandbox and permission settings, and your CI pipeline are
 the real controls.
 """
+import fnmatch
 import hashlib
 import io
 import ipaddress
@@ -199,7 +200,21 @@ PLAN_META = re.compile(r"^(Status|Version|Approved):", re.I)
 # A path or shell argument naming a secrets file (also catches redirects such as `>.env`).
 SECRET_ARG = re.compile(r"(^|[/\\<>=:])(\.env(\.[\w.-]+)?|id_(rsa|dsa|ecdsa|ed25519)|[\w-][\w.-]*\.(pem|key|p12|pfx)"
                         r"|\.npmrc|\.pypirc|\.netrc|\.git-credentials|\.aws[/\\]credentials|[\w.-]*\.tfstate(\.backup)?"
-                        r"|credentials[\w.-]*\.json|secrets?\.ya?ml)$", re.I)
+                        r"|[\w.-]*\.tfvars(\.json)?|credentials[\w.-]*\.json|secrets?\.ya?ml)$", re.I)
+# Shell globs reach secrets too (`cat .en?`, `cat *.pem`): a glob that matches one of these names asks. JSON and
+# YAML names count only when the glob says cred or secret, so `cp *.json dist/` passes.
+SECRET_NAMES = (".env", ".env.local", "id_rsa", "id_ed25519", "x.pem", "x.key", "x.p12", "x.pfx", ".npmrc", ".pypirc",
+                ".netrc", ".git-credentials", "x.tfstate", "x.tfvars")
+
+
+DOCKER_READ = {"ps", "images", "logs", "inspect", "version", "info", "context", "stats", "top", "events"}
+
+
+def secret_glob(arg):
+    base = re.split(r"[/\\]", arg.rstrip(")`'\";"))[-1].lower()
+    if not re.search(r"[*?[]", base) or not re.sub(r"[*?[\]!]", "", base):  # no wildcard, or nothing but (`*`)
+        return False
+    return any(fnmatch.fnmatchcase(s, base) for s in SECRET_NAMES) or bool(re.search(r"cred|secret", base))
 # Interpreter -> the flag that runs inline code, also when grouped with others (`perl -le`, `python -Sc`).
 INLINE_FLAG = {"python": re.compile(r"^-[A-Za-z]*c$"),
                "node": re.compile(r"^(-[A-Za-z]*[ep]|--eval|--print)(=|$)"), "perl": re.compile(r"^-[A-Za-z]*[eE]$"),
@@ -370,8 +385,18 @@ def risky_segment(tokens, cwd=None):
     if tool == "git" and any(a.lower().startswith("alias.") for a in raw):
         return "defines a git alias inline (it can run any git command)"
     for arg in raw:
+        if tool in ("terraform", "tofu") and ".tfvars" in arg.lower():  # `terraform plan -var-file=prod.tfvars`
+            continue
         if SECRET_ARG.search(arg) or SECRET_ARG.search(arg.rstrip(")`'\";")):  # `$(cat .env)` ends in `.env)`
             return f"touches a secrets file ({arg})"
+        if secret_glob(arg):
+            return f"names files that may include a secrets file ({arg})"
+    # Docker against another engine (`docker -H ssh://prod compose up`, `DOCKER_HOST=... docker run`) changes that
+    # machine; reads pass. A local `docker compose up` passes too.
+    if tool == "docker" and args[:1] and args[0] not in DOCKER_READ and (
+            any(re.match(r"(-H|--host|--context|-c)(=|$)|-[cH]\S", f) for f in raw[:len(raw) - len(args)])
+            or any(t.startswith(("DOCKER_HOST=", "DOCKER_CONTEXT=")) for t in tokens[:head])):
+        return "runs docker against another host or context"
     # interpreters running inline code that starts other programs
     lang = re.sub(r"[\d.]+$", "", tool)
     inline = INLINE_FLAG.get(lang)
@@ -465,7 +490,7 @@ SHELL_TOOLS = {"bash", "powershell", "shell", "run_shell_command", "run_command"
 EDIT_TOOLS = {"edit", "write", "multiedit", "notebookedit", "create", "apply_patch", "write_file", "replace",
               "edit_file", "write_to_file", "replace_file_content", "multi_replace_file_content", "applypatch", "fs_write",
               "fs_append", "str_replace"}
-READ_TOOLS = {"read", "view", "read_file", "view_file", "grep", "glob", "fs_read"}
+READ_TOOLS = {"read", "view", "read_file", "view_file", "grep", "glob", "fs_read", "read_many_files", "grep_search"}
 # Tools whose names contain a risky word but that only keep the agent's own to-do list or plan.
 BENIGN_TOOLS = {"todowrite", "write_todos", "update_plan", "taskcreate", "taskupdate"}
 COMMAND_KEYS = ("command", "CommandLine", "cmd")
@@ -513,6 +538,9 @@ def normalise(event):
     glob = args.get("pattern") if name == "glob" else args.get("glob") if name == "grep" else None
     if isinstance(glob, str) and glob:
         paths.append(re.sub(r"[*?]+", "x", glob.rstrip("*")))
+    # Gemini's read_many_files takes a list of paths and globs.
+    many = args.get("paths") if name == "read_many_files" else None
+    paths += [p for p in (many if isinstance(many, list) else []) if isinstance(p, str) and p]
     kind = "shell" if name in SHELL_TOOLS else "edit" if name in EDIT_TOOLS else "read" if name in READ_TOOLS else None
     if kind is None and name.startswith("mcp_"):  # mcp__server__tool, Antigravity's eager mcp_server_tool
         kind = "mcp"
@@ -1253,8 +1281,13 @@ def _self_test_cases():
            "git -c alias.x=push x origin main", "git send-pack origin main", "gh api -XPOST repos/x/y/issues",
            "gh api repos/x/y/issues -f title=x", "gh api --method=DELETE repos/x/y", "twine upload dist/*",
            "cargo publish", "gem push x.gem", "poetry publish", "uv publish", "ansible-playbook site.yml",
-           "rsync -av dist/ deploy@web1:/srv/app", "rsync -a ./ rsync://host/mod"]
-    passed = ["git status", "npm test", "pytest -q", "terraform plan", "ls -la", "git commit -m 'git push docs'",
+           "rsync -av dist/ deploy@web1:/srv/app", "rsync -a ./ rsync://host/mod",
+           # 2.1 audit follow-up: tfvars, shell globs that reach secrets, docker against another engine
+           "cat terraform.tfvars", "cat .en?", "cat ./.e*", "cat *.pem", "tar czf x.tgz id_*", "cat config/*cred*",
+           "docker -H ssh://prod compose up -d", "DOCKER_HOST=ssh://x docker run app", "docker --context prod rm -f app",
+           "docker -cprod rm app"]
+    passed = ["docker compose up -d", "docker -H ssh://prod ps", "terraform plan -var-file=prod.tfvars",
+              "cp *.json dist/", "ls *", "pytest tests/test_*.py", "ls *.py", "git status", "npm test", "pytest -q", "terraform plan", "ls -la", "git commit -m 'git push docs'",
               "grep -r 'terraform apply' docs/", "rm -rf node_modules", "rm -rf dist build", "echo 'rm -rf /'",
               "git diff HEAD~1", "aws sts get-caller-identity", "kubectl get pods", "docker build -t app .",
               "npm run create-user", "git add src/app.py", "cat README.md", "python -c 'print(1)'",
@@ -1389,6 +1422,8 @@ def _self_test_cases():
         ("ask", {"toolCall": {"name": "write_file", "args": {"Path": "/w/app/.env", "Content": "x"}}}),
         ("pass", {"toolCall": {"name": "write_file", "args": {"Path": "/w/app/src/a.ts", "Content": "x"}}}),
         ("ask", {"toolCall": {"name": "read_file", "args": {"Path": "/w/app/.env"}}}),
+        ("ask", {"tool_name": "read_many_files", "tool_input": {"paths": ["src/a.py", ".env"]}}),  # Gemini CLI
+        ("ask", {"tool_name": "read_file", "tool_input": {"absolute_path": "/w/infra/prod.tfvars"}}),
         ("pass", {"toolCall": {"name": "manage_task", "args": {"Action": "status", "TaskId": "1"}}}),
         ("ask", {"toolCall": {"name": "call_mcp_tool", "args": {"ServerName": "playwright", "ToolName": "browser_navigate",
                                                                "Arguments": {"url": "https://app.example.com"}}}}),
