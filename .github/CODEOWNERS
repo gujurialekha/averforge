@@ -1,0 +1,8 @@
+# Every change needs the maintainer's review. The safety-critical paths are listed on their own so that a second
+# owner can be added to them later without widening access to the rest.
+*                       @gujurialekha
+/hooks/                 @gujurialekha
+/plugins/               @gujurialekha
+/guardrails/            @gujurialekha
+/.github/               @gujurialekha
+/scripts/kit.py         @gujurialekha

@@ -15,7 +15,15 @@ Things worth reporting:
 
 Only the latest release tag gets fixes. Pin a tag when you install, and update it when a fix ships.
 
+## Deprecation
+
+- A skill, role, command, file format or supported tool is removed only in a major release. It is first marked deprecated in a minor release, in `CHANGELOG.md` under **Deprecated**, with what replaces it.
+- A file format keeps its version line (`averforge-plan/2`, `averforge-evidence/1`). A new format version comes with the checker still reading the old one for at least one minor release, and `kit.py upgrade` to move a project across.
+- A tool whose CLI or plugin format is shut down by its vendor is marked deprecated in the next release and dropped in the next major.
+
 ## What the kit does and doesn't protect
+
+[THREAT-MODEL.md](THREAT-MODEL.md) lists the threats, the control for each and what is left to you.
 
 - `hooks/risk_gate.py` is a safety net, not a sandbox. It reads each tool call before it runs and asks (or blocks, in tools that can't ask) before risky commands and writes to protected files, whether by an edit tool or a shell command (`sed -i`, `cp`, `tee`, a `>` redirect). It can't see what a script does inside (`npm run deploy`). If no Python interpreter is found, the hook blocks the tool call rather than skipping the check.
 - Network calls are checked by target. A plain GET may go to any host, as a web fetch would. A request that can change data (curl with a method or body, HTTPie items, `nc`, an MCP tool's `url` or `host` argument) may go only to a local host or one listed under `## Run` in `.averforge/state.md`. A security scanner (nmap, sqlmap, nuclei, nikto, ZAP and similar) may run only against a local host or a current engagement that the user recorded under `## Run`: assessment scope, who authorised it, an expiry date and `Intrusive: yes`. Hosts are canonicalised, and an address that could hide another host (userinfo, a backslash or `%` escape, a numeric IPv4 form that isn't dotted-quad, a look-alike Unicode name) asks. Any edit to those scope lines asks too. Limits: a scanner run inside a container (`docker run ... nmap`), a targets file given alongside a local host (`nmap localhost -iL hosts.txt`), options in a curl config file (`curl -K`), and writes to `state.md` through the shell (`sed -i`, `echo >>`) aren't seen. A request with command output in it (`?d=$(cat .env)`) asks even as a plain GET.

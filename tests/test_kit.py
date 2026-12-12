@@ -443,6 +443,15 @@ class StandaloneSkillTest(unittest.TestCase):
             (d / "SKILL.md").unlink()
             self.assertIn("SKILL.md: missing", " | ".join(kitmod.standalone_problems(d)))
 
+    def test_skill_governance_metadata(self):
+        text = '---\nname: x\nmetadata:\n  version: "2.1.0"\n  owner: "me"\n  risk-tier: high\n---\nbody\n'
+        self.assertEqual(kitmod.skill_metadata(text), {"version": "2.1.0", "owner": "me", "risk-tier": "high"})
+        self.assertEqual(kitmod.skill_metadata("---\nname: x\n---\n"), {})
+        errors, warnings = kitmod.governance_problems(datetime.date(2026, 12, 12))
+        self.assertEqual((errors, warnings), ([], []))  # every shipped skill has all three, none overdue
+        _, late = kitmod.governance_problems(datetime.date(2099, 1, 1))
+        self.assertEqual(len(late), len(self.SKILL_NAMES))  # an overdue review warns, never fails
+
     def test_version_like_skill_names_are_rejected(self):
         for name in ("latest", "v2", "v2.1.0", "2.1.0", "next"):
             self.assertTrue(kitmod.version_like(name), name)
@@ -465,7 +474,9 @@ class StandaloneSkillTest(unittest.TestCase):
 
     def test_entry_skill_checks_for_every_sibling(self):
         text = (ROOT / "skills/averforge/SKILL.md").read_text(encoding="utf-8")
-        step0 = text.split("## Step 0", 1)[1].split("\n2. ", 1)[0]
+        self.assertIn("[references/bootstrap.md](references/bootstrap.md)",
+                      text.split("## Step 0", 1)[1].split("\n2. ", 1)[0])  # Step 0 sends the agent there
+        step0 = (ROOT / "skills/averforge/references/bootstrap.md").read_text(encoding="utf-8").split("\n2. ", 1)[0]
         for name in self.SKILL_NAMES:
             if name != "averforge":
                 self.assertRegex(step0, rf"\b{name}\b", name)

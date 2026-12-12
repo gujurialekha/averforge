@@ -160,7 +160,7 @@ The blueprint's phases and gates are also available in [diagrams/](diagrams/).
 
 ## Contributing & Validation
 
-Contributions, host reports, and bug fixes are welcome—open an issue or pull request on [GitHub](https://github.com/gujurialekha/averforge). Before submitting changes, run:
+Contributions, host reports, and bug fixes are welcome—open an issue or pull request on [GitHub](https://github.com/gujurialekha/averforge). [CONTRIBUTING.md](CONTRIBUTING.md) explains which files are generated and the rules for skills. Before submitting changes, run:
 
 ```bash
 python scripts/kit.py build

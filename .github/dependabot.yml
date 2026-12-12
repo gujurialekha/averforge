@@ -5,3 +5,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  # The website's test dependencies (Playwright); the kit itself has none.
+  - package-ecosystem: npm
+    directory: /website
+    schedule:
+      interval: weekly

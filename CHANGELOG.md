@@ -13,12 +13,20 @@ All notable changes to Averforge. Versions follow [Semantic Versioning](https://
 ### Release
 - `release.yml` publishes a GitHub Release from the protected `release` environment, with the source archive, `SHA256SUMS`, a CycloneDX SBOM and a signed build-provenance attestation (`gh attestation verify`).
 - `evals.yml` runs in the protected `evals` environment and fails when the agent's shell sandbox can't start.
+- New workflows: CodeQL (Python and JavaScript), OpenSSF Scorecard and dependency review on pull requests. Dependabot also watches the website's npm packages, and every workflow uses the same `setup-node` pin.
+
+### Governance
+- Every skill's `metadata` names an `owner`, a `risk-tier` (low, medium, high) and a `review-by` date; `kit.py check` fails without them and warns once the date has passed.
+- New `CONTRIBUTING.md` (generated files, skill rules, risk tiers), `THREAT-MODEL.md`, `.github/CODEOWNERS`, a pull-request template, and an issue-template config that points security reports to private advisories. `SECURITY.md` gains a deprecation policy.
+- `evals/README.md` defines the manual Tier A set a tool must pass before it is marked tested, with results kept in `evals/tier-a-results.md`. Release benchmarks and activation runs use 5 runs.
 
 ### Skills and docs
 - The `averforge` skill starts only when asked for by name, on every tool; copies made for tools other than Claude Code drop its Claude-only `allowed-tools`.
 - `kit.py check` flags a SKILL.md step that needs the repository's `scripts/kit.py` or another skill's files. `averforge-backend` gets its own copy of `api-security.md`.
 - The README install table shows which tools are tested live (Claude Code) and which are built from their documentation. The Claude Code install is pinned to the release tag.
 - The website ships the Lucide and Octicons licences next to its icon sprite; `kit.py build` generates the website's copies of the brand assets.
+- The `averforge` skill body is about 400 tokens shorter: the first-run bootstrap moved to `references/bootstrap.md`, and the plan-file rules to `references/planning.md`.
+- OpenCode roles deny the `subagent` action, so no role can start another agent there either.
 
 ### Version history note
 - 2.0.0 was published on `main` without a tag and was renamed 2.1.0 before tagging, so there is no 2.0.0 release: install 2.1.0. The `v1.0.1` tag points at the commit whose manifests say 1.0.0; treat it as 1.0.0.

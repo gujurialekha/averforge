@@ -5,6 +5,9 @@ license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
 metadata:
   version: "2.1.0"
+  owner: "gujurialekha"
+  risk-tier: "low"
+  review-by: "2027-06-30"
 ---
 
 # Discovery

@@ -152,7 +152,8 @@ GUARD_TARGETS = ["claude", "codex", "copilot", "cursor", "antigravity", "gemini"
 # Agents with no pre-tool hook the gate can use: their files hold agents and AGENTS.md rules, advisory, not enforced.
 ADVISORY_TARGETS = ["kilo", "advisory"]
 # OpenCode V2 permission action -> the Claude Code tools that grant it (opencode.ai/docs/tools, read 2026-12-03).
-OPENCODE_ACTIONS = {"edit": {"Write", "Edit"}, "shell": {"Bash"}, "webfetch": {"WebFetch"}, "websearch": {"WebSearch"}}
+OPENCODE_ACTIONS = {"edit": {"Write", "Edit"}, "shell": {"Bash"}, "webfetch": {"WebFetch"}, "websearch": {"WebSearch"},
+                    "subagent": {"Agent", "Task"}}  # no role delegates (check fails one that could)
 CI_TARGETS = ["ci-github", "ci-gitlab", "ci-github-enterprise", "ci-gitlab-enterprise"]   # evidence gate in CI
 # Enterprise CI templates: the base template with its verify job switched on, generated so the two can't drift.
 CI_ENTERPRISE = {"ci-github": (".github/workflows/averforge.yml", "  # Optional: re-run", "  # verify:"),
@@ -621,6 +622,38 @@ def version_like(name):
     return bool(re.fullmatch(r"v?\d+(\.\d+)*([-.][a-z0-9.]+)?|latest|next|stable|main|master|head", name))
 
 
+SKILL_RISK_TIERS = ("low", "medium", "high")
+GOVERNANCE_KEYS = ("owner", "risk-tier", "review-by")
+
+
+def skill_metadata(text):
+    """The string map under a SKILL.md's `metadata:` (frontmatter() doesn't read nested maps)."""
+    block = re.search(r"(?m)^metadata:\n((?:[ \t]+\S.*(?:\n|$))+)", text.split("\n---", 1)[0])
+    return dict(re.findall(r'(?m)^[ \t]+([\w-]+):[ \t]*"?([^"\n]*?)"?[ \t]*$', block.group(1))) if block else {}
+
+
+def governance_problems(today):
+    """(errors, warnings): every skill names an owner, a risk tier and a review-by date; a date that has passed
+    warns, like the review schedule, so it never fails an unrelated build."""
+    errors, warnings = [], []
+    for f in sorted(SKILLS.glob("*/SKILL.md")):
+        name, meta = f.parent.name, skill_metadata(read(f))
+        missing = [k for k in GOVERNANCE_KEYS if not meta.get(k)]
+        if missing:
+            errors.append(f"skills/{name}/SKILL.md: metadata needs {', '.join(missing)}")
+            continue
+        if meta["risk-tier"] not in SKILL_RISK_TIERS:
+            errors.append(f"skills/{name}/SKILL.md: metadata.risk-tier must be one of {', '.join(SKILL_RISK_TIERS)}")
+        try:
+            due = datetime.date.fromisoformat(meta["review-by"])
+        except ValueError:
+            errors.append(f"skills/{name}/SKILL.md: metadata.review-by must be a YYYY-MM-DD date")
+            continue
+        if today > due:
+            warnings.append(f"skills/{name}/SKILL.md: review was due by {due} (metadata.review-by)")
+    return errors, warnings
+
+
 def version_problems(version):
     """Skills whose metadata.version isn't the plugin's version: a release bumps both together."""
     found = {f.parent.name: averforge_check.skill_version(read(f)) for f in sorted(SKILLS.glob("*/SKILL.md"))}
@@ -1041,6 +1074,10 @@ def check():
     errors += readme_count_problems(read(ROOT / "README.md"))
     refs = [(f.relative_to(ROOT).as_posix(), read(f)) for f in sorted(SKILLS.rglob("*.md")) if "shared" not in f.parts]
     for w in staleness_warnings(datetime.date.today(), read(ROOT / "review-schedule.md"), refs):
+        print("WARN " + w)
+    gov_errors, gov_warnings = governance_problems(datetime.date.today())
+    errors += gov_errors
+    for w in gov_warnings:
         print("WARN " + w)
 
     if errors:
