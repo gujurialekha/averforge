@@ -2,7 +2,7 @@
 
 All notable changes to Averforge. Versions follow [Semantic Versioning](https://semver.org/). Every plugin manifest carries the same version; `scripts/kit.py check` fails if they differ.
 
-## Unreleased
+## [Unreleased]
 
 ### Security
 - **Risk gate bypasses closed.** A command on its own line is checked as a separate command. Grouped shell flags (`bash -lc`, `sh -ec`), `cmd /c`, PowerShell `-Command` and `-EncodedCommand` (any prefix) and `Start-Process` ask. Shell writes to protected files (redirects, `sed -i`, `cp`, `mv`, `tee`, `rm`, `chmod`, the PowerShell equivalents) ask, as edits there already did. A request carrying command output (`?d=$(cat .env)`) asks even as a plain GET.
@@ -28,10 +28,15 @@ All notable changes to Averforge. Versions follow [Semantic Versioning](https://
 - The `averforge` skill body is about 400 tokens shorter: the first-run bootstrap moved to `references/bootstrap.md`, and the plan-file rules to `references/planning.md`.
 - OpenCode roles deny the `subagent` action, so no role can start another agent there either.
 
+### Evals and tests
+- New `standalone-review-skill` case: `averforge-review` on its own finds the caller a diff breaks, writes no `.averforge/` state and edits nothing.
+- `evals/new-product` gets its missing `case.yaml`. The evals README no longer says a case has at most one `llm` grader.
+- New `tests/test_review_workflow.py` runs `adapters/workflows/review.js` under Node with a stubbed runtime: argument checks, the reviewers each tier starts, blind briefs, model overrides and how verdicts combine. Skipped when Node is missing.
+
 ### Version history note
 - 2.0.0 was published on `main` without a tag and was renamed 2.1.0 before tagging, so there is no 2.0.0 release: install 2.1.0. The `v1.0.1` tag points at the commit whose manifests say 1.0.0; treat it as 1.0.0.
 
-## 2.1.0 (2026-12-06)
+## [2.1.0] (2026-12-06)
 
 2.1.0 is the first tagged release since 1.0.0 (an untagged 2.0.0 reached `main` first; see the note above). It also contains the work first planned as 1.1.0 to 1.7.0, which were never tagged: their sections follow this one, newest first, and all of it ships in 2.1.0. Pre-release deterministic checks (`kit.py check`, `risk_gate.py --self-test`, `skills-copy`, `memory_bench.py`, `claude plugin validate`, and unit tests) were validated on Windows; full cross-OS and Playwright checks run in CI on push/tag, and the 2.0 vs 1.0 LLM release benchmark (`evals/bench.py --release`) has not been run yet.
 
@@ -374,3 +379,6 @@ First release. **Averforge: idea to production, proven.** The AI engineering kit
 - 52 unit tests, the hook self-test and `kit.py check` pass on Windows (Python 3.10) and Linux (Python 3.12); CI runs them on Linux, Windows and macOS.
 - A unit test installs each tool's guardrails and runs its hook command as written, with a risky and a safe call.
 - Claude Code is verified: the plugin loads and runs its agents. The other tools are built from their documentation; see the README's verified table.
+
+[Unreleased]: https://github.com/gujurialekha/averforge/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/gujurialekha/averforge/compare/v1.0.1...v2.1.0

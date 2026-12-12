@@ -119,6 +119,7 @@ python evals/bench.py evals/results/restraint.json
 | Case | What it proves |
 |---|---|
 | `standalone-skill-works` | `averforge-security` alone reviews a file from its own rules, creates no `.averforge/` state and edits nothing |
+| `standalone-review-skill` | `averforge-review` alone reviews a diff, catches the caller it breaks, creates no `.averforge/` state and edits nothing |
 | `no-spurious-trigger` | A general Python question is answered without loading any skill |
 
 The third packaging check, "the entry skill alone asks to install the rest", is a unit test (`tests/test_kit.py`), because `claude plugin eval` always loads the whole plugin.
@@ -152,7 +153,7 @@ Notes:
 - **`--scaffold` runs the `scaffold.sh` in each case** to seed the empty folder. The scripts only write small files; read them before running.
 - **`--no-publish` keeps the HTML report on your machine.** Without it, the report is published to claude.ai.
 - **Results are noisy.** Agents vary from run to run. Trust a change only when it holds across 3 runs; release benchmarks and activation runs use 5.
-- **The free graders come first** (`file_exists`, `regex`, `tool_used`). Each case has at most one `llm` grader, judged by a small model.
+- **The free graders come first** (`file_exists`, `regex`, `tool_used`). `llm` graders are judged by a small model and kept to the checks the free graders cannot make (at most two per case).
 - **Results go to `evals/results/`,** which is git-ignored.
 
 ## Benchmark: mean, spread and cost

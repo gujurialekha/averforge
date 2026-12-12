@@ -56,7 +56,8 @@ DISCIPLINE_START = ("<!-- code-discipline: copied from skills/averforge/referenc
 DISCIPLINE_END = "<!-- /code-discipline -->"
 BUILDERS = {"backend-engineer", "frontend-engineer", "qa-engineer", "devops-engineer", "sre-engineer"}
 CODEX_EFFORT = {"opus": "high", "sonnet": "medium", "haiku": "low"}   # role model tier -> Codex reasoning effort
-# Claude Code tool -> Antigravity tool, from Antigravity's docs (2026-12-03). Glob and Grep have no documented name.
+# Claude Code tool -> Antigravity tool, from Antigravity's docs (2026-12-03, rechecked 2026-12-12). Glob and Grep have
+# no documented name, and the subagent docs warn an unmapped name can hang the subagent, so they are left out.
 ANTIGRAVITY_TOOLS = {"Read": "read_file", "Write": "write_file", "Edit": "edit_file", "Bash": "run_command",
                      "WebSearch": "search_web"}
 # Claude Code tool -> each tool's subagent tool name, from their custom-agent docs (2026-12-05). A tool with no
@@ -65,6 +66,8 @@ COPILOT_TOOLS = {"Read": "read", "Write": "edit", "Edit": "edit", "Glob": "searc
                  "WebSearch": "web"}
 GEMINI_TOOLS = {"Read": "read_file", "Write": "write_file", "Edit": "replace", "Glob": "glob", "Grep": "grep_search",
                 "Bash": "run_shell_command", "WebSearch": "google_web_search"}
+# Devin: on a subagent `allowed-tools` restricts the tool set (docs.devin.ai/cli/subagents, 2026-12-12); on a skill
+# it only pre-approves, so it is never written into a SKILL.md for Devin.
 DEVIN_TOOLS = {"Read": "read", "Write": "write", "Edit": "edit", "Glob": "glob", "Grep": "grep", "Bash": "exec",
                "WebSearch": "webfetch"}
 KIRO_TOOLS = {"Read": "read", "Glob": "read", "Grep": "read", "Write": "write", "Edit": "write", "Bash": "shell",
