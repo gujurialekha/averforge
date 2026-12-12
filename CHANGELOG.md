@@ -40,6 +40,7 @@ All notable changes to Averforge. Versions follow [Semantic Versioning](https://
 
 ### Version history note
 - 2.0.0 was published on `main` without a tag and was renamed 2.1.0 before tagging, so there is no 2.0.0 release: install 2.1.0. The `v1.0.1` tag points at the commit whose manifests say 1.0.0; treat it as 1.0.0.
+- The internal planning file `PLAN.md` (audit finding C-01, LEG-03) is no longer reachable from any branch, tag or stash: the local `averforge-2.0-stage-0` branch and its stash entry were deleted on 2026-12-12. Published branches never contained it.
 
 ## [2.1.0] (2026-12-06)
 
