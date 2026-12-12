@@ -2,9 +2,30 @@
 
 All notable changes to Averforge. Versions follow [Semantic Versioning](https://semver.org/). Every plugin manifest carries the same version; `scripts/kit.py check` fails if they differ.
 
+## Unreleased
+
+### Security
+- **Risk gate bypasses closed.** A command on its own line is checked as a separate command. Grouped shell flags (`bash -lc`, `sh -ec`), `cmd /c`, PowerShell `-Command` and `-EncodedCommand` (any prefix) and `Start-Process` ask. Shell writes to protected files (redirects, `sed -i`, `cp`, `mv`, `tee`, `rm`, `chmod`, the PowerShell equivalents) ask, as edits there already did. A request carrying command output (`?d=$(cat .env)`) asks even as a plain GET.
+- **More risky commands ask:** `git -c alias.*`, `git send-pack`, `gh api` with a write method or `-f`/`-F`/`--input`, `twine upload`, `cargo publish`, `gem push`, `poetry publish`, `uv publish`, `dotnet nuget push`, `ansible-playbook` and `rsync` to a remote host. Secret reads also cover `*.tfstate`, `credentials*.json`, `secrets.y(a)ml` and `.git-credentials`.
+- **Reviewers stay read-only through the shell.** When the tool names the subagent, a reviewer's shell write, web fetch, web search or new agent asks.
+- A crash while writing the hook's answer blocks the call instead of letting it through.
+
+### Release
+- `release.yml` publishes a GitHub Release from the protected `release` environment, with the source archive, `SHA256SUMS`, a CycloneDX SBOM and a signed build-provenance attestation (`gh attestation verify`).
+- `evals.yml` runs in the protected `evals` environment and fails when the agent's shell sandbox can't start.
+
+### Skills and docs
+- The `averforge` skill starts only when asked for by name, on every tool; copies made for tools other than Claude Code drop its Claude-only `allowed-tools`.
+- `kit.py check` flags a SKILL.md step that needs the repository's `scripts/kit.py` or another skill's files. `averforge-backend` gets its own copy of `api-security.md`.
+- The README install table shows which tools are tested live (Claude Code) and which are built from their documentation. The Claude Code install is pinned to the release tag.
+- The website ships the Lucide and Octicons licences next to its icon sprite; `kit.py build` generates the website's copies of the brand assets.
+
+### Version history note
+- 2.0.0 was published on `main` without a tag and was renamed 2.1.0 before tagging, so there is no 2.0.0 release: install 2.1.0. The `v1.0.1` tag points at the commit whose manifests say 1.0.0; treat it as 1.0.0.
+
 ## 2.1.0 (2026-12-06)
 
-2.1.0 is the first release since 1.0.0. It also contains the work first planned as 1.1.0 to 1.7.0, which were never tagged: their sections follow this one, newest first, and all of it ships in 2.1.0. Pre-release deterministic checks (`kit.py check`, `risk_gate.py --self-test`, `skills-copy`, `memory_bench.py`, `claude plugin validate`, and unit tests) were validated on Windows; full cross-OS and Playwright checks run in CI on push/tag, and the 2.0 vs 1.0 LLM release benchmark (`evals/bench.py --release`) has not been run yet.
+2.1.0 is the first tagged release since 1.0.0 (an untagged 2.0.0 reached `main` first; see the note above). It also contains the work first planned as 1.1.0 to 1.7.0, which were never tagged: their sections follow this one, newest first, and all of it ships in 2.1.0. Pre-release deterministic checks (`kit.py check`, `risk_gate.py --self-test`, `skills-copy`, `memory_bench.py`, `claude plugin validate`, and unit tests) were validated on Windows; full cross-OS and Playwright checks run in CI on push/tag, and the 2.0 vs 1.0 LLM release benchmark (`evals/bench.py --release`) has not been run yet.
 
 ### Plan review and approval
 - **Every plan stops for review, Lite included.** Planning is read-only for application code: only `.averforge/` and documents under `docs/` are written until the user approves. The skill shows a review summary (tasks, files, dependencies, risks, decisions, the `plan-check` result) and ends its turn. Approval is an explicit reply to the version shown. Feedback, including per-task feedback (`T3: ...`), revises the plan as the next version. A question is answered without changing it, and a rejection sets `Status: rejected`. New reference `skills/averforge/references/plan-review.md` and template `templates/plan.md`.

@@ -1,6 +1,6 @@
 ---
 name: averforge-security
-description: Application security, identity, and threat modeling rules covering NIST 800-63B-4 passwords, MFA and passkeys, OAuth 2.1/RFC 9700, sessions, RBAC authorisation, OWASP Top 10:2025, API Security Top 10, ASVS 5.0, secrets management, SSRF, XSS, and LLM security risks. Use when designing or auditing authentication, authorisation, sessions, secrets handling, or security-sensitive web code, or when creating a threat model.
+description: Application security, identity, and threat modeling rules covering NIST 800-63B-4 passwords, MFA and passkeys, OAuth 2.1/RFC 9700, sessions, RBAC authorisation, OWASP Top 10:2025, API Security Top 10, ASVS 5.0, secrets management, SSRF, XSS, and LLM security risks. Use when designing or auditing authentication, authorisation, sessions, secrets handling, or security-sensitive web code, or when creating a threat model. Not for a general review of a diff (averforge-review) or privacy-law obligations (averforge-compliance).
 license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
 metadata:

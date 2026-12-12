@@ -1,6 +1,6 @@
 ---
 name: averforge
-description: Plans, builds, tests, reviews, secures, deploys, and operates web and full-stack SaaS applications from idea to production using the 241-item Averforge Blueprint. Coordinates 10 specialist roles (7 builders and 3 blind read-only reviewers), keeps project state in .averforge/, enforces plan approval, safety hooks, and evidence verification. Use when invoked for a new product idea, full-stack web or SaaS app, architecture plan, backend API, frontend UI, bug fix, code or security review, automated testing, production deployment, codebase assessment, or operations.
+description: Plans, builds, tests, reviews, secures, deploys, and operates web and full-stack SaaS applications from idea to production using the 241-item Averforge Blueprint. Coordinates 10 specialist roles (7 builders and 3 blind read-only reviewers), keeps project state in .averforge/, enforces plan approval, safety hooks, and evidence verification. Use when the user explicitly asks for Averforge by name (/averforge, $averforge, "use Averforge") to take a product idea, feature, bug, assessment, launch or operations task through its full plan-build-review flow. Don't start it on your own for a single-domain question; use the matching averforge-* skill (backend, frontend, security, testing...) instead.
 license: MIT
 compatibility: Any agent that reads SKILL.md, with its ten sibling skills and Python 3. Claude Code's plugin adds the agents, hook and review workflow; elsewhere kit.py guard adds the hook and roles.
 argument-hint: "<idea | feature | bug | refactor | assess | design | research | prototype | status | launch | operate | finish>"
@@ -70,7 +70,7 @@ Ten roles. In Claude Code with the averforge plugin, delegate with the Agent too
    - Tell the user what you created.
    - Ask which "Active triggers" in `state.md` apply, starting with multi-tenant. Tick only what the user confirms.
    - If the repository already has application code, run **assess** mode before anything else.
-3. Read `.averforge/state.md`, starting with `## Handoff`. Missing template sections (`doctor` lists them): ask, then run `kit.py upgrade . --write`. Ask the setup question for each empty `## Setup` line ([references/setup.md](references/setup.md)).
+3. Read `.averforge/state.md`, starting with `## Handoff`. Missing template sections (`doctor` lists them): ask, then run `kit.py upgrade . --write` (plugin or clone only; else copy them from [templates/state.md](templates/state.md)). Ask the setup question for each empty `## Setup` line ([references/setup.md](references/setup.md)).
 4. Run `status`. A plan in `draft`, `reviewing` or `revising` is waiting for review: run `plan-check`, show its review summary again and wait (Step 3). A plan in `approved` or `executing` continues at its next task (Step 4).
 
 ## Step 1: Classify the request

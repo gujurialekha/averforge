@@ -415,13 +415,18 @@ class StandaloneSkillTest(unittest.TestCase):
             (d / "references").mkdir(parents=True)
             (d / "SKILL.md").write_text("---\nname: averforge-x\ndescription: A test skill.\n---\n"
                                         "[ok](references/a.md) [gone](references/b.md) [out](../averforge-y/SKILL.md)\n"
-                                        "See `skills/averforge-y/references/c.md` and [web](https://example.com).\n",
+                                        "See `skills/averforge-y/references/c.md` and [web](https://example.com).\n"
+                                        "Run `python scripts/kit.py guard ci-github .` and read the security "
+                                        "skill's `references/api-security.md`.\n",
                                         encoding="utf-8")
             (d / "references/a.md").write_text("[back](../SKILL.md) [anchor](#top)\n", encoding="utf-8")
             found = [p.split(": ", 1)[1] for p in kitmod.standalone_problems(d)]
             self.assertEqual(sorted(found), ["links outside the skill: ../averforge-y/SKILL.md",
                                              "links to missing references/b.md",
-                                             "names a repository path: skills/averforge-y/references/c.md"])
+                                             "names a repository path: skills/averforge-y/references/c.md",
+                                             "points into another skill's folder: references/api-security.md",
+                                             "runs scripts/kit.py, which a skill installed alone doesn't have: "
+                                             "python scripts/kit.py guard ci-github ."])
 
     def test_frontmatter_outside_the_spec_and_plugin_paths_are_found(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -571,7 +576,8 @@ class AgentMatrixTest(unittest.TestCase):
     def test_readme_table_is_generated_with_the_tag(self):
         readme = "intro\n" + kitmod.README_TABLE[0] + "\nold row\n" + kitmod.README_TABLE[1] + "\nafter\n"
         out = kitmod.with_agents_table(readme, [self.agent(status="unverified")], "v9.9.9")
-        self.assertIn("| Alpha | `x@v9.9.9` | `.agents/skills` (unverified) | No | Yes, `asks` first |", out)
+        self.assertIn("| Alpha | No, paths unconfirmed | `x@v9.9.9` | `.agents/skills` (unverified) | No "
+                      "| Yes, `asks` first |", out)
         self.assertNotIn("old row", out)
         self.assertTrue(out.startswith("intro\n") and out.endswith("after\n"))
 
@@ -631,6 +637,8 @@ class AgentMatrixTest(unittest.TestCase):
             meta = kitmod.frontmatter(Path(tmp) / ".agents/skills/averforge/SKILL.md")[0]
             self.assertLessEqual(set(meta), kitmod.SPEC_FIELDS)
             self.assertEqual(meta["name"], "averforge")
+            self.assertNotIn("allowed-tools", meta)  # Claude Code tool names
+            self.assertIn("explicitly asks for Averforge", meta["description"])  # never starts on its own
             self.assertFalse((Path(tmp) / ".roo/skills").exists() or (Path(tmp) / ".kilo/skills").exists())
             self.assertTrue((Path(tmp) / ".averforge-guard/risk_gate.py").exists())  # Claude's guard
             mine = Path(tmp) / ".agents/skills/averforge/SKILL.md"

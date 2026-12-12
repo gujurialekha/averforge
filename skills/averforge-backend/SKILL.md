@@ -1,6 +1,6 @@
 ---
 name: averforge-backend
-description: Backend engineering, REST/HTTP API, SQL database, multi-tenancy, billing, and integration rules covering API contracts, HTTP semantics, data modelling, migrations, transactions, concurrency, tenant isolation, RBAC/auth boundaries, billing webhooks, and outbound integrations. Use when designing or reviewing server code, REST APIs, database schemas or queries, migrations, multi-tenant isolation, billing, or third-party integrations.
+description: Backend engineering, REST/HTTP API, SQL database, multi-tenancy, billing, and integration rules covering API contracts, HTTP semantics, data modelling, migrations, transactions, concurrency, tenant isolation, RBAC/auth boundaries, billing webhooks, and outbound integrations. Use when designing or reviewing server code, REST APIs, database schemas or queries, migrations, multi-tenant isolation, billing, or third-party integrations. Not for login, session or threat-model design (averforge-security), CI/CD (averforge-deploy) or reviewing a finished diff (averforge-review).
 license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
 metadata:
@@ -32,7 +32,7 @@ For identity work, follow the security skill.
 
 ## How to work
 
-1. **Contract first.** For any API change, in this order: the pattern is chosen in the ADR (`references/api-communication.md`); the OpenAPI contract is updated following `references/api-conventions.md` and `references/http-semantics.md`, with a row per new route and method in `docs/api/role-matrix.md`; the security reviewer checks it against the security skill's `references/api-security.md`; the user accepts it. Only then write the failing tests and implement. Never edit the contract afterwards to match the code.
+1. **Contract first.** For any API change, in this order: the pattern is chosen in the ADR (`references/api-communication.md`); the OpenAPI contract is updated following `references/api-conventions.md` and `references/http-semantics.md`, with a row per new route and method in `docs/api/role-matrix.md`; the security reviewer checks it against [references/shared/api-security.md](references/shared/api-security.md); the user accepts it. Only then write the failing tests and implement. Never edit the contract afterwards to match the code.
 2. **Test first.** Use the testing skill: write a failing test before production code.
 3. **Use the project's foundation.** Read settings only through the config module, log through the project's logger, raise errors in its error format, take the user and tenant from its request context, and check permissions at its one authorisation point. Call another module only through its public entry point. If one of these is missing, say so instead of writing your own (averforge-design's project-structure reference).
 4. **Change only the paths in your brief.** Return the files changed, the commands run and the evidence. You don't review yourself.

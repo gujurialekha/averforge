@@ -1,6 +1,6 @@
 ---
 name: averforge-design
-description: Software architecture, technology selection, and documentation rules covering ADRs, C4 diagrams, modular monolith vs microservices, multi-tenancy and decomposition decisions, stack and database selection, open-source licence risk, and codebase architecture assessment. Use when choosing a tech stack or data store, designing system architecture, writing an ADR or HLD/LLD, deciding how to split a service, or documenting an existing codebase.
+description: Software architecture, technology selection, and documentation rules covering ADRs, C4 diagrams, modular monolith vs microservices, multi-tenancy and decomposition decisions, stack and database selection, open-source licence risk, and codebase architecture assessment. Use when choosing a tech stack or data store, designing system architecture, writing an ADR or HLD/LLD, deciding how to split a service, or documenting an existing codebase. Not for threat models (averforge-security), endpoint-level API rules (averforge-backend) or product requirements (averforge-plan).
 license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
 metadata:

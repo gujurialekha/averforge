@@ -1,6 +1,6 @@
 ---
 name: averforge-frontend
-description: Frontend and UI engineering rules covering static, SSR, and CSR rendering, responsive layout, Core Web Vitals budgets, WCAG 2.2 AA accessibility, component states, design briefs and tokens, motion, honest UX copy, CSP, state management, i18n, and UI lint. Use when building or reviewing a web page, HTML/CSS UI, accessible component, or design brief, fixing Core Web Vitals or layout bugs, or running ui-lint on UI code.
+description: Frontend and UI engineering rules covering static, SSR, and CSR rendering, responsive layout, Core Web Vitals budgets, WCAG 2.2 AA accessibility, component states, design briefs and tokens, motion, honest UX copy, CSP, state management, i18n, and UI lint. Use when building or reviewing a web page, HTML/CSS UI, accessible component, or design brief, fixing Core Web Vitals or layout bugs, or running ui-lint on UI code. Not for reviewing a finished diff (averforge-review) or server and API code (averforge-backend).
 license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own. The ui-lint and tokens-check steps need Python 3.
 metadata:

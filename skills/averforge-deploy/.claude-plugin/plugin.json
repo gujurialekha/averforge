@@ -1,7 +1,7 @@
 {
   "name": "averforge-deploy",
   "version": "2.1.0",
-  "description": "DevOps, CI/CD, container, infrastructure as code, cloud, and deployment rules covering GitHub Actions and GitLab CI pipelines, Dockerfiles, Terraform/IaC, blue/green and rollback strategies, branch protection, cloud networking, SAST/SCA scanning, and FinOps cost guardrails. Use when setting up or reviewing a CI/CD pipeline, container image, Terraform/IaC config, production deployment or rollback strategy, branch rules, or cloud cost controls.",
+  "description": "DevOps, CI/CD, container, infrastructure as code, cloud, and deployment rules covering GitHub Actions and GitLab CI pipelines, Dockerfiles, Terraform/IaC, blue/green and rollback strategies, branch protection, cloud networking, SAST/SCA scanning, and FinOps cost guardrails. Use when setting up or reviewing a CI/CD pipeline, container image, Terraform/IaC config, production deployment or rollback strategy, branch rules, or cloud cost controls. Not for incidents, SLOs, alerts or backups (averforge-operate) or application code.",
   "author": {
     "name": "Gujuri Alekha",
     "url": "https://github.com/gujurialekha"

@@ -6,7 +6,7 @@
       "name": "Claude Code",
       "status": "verified",
       "site": "panel-claude",
-      "install": "`/plugin marketplace add gujurialekha/averforge`, then `/plugin install averforge@averforge`",
+      "install": "`/plugin marketplace add gujurialekha/averforge#{tag}`, then `/plugin install averforge@averforge`",
       "skills": [
         ".claude/skills"
       ],

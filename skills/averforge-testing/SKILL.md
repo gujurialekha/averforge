@@ -1,6 +1,6 @@
 ---
 name: averforge-testing
-description: Testing, test-driven development (TDD Red/Green), systematic debugging, and verification rules covering failing tests first, unit and edge-case tests, tenant isolation and API contract suites, Playwright E2E and browser QA, load testing, and migration rehearsal. Use when writing or reviewing unit, integration, or E2E tests, reproducing a bug with a failing test, debugging a failure, or planning a test strategy.
+description: Testing, test-driven development (TDD Red/Green), systematic debugging, and verification rules covering failing tests first, unit and edge-case tests, tenant isolation and API contract suites, Playwright E2E and browser QA, load testing, and migration rehearsal. Use when writing or reviewing unit, integration, or E2E tests, reproducing a bug with a failing test, debugging a failure, or planning a test strategy. Not for reviewing someone else's diff (averforge-review) or SLO and alert setup (averforge-operate).
 license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
 metadata:

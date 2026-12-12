@@ -1,6 +1,6 @@
 ---
 name: averforge-review
-description: Independent code review, design scorecard, function-design standard, Definition of Done, and pre-launch readiness checklist for web-app and SaaS changes. Use when reviewing a git diff or pull request for scope, correctness, security, tests, and simplicity, evaluating UI screenshots against a design brief, or checking a release against a launch checklist.
+description: Independent code review, design scorecard, function-design standard, Definition of Done, and pre-launch readiness checklist for web-app and SaaS changes. Use when reviewing a git diff or pull request for scope, correctness, security, tests, and simplicity, evaluating UI screenshots against a design brief, or checking a release against a launch checklist. Not for writing new code or tests, designing authentication (averforge-security) or planning a test strategy (averforge-testing).
 license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
 metadata:

@@ -1,6 +1,6 @@
 ---
 name: averforge-compliance
-description: Privacy engineering and regulatory readiness rules covering GDPR, UK GDPR, India DPDP, and CCPA/CPRA trigger registers, records of processing (RoPA), DSAR and erasure, breach response, DPAs and sub-processors, EU Data Act, CRA, AI Act, and accessibility conformance. Use when a feature collects or processes personal data, when assessing regulatory obligations, or when preparing privacy and compliance documentation. Not legal advice.
+description: Privacy engineering and regulatory readiness rules covering GDPR, UK GDPR, India DPDP, and CCPA/CPRA trigger registers, records of processing (RoPA), DSAR and erasure, breach response, DPAs and sub-processors, EU Data Act, CRA, AI Act, and accessibility conformance. Use when a feature collects or processes personal data, when assessing regulatory obligations, or when preparing privacy and compliance documentation. Not for security controls (averforge-security) or general product requirements (averforge-plan). Not legal advice.
 license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
 metadata:

@@ -1,6 +1,6 @@
 ---
 name: averforge-deploy
-description: DevOps, CI/CD, container, infrastructure as code, cloud, and deployment rules covering GitHub Actions and GitLab CI pipelines, Dockerfiles, Terraform/IaC, blue/green and rollback strategies, branch protection, cloud networking, SAST/SCA scanning, and FinOps cost guardrails. Use when setting up or reviewing a CI/CD pipeline, container image, Terraform/IaC config, production deployment or rollback strategy, branch rules, or cloud cost controls.
+description: DevOps, CI/CD, container, infrastructure as code, cloud, and deployment rules covering GitHub Actions and GitLab CI pipelines, Dockerfiles, Terraform/IaC, blue/green and rollback strategies, branch protection, cloud networking, SAST/SCA scanning, and FinOps cost guardrails. Use when setting up or reviewing a CI/CD pipeline, container image, Terraform/IaC config, production deployment or rollback strategy, branch rules, or cloud cost controls. Not for incidents, SLOs, alerts or backups (averforge-operate) or application code.
 license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
 metadata:
@@ -47,7 +47,7 @@ You own GIT, CICD, CNT, CLD, DEP, COST and SEC-04. Detail:
   - DAST (SEC-05): a ZAP baseline scan against staging only, never production, and only inside a recorded engagement with `Intrusive: yes`; the risk gate asks otherwise.
   - No gate may be skipped or disabled to get a green build.
   - In the lint gate, use the project linter's own rules for commented-out code (for example ruff `ERA001` in Python, or an ESLint rule for it). Add a duplicate-code check where the stack has one (for example jscpd, PMD CPD or pylint `duplicate-code`), with a threshold the team agrees. Use tools already in the stack before adding new ones.
-  - Where the project uses averforge, add the evidence gate: `python scripts/kit.py guard ci-github <project>` (or `ci-gitlab`), and make the `averforge` job a required check.
+  - Where the project uses averforge, add the evidence gate with the averforge repository's `kit.py` (`guard ci-github <project>`, or `ci-gitlab`; it ships with the plugin or a clone, not with this skill alone), and make the `averforge` job a required check.
   - Fix flaky tests rather than re-running them.
 - Build the artifact once and promote it by digest.
 - Pipeline hardening:

@@ -1,6 +1,6 @@
 ---
 name: averforge-plan
-description: Product discovery, PRD, and software requirements rules covering brainstorming, problem framing, four product risks, sourced market and competitor research, user stories, acceptance criteria IDs, measurable NFR scenarios, regulatory screening, and build-vs-buy analysis. Use when turning a product idea into requirements, writing or reviewing a PRD, defining user stories or software scope, or specifying measurable non-functional requirements.
+description: Product discovery, PRD, and software requirements rules covering brainstorming, problem framing, four product risks, sourced market and competitor research, user stories, acceptance criteria IDs, measurable NFR scenarios, regulatory screening, and build-vs-buy analysis. Use when turning a product idea into requirements, writing or reviewing a PRD, defining user stories or software scope, or specifying measurable non-functional requirements. Not for architecture or stack choices (averforge-design) or privacy-law detail (averforge-compliance).
 license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
 metadata:

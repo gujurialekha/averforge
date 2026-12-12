@@ -1,0 +1,241 @@
+{
+  "_about": "Skill activation eval set. scripts/kit.py build generates one eval case per prompt (evals/act-*/); edit the prompts here. positive: the skill should load on its own (no slash command). near: a neighbouring skill's job, so this skill should stay out. negative (shared): unrelated requests, where no averforge skill should load. Scored by evals/bench.py --activation.",
+  "negative": [
+    "What is the difference between a list and a tuple in Python? Answer in three sentences.",
+    "Write a haiku about autumn rain.",
+    "Convert 72 degrees Fahrenheit to Celsius and show the formula.",
+    "Explain what a git rebase does, in plain words, in under 100 words.",
+    "Summarise the plot of Romeo and Juliet in two sentences.",
+    "What does the Unix command `ls -la` show? One short paragraph.",
+    "Give me five name ideas for a pet goldfish.",
+    "How do I reverse a string in JavaScript? Just the one-liner.",
+    "What is the time complexity of binary search, and why? Two sentences.",
+    "Translate 'good morning, how are you?' into Spanish and French."
+  ],
+  "skills": {
+    "averforge": {
+      "near": [
+        "Design the REST endpoints and database tables for an invoices feature: routes, status codes, and the schema.",
+        "Review this function for bugs: `def avg(xs): return sum(xs) / len(xs)`.",
+        "Write a GitHub Actions workflow that runs pytest on every pull request.",
+        "What SLOs and burn-rate alerts should a small checkout API have?",
+        "Write user stories with acceptance criteria for a password reset feature.",
+        "Should a five-person team build a modular monolith or microservices? Give a recommendation.",
+        "How should we store passwords and add passkeys to our login?",
+        "Our app collects email addresses from EU users. Which GDPR obligations apply?",
+        "Write a failing unit test first for a function that splits a bill evenly between friends.",
+        "Make this signup form accessible to WCAG 2.2 AA: labels, errors and focus order."
+      ]
+    },
+    "averforge-backend": {
+      "positive": [
+        "Design the REST API for an orders service: routes, methods, status codes and error format.",
+        "What HTTP status should a create endpoint return when the same idempotency key is sent twice?",
+        "Write a database migration that renames a column on a large Postgres table without downtime.",
+        "How should I isolate tenants in a shared Postgres database for a multi-tenant SaaS?",
+        "Our Stripe webhook handler sometimes processes the same event twice. How do I make it idempotent?",
+        "Design the schema for subscriptions, plans and invoices in a SaaS billing system.",
+        "Two requests update the same row and one overwrites the other. How do I add optimistic concurrency to this API?",
+        "Our service calls a slow third-party API. Add timeouts, retries and a circuit breaker the right way.",
+        "How should pagination work for a list endpoint that returns millions of rows?",
+        "Review this SQL query for N+1 problems and missing indexes: `SELECT * FROM orders WHERE customer_id = ?` run once per customer."
+      ],
+      "near": [
+        "Write a threat model for our login and session handling.",
+        "Write a GitHub Actions pipeline that builds and deploys our API container.",
+        "Set up SLOs and alerting for our API's latency.",
+        "Should we pick Postgres or DynamoDB for a new product? Write it up as an ADR.",
+        "Make our pricing page load faster and fix its layout shift."
+      ]
+    },
+    "averforge-compliance": {
+      "positive": [
+        "Our app stores customers' names and emails for EU users. What GDPR records of processing do we need?",
+        "A user asked us to delete all their data. Walk me through handling the erasure request.",
+        "We had a data breach exposing emails. What are our notification deadlines under GDPR?",
+        "Which privacy obligations does India's DPDP Act place on a SaaS that signs up Indian users?",
+        "Do we need a data processing agreement with our email provider, and what should it cover?",
+        "Does the EU AI Act apply to a feature that ranks job applicants with a model?",
+        "Our product sells to Californian consumers. What does CCPA/CPRA require from us?",
+        "We're adding a sub-processor for analytics. What do we have to tell our customers?",
+        "Does the EU Cyber Resilience Act apply to our downloadable desktop app?",
+        "What accessibility conformance statement do we need to sell to EU public-sector buyers?"
+      ],
+      "near": [
+        "How should we hash passwords and rotate API secrets?",
+        "Write the PRD for a team-invite feature.",
+        "Add structured logging and tracing to our API.",
+        "Review this diff for correctness and missing tests.",
+        "Design the database schema for user profiles."
+      ]
+    },
+    "averforge-deploy": {
+      "positive": [
+        "Write a GitHub Actions workflow that tests, builds and deploys our app on merge to main.",
+        "Review this Dockerfile and make the image smaller and safer.",
+        "Set up blue/green deployment with automatic rollback for our web service.",
+        "Write Terraform for a private VPC, a Postgres instance and a container service on AWS.",
+        "What branch protection rules should our main branch have?",
+        "Add SAST and dependency scanning to our GitLab CI pipeline.",
+        "Our cloud bill doubled. Add cost guardrails and budget alerts to our infrastructure.",
+        "How should we pin actions and manage secrets in our CI pipeline?",
+        "Our deploys take 25 minutes. Speed up this CI pipeline.",
+        "How do we build the artifact once and promote it from staging to production?"
+      ],
+      "near": [
+        "Our API is down and error rates are spiking. Walk me through the incident.",
+        "Define SLOs and burn-rate alerts for our checkout service.",
+        "Write the REST endpoints for a comments feature.",
+        "Write Playwright end-to-end tests for our signup flow.",
+        "How often should we test restoring database backups?"
+      ]
+    },
+    "averforge-design": {
+      "positive": [
+        "Should our five-person team build a modular monolith or microservices? Write an ADR.",
+        "Choose a tech stack for a B2B SaaS dashboard and justify the choice.",
+        "Draw the C4 context and container diagrams for an online booking system.",
+        "Pick a database for an event-sourced audit log and explain the trade-offs.",
+        "Write a high-level design for adding real-time notifications to our app.",
+        "How should we split this growing monolith into modules or services?",
+        "We want to use an AGPL library in our SaaS. What is the licence risk?",
+        "Document the architecture of this existing codebase for new engineers.",
+        "Write a low-level design for the payment-retry component.",
+        "Compare a single-tenant and a multi-tenant architecture for our enterprise customers."
+      ],
+      "near": [
+        "Write a threat model for our file-upload feature.",
+        "What status code should a PATCH return when the resource was deleted?",
+        "Write user stories for a team-billing feature.",
+        "Write unit tests for this date-parsing function.",
+        "Set up a CI pipeline that runs lint and tests."
+      ]
+    },
+    "averforge-frontend": {
+      "positive": [
+        "Build an accessible modal dialog component with proper focus handling.",
+        "Our homepage has a poor LCP and layout shift. Fix the Core Web Vitals.",
+        "Make this signup form meet WCAG 2.2 AA: labels, errors and keyboard use.",
+        "Should this marketing site be static, SSR or a client-side SPA?",
+        "Write a design brief and colour tokens for a calm, professional dashboard.",
+        "Design the loading, empty, error and success states for a data table.",
+        "Add a Content Security Policy to our web app without breaking inline scripts.",
+        "The navigation breaks on mobile screens. Make the layout responsive.",
+        "Rewrite the error messages on our checkout form so they are clear and honest.",
+        "Add internationalisation to our React app, including dates and plurals."
+      ],
+      "near": [
+        "Review this pull request diff for correctness.",
+        "Design the REST API that the dashboard will call.",
+        "Write a GitHub Actions deploy workflow for the site.",
+        "Write a threat model for the checkout flow.",
+        "Define SLOs for page availability."
+      ]
+    },
+    "averforge-operate": {
+      "positive": [
+        "Define SLIs and SLOs with burn-rate alerts for our checkout API.",
+        "Add structured logs, metrics and traces to this service.",
+        "Plan database backups and a disaster-recovery drill with RPO and RTO targets.",
+        "We launch next week. Run a production readiness review.",
+        "Write a runbook for when the payment queue backs up.",
+        "Our site is returning 500s right now. Guide the incident response.",
+        "How do we load-test for a 10x traffic spike on launch day?",
+        "Which alerts should page someone and which should only create a ticket?",
+        "Write a blameless postmortem for yesterday's two-hour outage.",
+        "How should we monitor a background job queue for stuck jobs?"
+      ],
+      "near": [
+        "Write a GitHub Actions pipeline that deploys to production.",
+        "Write a Dockerfile for our Node.js API.",
+        "Write the PRD for an export feature.",
+        "Review this diff for bugs.",
+        "Write unit tests for the retry helper."
+      ]
+    },
+    "averforge-plan": {
+      "positive": [
+        "Turn this idea into a PRD: a booking tool for small clinics with team accounts.",
+        "Write user stories with acceptance criteria for a password-reset feature.",
+        "What are the four biggest product risks for a habit-tracking app, and how do we test them?",
+        "Research the competitors for an invoicing tool for freelancers, with sources.",
+        "Write measurable non-functional requirements for a file-sharing feature.",
+        "Help me frame the problem before we build a customer-feedback portal.",
+        "Should we build our own search or buy a hosted search service? Do a build-vs-buy analysis.",
+        "Define the scope of an MVP for a recipe-sharing app.",
+        "Review this PRD and point out vague requirements.",
+        "Brainstorm features for a tool that helps landlords track repairs."
+      ],
+      "near": [
+        "Choose between Postgres and MongoDB for this product.",
+        "Which GDPR obligations apply when we store health data?",
+        "Write the database schema for bookings.",
+        "Design the CI/CD pipeline for the MVP.",
+        "Write the threat model for clinic logins."
+      ]
+    },
+    "averforge-review": {
+      "positive": [
+        "Review this pull request diff for correctness, scope and missing tests.",
+        "Here is my change. Is it ready to merge? Check it against a definition of done.",
+        "Check our release against a pre-launch checklist.",
+        "Review these UI screenshots against our design brief and score them.",
+        "Is this function too long or doing too much? Review its design.",
+        "Review this diff: a new endpoint was added but I'm not sure the callers were updated.",
+        "Do a code review of the changes on my branch before I open a PR.",
+        "Review this refactor and tell me if it changed any behaviour.",
+        "Give me a reviewer's verdict on this patch: approve or request changes, with reasons.",
+        "Check whether this change is the simplest one that solves the ticket."
+      ],
+      "near": [
+        "Write the unit tests for this parser.",
+        "Design login with passkeys and MFA.",
+        "Write a test strategy for our new payments service.",
+        "Build a responsive navigation bar.",
+        "Write an ADR choosing a message queue."
+      ]
+    },
+    "averforge-security": {
+      "positive": [
+        "Design login with passwords, MFA and passkeys following current NIST guidance.",
+        "Write a threat model for our file-upload feature.",
+        "Audit this OAuth flow for security problems.",
+        "How should we store and rotate API keys and other secrets?",
+        "Check this endpoint for broken object-level authorisation.",
+        "Our app fetches URLs that users submit. How do we prevent SSRF?",
+        "How long should sessions last, and how do we invalidate them on logout?",
+        "Map our API against the OWASP API Security Top 10.",
+        "Our chatbot feature calls tools. What LLM security risks should we guard against?",
+        "Is this HTML-rendering code vulnerable to XSS?"
+      ],
+      "near": [
+        "Review this diff for readability and test coverage.",
+        "What personal data inventory does GDPR require from us?",
+        "Write the REST endpoints for user profiles.",
+        "Write a CI workflow that runs tests.",
+        "Set up uptime monitoring and alerts."
+      ]
+    },
+    "averforge-testing": {
+      "positive": [
+        "Write a failing test first, then make it pass, for a function that splits a bill evenly.",
+        "This test fails only sometimes. Help me debug it systematically.",
+        "Reproduce this bug with a failing test before we fix it: totals are off by one cent.",
+        "Write Playwright end-to-end tests for our signup flow.",
+        "What edge cases should the unit tests for this date parser cover?",
+        "Plan a test strategy for a new payments service.",
+        "Write tests proving that one tenant can never read another tenant's data.",
+        "Write contract tests that keep our API matching its OpenAPI spec.",
+        "How do we rehearse a risky database migration before running it in production?",
+        "Our integration tests are slow and flaky. How do we fix them?"
+      ],
+      "near": [
+        "Review my pull request for correctness.",
+        "Define SLOs and alerts for the API.",
+        "Write the threat model for password reset.",
+        "Write the PRD for the bill-splitting app.",
+        "Write a Dockerfile for the test runner."
+      ]
+    }
+  }
+}

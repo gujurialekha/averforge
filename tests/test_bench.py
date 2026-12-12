@@ -51,6 +51,26 @@ class BenchTest(unittest.TestCase):
         self.assertEqual(s["cost_total_usd"], 3.4)  # with: 1.1 + 1.1 + 0.1 (errored, judge only); without: 1.1
         self.assertIn("plugin effect: +0.75", out)
 
+    def test_activation_metrics_per_skill(self):
+        cases = {"act-averforge-backend-pos-01": [run(1, True), run(1, True)],   # 2 TP
+                 "act-averforge-backend-pos-02": [run(0), run(1, True)],         # 1 FN, 1 TP
+                 "act-averforge-backend-near-01": [run(1, True), run(0)],        # 1 TN, 1 FP
+                 "act-none-neg-01": [run(1, True), run(1, True)],                # 2 TN for every skill
+                 "act-averforge-near-01": [run(1, True), run(1, True)],          # entry skill: no positives
+                 "other-case": [run(1, True)]}
+        data = {"schemaVersion": 1, "suite": {}, "cases": [{"name": n, "arms": {"with": r}} for n, r in cases.items()]}
+        code, out = self.main(self.write("act.json", data), "--activation")
+        m = bench.activation(json.loads((self.dir / "benchmark.json").read_text(encoding="utf-8")))
+        self.assertEqual(set(m), {"averforge", "averforge-backend"})
+        b = m["averforge-backend"]
+        self.assertEqual((b["tp"], b["fn"], b["fp"], b["tn"]), (3, 1, 1, 3))
+        self.assertEqual((b["precision"], b["recall"], b["false_activation"]), (0.75, 0.75, 0.25))
+        self.assertIsNone(m["averforge"]["recall"])
+        self.assertEqual(m["averforge"]["false_activation"], 0.0)
+        self.assertEqual(code, 1)  # backend misses every floor
+        self.assertIn("FAIL  activation averforge-backend", out)
+        self.assertIn("ok    activation averforge:", out)
+
     def test_baseline_rule(self):
         base = self.write("base.json", result({"with": [run(0.8)]}))
         self.main(base)
