@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const publicDir = path.resolve(__dirname, '../public');
+const publicDir = path.resolve(__dirname, '../out');  // npm run build first
 const mountPrefix = '/averforge';
 const port = Number(process.env.PORT || 4173);
 

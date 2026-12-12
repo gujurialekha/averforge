@@ -3,8 +3,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { gzipSync } from 'node:zlib';
 
-const WEBSITE_DIR = existsSync(path.resolve(process.cwd(), 'public/index.html'))
+const WEBSITE_DIR = existsSync(path.resolve(process.cwd(), 'next.config.ts'))
   ? process.cwd()
   : path.resolve(process.cwd(), 'website');
 const DESIGN_DIR = path.resolve(WEBSITE_DIR, 'test-results/design');
@@ -102,7 +103,8 @@ async function verifyPageLinks(page, request, { checkAnchors }) {
     if (!item.href) {
       continue;
     }
-    expect(item.href.startsWith('/'), `Path must be relative, not root-relative: ${item.href}`).toBe(false);
+    // Brief v3: Next's basePath pins the site to /averforge/, so its own root-relative URLs are fine; any other root path is not.
+    expect(item.href.startsWith('/') && !item.href.startsWith('/averforge/'), `Path must be relative or under /averforge/: ${item.href}`).toBe(false);
     if (item.href.startsWith('#')) {
       if (checkAnchors) {
         const targetId = item.href.slice(1);
@@ -152,7 +154,7 @@ test.describe('Averforge landing page (dark-only Brief v2)', () => {
       const url = res.url();
       if (url.startsWith('http://127.0.0.1:4173/averforge/')) {
         const body = await res.body().catch(() => Buffer.alloc(0));
-        assetSizes.set(url, body.length);
+        assetSizes.set(url, gzipSync(body).length);  // GitHub Pages serves gzip; budgets are transfer bytes
       }
     });
 
@@ -339,13 +341,19 @@ test.describe('Averforge landing page (dark-only Brief v2)', () => {
     expect(cwv.lcpMs).toBeLessThanOrEqual(2500);
     expect(cwv.cls).toBeLessThanOrEqual(0.1);
 
+    // Brief v3 budgets, in gzip bytes: everything before fonts < 300 KB, and the initial JavaScript <= 180 KB.
     let preFontBytes = 0;
+    let jsBytes = 0;
     for (const [url, size] of assetSizes.entries()) {
       if (!url.includes('/fonts/')) {
         preFontBytes += size;
       }
+      if (url.endsWith('.js')) {
+        jsBytes += size;
+      }
     }
     expect(preFontBytes).toBeLessThan(300 * 1024);
+    expect(jsBytes).toBeLessThanOrEqual(180 * 1024);
 
     const interactionMs = await page.evaluate(async () => {
       const start = performance.now();
@@ -354,7 +362,7 @@ test.describe('Averforge landing page (dark-only Brief v2)', () => {
       return Math.round(performance.now() - start);
     });
     expect(interactionMs).toBeLessThanOrEqual(200);
-    console.log(`METRICS preFontBytes=${preFontBytes} lcpMs=${Math.round(cwv.lcpMs)} interactionMs=${interactionMs} cls=${cwv.cls}`);
+    console.log(`METRICS preFontBytes=${preFontBytes} jsBytes=${jsBytes} lcpMs=${Math.round(cwv.lcpMs)} interactionMs=${interactionMs} cls=${cwv.cls}`);
 
     // NFR-003: Zero CSP, console, or third-party errors
     const cspViolations = await page.evaluate(() => window.__cspViolations);
@@ -367,7 +375,7 @@ test.describe('Averforge landing page (dark-only Brief v2)', () => {
     expect(await missingRes.text()).toContain('This route has no page.');
 
     await page.goto('./404.html', { waitUntil: 'networkidle' });
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');  // Next's own 404 tag; follow is the default
     await expect(page.locator('h1')).toContainText('This route has no page.');
     await verifyPageLinks(page, request, { checkAnchors: false });
     expect(errors).toEqual([]);

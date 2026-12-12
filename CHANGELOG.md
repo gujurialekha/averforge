@@ -25,6 +25,11 @@ All notable changes to Averforge. Versions follow [Semantic Versioning](https://
 - New `CONTRIBUTING.md` (generated files, skill rules, risk tiers), `THREAT-MODEL.md`, `.github/CODEOWNERS`, a pull-request template, and an issue-template config that points security reports to private advisories. `SECURITY.md` gains a deprecation policy.
 - `evals/README.md` defines the manual Tier A set a tool must pass before it is marked tested, with results kept in `evals/tier-a-results.md`. Release benchmarks and activation runs use 5 runs.
 
+### Website
+- The landing page is built with Next.js 16 as a static export (`website/out/`, base path `/averforge`), ready for the 3D and motion work in brief v3. The page content is unchanged: the reviewed HTML moved to `website/src/content/` and Next renders it at build time. `kit.py check` reads the install panels from `website/src/content/landing.html`.
+- Each exported page gets a Content-Security-Policy meta tag after the build (`website/scripts/csp.mjs`) that allows exactly its own inline scripts by SHA-256, so `script-src` still has no `unsafe-inline`.
+- The Pages workflow builds the site before testing and deploys `website/out`. The Playwright budgets are now measured as gzip transfer bytes: under 300 KB before fonts and at most 180 KB of JavaScript.
+
 ### Skills and docs
 - The `averforge` skill starts only when asked for by name, on every tool; copies made for tools other than Claude Code drop its Claude-only `allowed-tools`.
 - `kit.py check` flags a SKILL.md step that needs the repository's `scripts/kit.py` or another skill's files. `averforge-backend` gets its own copy of `api-security.md`.

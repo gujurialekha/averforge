@@ -17,3 +17,9 @@ evals/results/
 /test-results/
 /playwright-report/
 /blob-report/
+/website/.next/
+/website/out/
+/website/lighthouse/
+/promo/out/
+/promo/.cache/
+/promo/public/voice/

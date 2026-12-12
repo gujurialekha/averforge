@@ -1,0 +1,151 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Averforge",
+    "description": "Open-source AI software engineering kit and Claude Code plugin with 11 Agent Skills, 10 specialist roles, blind code/security/design reviewers, safety hooks, and evidence verification.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "softwareVersion": "2.1.0",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/gujurialekha/averforge",
+    "downloadUrl": "https://github.com/gujurialekha/averforge/releases/tag/v2.1.0",
+    "installUrl": "https://gujurialekha.github.io/averforge/#install",
+    "softwareHelp": "https://github.com/gujurialekha/averforge#readme",
+    "url": "https://gujurialekha.github.io/averforge/",
+    "sameAs": [
+      "https://github.com/gujurialekha/averforge"
+    ],
+    "keywords": "Averforge, Claude Code plugin, Agent Skills, AI software engineering, multi-agent workflow, full-stack development, SaaS development, code review, security review, automated testing, DevOps",
+    "featureList": [
+      "11 open Agent Skills mapped to a 241-item engineering blueprint",
+      "10 specialist roles: 7 builders and 3 blind read-only reviewers",
+      "Versioned plan approval gates with SHA-256 fingerprints",
+      "Fail-closed Python safety hook (risk_gate.py)",
+      "Deterministic evidence verification and CI gate (averforge_check.py)"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Gujuri Alekha",
+      "url": "https://github.com/gujurialekha"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://gujurialekha.github.io/averforge/#website",
+        "name": "Averforge",
+        "url": "https://gujurialekha.github.io/averforge/",
+        "description": "Official site for Averforge, the open-source AI software engineering kit and Claude Code plugin."
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Averforge",
+        "codeRepository": "https://github.com/gujurialekha/averforge",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": [
+          "Python",
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
+        "runtimePlatform": "Claude Code, Codex, Antigravity, Cursor, Copilot, OpenCode, SKILL.md agents"
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Averforge Workflow Overview",
+        "description": "85-second walkthrough of Averforge planning, specialist role delegation, blind review, evidence verification, and fail-closed safety gates (recorded for v1.0).",
+        "thumbnailUrl": "https://gujurialekha.github.io/averforge/img/og-image.png",
+        "contentUrl": "https://gujurialekha.github.io/averforge/video/averforge-promo-v1-1080p.mp4",
+        "uploadDate": "2026-12-01",
+        "duration": "PT1M25S",
+        "encodingFormat": "video/mp4"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Averforge and how is it different from ordinary Claude Code skills?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Averforge is an open-source AI software engineering kit with 11 Agent Skills, 10 specialist roles, and a 241-item engineering blueprint. Unlike standalone prompt rules, it stops for versioned plan approval before editing, separates 7 builders from 3 read-only reviewers, blocks risky commands via risk_gate.py, and re-runs recorded checks with verify."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Averforge's multi-agent review and verification workflow work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You start with /averforge, approve a fingerprinted plan, and builders implement tasks inside per-task file freezes and isolated git worktrees with Red/Green tests. Read-only code, security, and design reviewers inspect only diffs, evidence, and screenshots before averforge_check.py verify re-runs the check commands."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Averforge support full-stack, SaaS, and security-sensitive apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Averforge covers product discovery (PRDs and NFRs), ADRs, frontend WCAG 2.2 AA and Core Web Vitals, REST APIs and SQL migrations, multi-tenant isolation and billing, OWASP Top 10:2025 and ASVS 5.0 security, GDPR/DPDP compliance triggers, CI/CD, and SRE launch readiness."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I install a single Agent Skill instead of the full plugin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Each of the 10 knowledge skills (such as averforge-frontend, averforge-backend, averforge-security, or averforge-testing) works standalone via /plugin install <skill>@averforge or npx skills add gujurialekha/averforge --skill <name>. Do not mix single-skill installs with the full plugin in the same project."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Averforge is free and open source under the MIT licence. You pay only for whatever AI coding tool and model API you already run."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it push or deploy on its own?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Agents never commit, push, or deploy. The finish mode checks evidence, lists changed files, writes a pull-request description from recorded summaries, and hands the push to you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which tools does it support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Averforge ships plugin manifests for Claude Code, Codex, Antigravity, Cursor, GitHub Copilot CLI, VS Code, Devin/Windsurf, Factory, Gemini CLI, Goose, and Kiro, and its eleven skills follow the open Agent Skills format for OpenCode, Amp, Cline, and other SKILL.md tools. Claude Code is verified; other integrations are built from their documentation and open to host reports."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it replace my judgement?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Averforge stops for your approval before plans, design briefs, hard-to-reverse architectural decisions, commits, pushes, production deploys, non-local migrations, data deletion, and secret changes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it send my code anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Averforge itself has no runtime dependencies, makes no network calls, and collects no telemetry or cookies. Your AI coding tool continues to send whatever context it normally sends to its model provider. If you install skills with npx skills, that third-party CLI sends anonymous usage data unless DISABLE_TELEMETRY=1 is set."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
