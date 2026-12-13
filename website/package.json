@@ -6,7 +6,7 @@
   "scripts": {
     "content": "python scripts/content.py",
     "dev": "npm run content && next dev",
-    "build": "npm run content && next build && node scripts/postbuild.mjs",
+    "build": "npm run content && node scripts/how-it-works-svg.mjs && next build && node scripts/postbuild.mjs",
     "preview": "node tests/static-server.mjs",
     "test": "playwright test",
     "typecheck": "tsc --noEmit"

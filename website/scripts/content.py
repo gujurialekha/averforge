@@ -132,7 +132,20 @@ def releases():
     return out
 
 
+def check_story():
+    """The "How it works" story names only real skills, and its stations are exactly the ten knowledge skills."""
+    story = json.loads((Path(__file__).resolve().parents[1] / "src" / "content" / "how-it-works.json").read_text("utf-8"))
+    real = set(kit.SKILL_ORDER)
+    ends = {step[k] for scene in story["scenes"] for step in scene["steps"] for k in ("from", "to") if k in step}
+    named = (ends - {"you"}) | {st["skill"] for st in story["stations"]}
+    if named - real:
+        sys.exit(f"content: how-it-works.json names unknown skills {sorted(named - real)}")
+    if sorted(st["skill"] for st in story["stations"]) != sorted(real - {kit.SKILL_ORDER[0]}):
+        sys.exit("content: how-it-works.json stations must be the ten knowledge skills, once each")
+
+
 def main():
+    check_story()
     items, areas = blueprint()
     skill_list = skills(items)
     version = skill_list[0]["version"]

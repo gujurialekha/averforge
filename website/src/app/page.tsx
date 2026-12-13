@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ForgeBlock } from "@/components/forge-block";
+import { HowItWorks } from "@/components/how-it-works";
+import story from "@/content/how-it-works.json";
 import { Hallmark } from "@/components/hallmark";
 import { SkillRow } from "@/components/rows";
 import { Section } from "@/components/section";
@@ -56,7 +58,16 @@ export default function Home() {
         </ul>
       </div>
 
-      <Section n="01" overline="Skills" id="skills" title={`The ${counts.skills} skills`}
+      <Section n="01" overline="How it works" id="how-it-works" title="How the skills work together"
+        action={<Link href="/docs/how-it-works/" className="link inline-flex min-h-10 items-center gap-1 text-sm">Read it as text <ArrowRight aria-hidden="true" className="size-4" /></Link>}>
+        <p className="mb-8 max-w-[42rem] text-muted-foreground">
+          {story.example}. The coordinator hands each step to the skill that owns it, you approve what matters, and
+          every step leaves evidence.
+        </p>
+        <HowItWorks id="home-how-it-works" />
+      </Section>
+
+      <Section n="02" overline="Skills" id="skills" title={`The ${counts.skills} skills`}
         action={<Link href="/skills/" className="link inline-flex min-h-10 items-center gap-1 text-sm">View the directory <ArrowRight aria-hidden="true" className="size-4" /></Link>}>
         <p className="mb-6 max-w-[42rem] text-muted-foreground">
           In the order a project meets them. Each skill works on its own; the coordinator runs them together and
@@ -65,7 +76,7 @@ export default function Home() {
         <ul className="border-b border-border">{site.skills.map((s) => <SkillRow key={s.slug} skill={skillRow(s)} />)}</ul>
       </Section>
 
-      <Section n="02" overline="Phases" id="phases" title="From idea to production">
+      <Section n="03" overline="Phases" id="phases" title="From idea to production">
         <p className="mb-6 max-w-[42rem] text-muted-foreground">
           Every Blueprint item belongs to one of {counts.phases} phases. Each phase ends at a gate: don&apos;t start the
           next one until the gate is met.
@@ -85,7 +96,7 @@ export default function Home() {
         </ol>
       </Section>
 
-      <Section n="03" overline="Specimen" id="specimen" title="One item, end to end">
+      <Section n="04" overline="Specimen" id="specimen" title="One item, end to end">
         <article aria-labelledby="specimen-title" className="max-w-[48rem] space-y-6 rounded-lg border border-border p-6 sm:p-8">
           <div className="space-y-3">
             <Hallmark href={`/blueprint/${specimen.id}/`} variant="large">{specimen.id}</Hallmark>
@@ -121,7 +132,7 @@ export default function Home() {
         </article>
       </Section>
 
-      <Section n="04" overline="Areas" id="areas" title="Browse by area">
+      <Section n="05" overline="Areas" id="areas" title="Browse by area">
         <ul className="grid grid-cols-1 gap-x-6 border-t border-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {site.areas.map((a) => (
             <li key={a.code} className="border-b border-border">
@@ -135,7 +146,7 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section n="05" overline="Install" id="install" title="Install for your agent">
+      <Section n="06" overline="Install" id="install" title="Install for your agent">
         <div className="space-y-4">
           <ForgeBlock panels={site.install} />
           <p className="max-w-[42rem] text-sm text-muted-foreground">
@@ -144,7 +155,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section n="06" overline="Quality" id="quality" title="How quality is kept">
+      <Section n="07" overline="Quality" id="quality" title="How quality is kept">
         <div className="grid gap-10 lg:grid-cols-[3fr_2fr]">
           <dl className="divide-y divide-border border-y border-border">
             {[
@@ -172,7 +183,7 @@ export default function Home() {
       </Section>
 
       {latest && (
-        <Section n="07" overline="Changes" id="changes" title="Recently released"
+        <Section n="08" overline="Changes" id="changes" title="Recently released"
           action={<a className="link inline-flex min-h-10 items-center gap-1 text-sm" href={blob("CHANGELOG.md")} rel="noopener noreferrer">Full changelog <ArrowRight aria-hidden="true" className="size-4" /></a>}>
           <div className="grid gap-4 border-t border-border pt-5 sm:grid-cols-[11rem_1fr]">
             <p className="flex items-start gap-2"><Hallmark>v{latest.version}</Hallmark><span className="font-mono text-sm text-muted-foreground">{latest.date}</span></p>

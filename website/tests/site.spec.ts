@@ -1,6 +1,7 @@
 // Behaviour of the Averforge site: search, filters in the URL, copy, theme, install tabs, CSP and budgets.
 import { test, expect, type Page } from "@playwright/test";
 import { readFile, readdir } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import { gzipSync } from "node:zlib";
 import path from "node:path";
 
@@ -16,7 +17,7 @@ function watchErrors(page: Page) {
 
 test("pages load with no console errors or CSP violations", async ({ page }) => {
   const errors = watchErrors(page);
-  for (const url of ["./", "skills/", "blueprint/API-04/", "docs/skills/averforge-backend/API/", "collections/"]) {
+  for (const url of ["./", "skills/", "blueprint/API-04/", "docs/skills/averforge-backend/API/", "docs/how-it-works/", "collections/"]) {
     await page.goto(url);
     await page.waitForLoadState("networkidle");
   }
@@ -126,6 +127,41 @@ test("theme: the saved choice applies before paint and System follows the OS", a
 
 // Budget: 240 kB gzip. React DOM and the Next runtime are about 160 kB of it and Radix (shadcn) about 37 kB;
 // the search dialog loads on first open. Lower it when the framework baseline drops.
+test("how it works: the animation plays and loops on its own, pauses on request, and the transcript has every step", async ({ page }) => {
+  const story = JSON.parse(await readFile(path.resolve("src/content/how-it-works.json"), "utf8"));
+  const errors = watchErrors(page);
+  await page.goto("docs/how-it-works/");
+  const art = page.locator("#how-it-works-art");
+  const state = () => art.locator(".hww-bar").evaluate((el) => getComputedStyle(el).animationPlayState);
+  await expect(art.locator("svg.hww-root")).toBeVisible();
+  expect(await art.locator(".hww-bar").evaluate((el) => getComputedStyle(el).animationIterationCount)).toBe("infinite");
+  expect(await state()).toBe("running"); // autoplays
+  await page.getByRole("button", { name: "Pause" }).click();
+  expect(await state()).toBe("paused");
+  await page.getByRole("button", { name: "Play" }).click();
+  expect(await state()).toBe("running");
+  const transcript = await page.locator("#transcript + ol").innerText();
+  for (const s of story.scenes) {
+    expect(transcript).toContain(s.title);
+    for (const step of s.steps) expect(transcript).toContain(step.gate ?? step.label);
+  }
+  expect(errors).toEqual([]);
+});
+
+test.describe("with reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("how it works: shows the still overview instead of the animation", async ({ page }) => {
+    await page.goto("docs/how-it-works/");
+    const overview = page.locator("#how-it-works-art .hww-overview");
+    expect(await overview.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    expect(await page.locator("#how-it-works-art .hww-bar").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+  });
+});
+
+test("the README's animated SVGs match the story", () => {
+  execFileSync(process.execPath, [path.resolve("scripts/how-it-works-svg.mjs"), "--check"]); // throws when out of date
+});
+
 test("home JavaScript stays within the budget", async () => {
   const html = await readFile(path.join(OUT, "index.html"), "utf8");
   const scripts = [...html.matchAll(/<script[^>]+src="\/averforge\/([^"]+)"/g)].map((m) => m[1]);

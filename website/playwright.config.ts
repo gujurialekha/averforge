@@ -4,7 +4,7 @@ import { defineConfig } from "@playwright/test";
 // Routes and schemes for tests/ui-checks.spec.ts (the averforge-testing template); one per screen in the brief.
 process.env.UI_ROUTES ??= [
   "home=./", "directory=skills/", "directory:items=blueprint/?area=API", "directory:no-results=blueprint/?q=zzzz",
-  "skill=skills/averforge-backend/", "item=blueprint/API-04/", "docs=docs/skills/averforge-backend/API/", "docs:install=docs/",
+  "skill=skills/averforge-backend/", "item=blueprint/API-04/", "docs=docs/skills/averforge-backend/API/", "docs:install=docs/", "docs:how-it-works=docs/how-it-works/",
   "collections=collections/", "not-found=no-such-page/",
 ].join(",");
 process.env.UI_SCHEMES ??= "light,dark";

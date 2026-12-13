@@ -13,7 +13,7 @@ Colour: neutral ramp warm (paper #FAF7F1 / #14120F); accent #A34A06 light, #F28C
 Space: base 4 px, density comfortable (prose) / compact (index rows 44 px), content max width 75rem (directory and docs 90rem), reading 42rem
 Shape and depth: radius 2 (hallmarks) / 6 (controls) / 10 (panels); separation by rules (borders); elevation levels 3 (flat, overlay, dialog)
 Icons: Lucide (lucide-react, ISC), 1.5 px stroke, 16/20 px; GitHub mark from Octicons (MIT)
-Motion: 120 ms hover, 200 ms overlays, ease cubic-bezier(0.2,0,0,1); colour and border transitions only; none under reduced motion
+Motion: 120 ms hover, 200 ms overlays, ease cubic-bezier(0.2,0,0,1); colour and border transitions only; none under reduced motion. Exception: the "How it works" animated SVG (spokes draw, artifacts travel, stamps press) loops with a Pause button and shows a still overview under reduced motion
 Data display: rows 44 px, numbers right-aligned tabular, dates ISO (2027-06-30), IDs mono
 States: empty and no-results say what to do next and name the filter to drop; the search index loads on first open with static skeleton rows; copy confirms in place, and says how to copy by hand when the clipboard is blocked
 Voice: plain, specific, sourced, for example "241 items, each with an ID, a phase and the sources behind it."
@@ -28,5 +28,6 @@ Tokens file: src/styles/tokens.css
 | Skill detail (`/skills/<slug>/`) | Learn (reference) | D2; lead: name + install; grid: reading + facts aside; separation: rules; action: top; imagery: type only | default |
 | Blueprint item (`/blueprint/<ID>/`) | Learn (reference) | D2; lead: ID + statement; grid: reading column; separation: rules; action: none (links); imagery: type only | default |
 | Docs page (`/docs/...`) | Learn | D1; lead: task + first command; grid: 256 / reading / 224; separation: rules; action: copyable code; imagery: type only | default, install |
+| How it works (home §01, `/docs/how-it-works/`) | Learn | Animated SVG (wide; tall on phones); lead: coordinator with the ten skills around it; motion: loops, pausable; action: pause, transcript; imagery: the SVG | playing, paused, reduced motion |
 | Collections (`/collections/`) | Find | L5-lite; lead: collections; grid: cards; separation: cards; action: inline; imagery: type only | default |
 | 404 | Recover | L8; lead: message + search; action: inline | default |

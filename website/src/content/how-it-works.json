@@ -1,0 +1,154 @@
+{
+  "title": "How Averforge works",
+  "example": "Example project: a booking tool for small clinics, with team accounts and monthly plans",
+  "note": "An illustrative run. The names, numbers and findings are examples, not measurements.",
+  "install": "/plugin marketplace add gujurialekha/averforge",
+  "url": "gujurialekha.github.io/averforge",
+  "stage": { "width": 800, "height": 640, "cx": 400, "cy": 320, "you": { "x": 14, "y": 302 } },
+  "stations": [
+    { "skill": "averforge-plan", "x": 400, "y": 75 },
+    { "skill": "averforge-design", "x": 576, "y": 122 },
+    { "skill": "averforge-frontend", "x": 685, "y": 244 },
+    { "skill": "averforge-backend", "x": 685, "y": 396 },
+    { "skill": "averforge-security", "x": 576, "y": 518 },
+    { "skill": "averforge-compliance", "x": 400, "y": 565 },
+    { "skill": "averforge-testing", "x": 224, "y": 518 },
+    { "skill": "averforge-deploy", "x": 115, "y": 396 },
+    { "skill": "averforge-operate", "x": 115, "y": 244 },
+    { "skill": "averforge-review", "x": 224, "y": 122 }
+  ],
+  "scenes": [
+    {
+      "id": "ask", "short": "Ask", "role": "you + coordinator",
+      "title": "You ask for a product",
+      "caption": "You type one request. The coordinator loads, opens the project's state, and the safety hook starts checking every tool call.",
+      "steps": [
+        { "from": "you", "to": "averforge", "label": "/averforge a booking tool…" },
+        { "gate": "HOOK ON", "tone": "info" }
+      ],
+      "adds": [".averforge/state.md"]
+    },
+    {
+      "id": "plan", "short": "Plan", "role": "product-analyst",
+      "title": "Requirements first",
+      "caption": "The coordinator briefs averforge-plan. The product analyst returns a PRD with acceptance-criteria IDs and measurable NFRs, and flags health data.",
+      "steps": [
+        { "from": "averforge", "to": "averforge-plan", "label": "request" },
+        { "from": "averforge-plan", "to": "averforge", "label": "PRD.md" },
+        { "from": "averforge-plan", "to": "averforge", "label": "AC-1 … AC-9" }
+      ],
+      "adds": ["PRD.md", "AC-1 … AC-9", "NFR p95 < 300 ms"]
+    },
+    {
+      "id": "design", "short": "Decide", "role": "architect",
+      "title": "Decide before building",
+      "caption": "The PRD goes to averforge-design. The architect records the hard-to-reverse choices as ADRs: a modular monolith, Postgres, one schema with tenant_id.",
+      "steps": [
+        { "from": "averforge", "to": "averforge-design", "label": "PRD.md" },
+        { "from": "averforge-design", "to": "averforge", "label": "ADR-001 monolith" },
+        { "from": "averforge-design", "to": "averforge", "label": "ADR-003 tenancy" }
+      ],
+      "adds": ["ADR-001 monolith", "ADR-002 Postgres", "ADR-003 tenancy"]
+    },
+    {
+      "id": "approve", "short": "Approve", "role": "you + coordinator",
+      "title": "You approve v1",
+      "caption": "The coordinator writes a plan with tasks, review tiers and checks, shows it to you and stops. Nothing is built until you approve this exact version.",
+      "steps": [
+        { "from": "averforge", "to": "you", "label": "plan v1" },
+        { "from": "you", "to": "averforge", "label": "approve v1" },
+        { "gate": "APPROVED v1", "tone": "ok" }
+      ],
+      "adds": ["plan v1 + fingerprint"]
+    },
+    {
+      "id": "build", "short": "Test + build", "role": "testing + backend-engineer",
+      "title": "Test first, then code",
+      "caption": "A tenant-isolation test is written first and fails. Then the backend engineer adds the bookings API and a migration until it passes.",
+      "steps": [
+        { "from": "averforge", "to": "averforge-testing", "label": "task T1" },
+        { "from": "averforge-testing", "to": "averforge", "label": "isolation test" },
+        { "gate": "RED", "tone": "ask" },
+        { "from": "averforge", "to": "averforge-backend", "label": "make it pass" },
+        { "from": "averforge-backend", "to": "averforge", "label": "POST /bookings" },
+        { "gate": "GREEN", "tone": "ok" }
+      ],
+      "adds": ["tenant-isolation test", "POST /bookings", "migration 001"]
+    },
+    {
+      "id": "frontend", "short": "Screen", "role": "frontend-engineer",
+      "title": "The booking screen",
+      "caption": "The frontend engineer builds the screen from the design brief. An install the plan didn't list stops at the safety hook until you allow it.",
+      "steps": [
+        { "from": "averforge", "to": "averforge-frontend", "label": "task T2" },
+        { "from": "averforge-frontend", "to": "averforge", "label": "npm install date-fns" },
+        { "gate": "ASK", "tone": "ask", "hook": true },
+        { "from": "you", "to": "averforge", "label": "allow" },
+        { "from": "averforge-frontend", "to": "averforge", "label": "booking UI" }
+      ],
+      "adds": ["booking UI", "WCAG 2.2 AA checks"]
+    },
+    {
+      "id": "secure", "short": "Secure", "role": "security + privacy",
+      "title": "Security and privacy",
+      "caption": "averforge-security checks sessions, roles and secrets against a threat model. Patients' data is stored, so averforge-compliance records the processing.",
+      "steps": [
+        { "from": "averforge", "to": "averforge-security", "label": "diff" },
+        { "from": "averforge-security", "to": "averforge", "label": "threat model" },
+        { "from": "averforge", "to": "averforge-compliance", "label": "data map" },
+        { "from": "averforge-compliance", "to": "averforge", "label": "RoPA + DPA" }
+      ],
+      "adds": ["threat model", "RoPA", "DPA"]
+    },
+    {
+      "id": "review", "short": "Review", "role": "3 blind reviewers",
+      "title": "Blind review",
+      "caption": "Reviewers see the diff and the evidence, never the builder's reasoning. A missing tenant check goes back to the builder; after one fix round it passes.",
+      "steps": [
+        { "from": "averforge", "to": "averforge-review", "label": "diff + evidence" },
+        { "from": "averforge-review", "to": "averforge", "label": "finding: tenant check" },
+        { "gate": "FIX ROUND 1", "tone": "ask" },
+        { "from": "averforge", "to": "averforge-backend", "label": "finding" },
+        { "from": "averforge-backend", "to": "averforge", "label": "fix" },
+        { "gate": "PASS", "tone": "ok" }
+      ],
+      "adds": ["review: pass after 1 fix round"]
+    },
+    {
+      "id": "verify", "short": "Verify", "role": "coordinator",
+      "title": "Proof, not \"done\"",
+      "caption": "The coordinator runs the recorded checks itself and saves each command with its exit code. verify re-runs them, so a pass that isn't real fails.",
+      "steps": [
+        { "from": "averforge", "to": "averforge-testing", "label": "run checks" },
+        { "from": "averforge-testing", "to": "averforge", "label": "exit 0 · 48/48" },
+        { "gate": "VERIFIED", "tone": "ok" }
+      ],
+      "adds": ["evidence/summary.md"]
+    },
+    {
+      "id": "deploy", "short": "Ship", "role": "devops-engineer + you",
+      "title": "You ship it",
+      "caption": "averforge-deploy sets up the pipeline, container and blue/green rollout. Agents never push: you do, and the CI evidence gate checks the plan and evidence.",
+      "steps": [
+        { "from": "averforge", "to": "averforge-deploy", "label": "release task" },
+        { "from": "averforge-deploy", "to": "averforge", "label": "CI + container" },
+        { "from": "averforge", "to": "you", "label": "ready to push" },
+        { "from": "you", "to": "averforge", "label": "git push" },
+        { "gate": "CI GATE PASSED", "tone": "ok" }
+      ],
+      "adds": ["CI pipeline", "blue/green deploy"]
+    },
+    {
+      "id": "operate", "short": "Operate", "role": "sre-engineer",
+      "title": "Run it, learn, repeat",
+      "caption": "averforge-operate watches SLOs in production. A latency alert leads to a postmortem, and its fix comes back to the coordinator as the next request.",
+      "steps": [
+        { "from": "averforge", "to": "averforge-operate", "label": "release" },
+        { "from": "averforge-operate", "to": "averforge", "label": "latency alert" },
+        { "from": "averforge-operate", "to": "averforge", "label": "postmortem" },
+        { "gate": "NEXT REQUEST", "tone": "info" }
+      ],
+      "adds": ["SLO 99.9%", "postmortem"]
+    }
+  ]
+}

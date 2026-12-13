@@ -1330,7 +1330,7 @@ app/
 
 **Don't.**
 - Gradients, glass or blur, glows, noise textures.
-- Typing, scrambling or scroll-reveal animations.
+- Typing, scrambling or scroll-reveal animations. The one exception is the "How it works" animation (home §01, `/docs/how-it-works/`, README): a looping animated SVG that explains a sequence (who hands what to whom). On the site it has a Pause button (WCAG 2.2.2) and a transcript; under reduced motion it shows a still overview. No video.
 - Stat-card rows, badge walls, star counts, logo walls, testimonials without a recorded source. The one exception: a 16 px one-colour agent mark, in the text colour, next to each agent's name inside the install tabs (`website/public/agent-icons/`); agents without a licensed mark show their name only.
 - Pill-shaped everything: controls are 6 px; only hallmarks are 2 px.
 - More than one accent colour.
@@ -1462,6 +1462,7 @@ Tokens file: src/styles/tokens.css (relative to website/)
 | Skill detail | Learn (reference) | D2; lead: name + install; grid: reading + facts aside; separation: rules; action: top; imagery: type only | default |
 | Blueprint item | Learn (reference) | D2; lead: ID + statement; grid: reading + facts; separation: rules; action: none; imagery: type only | default |
 | Docs page | Learn | D1; lead: task + first command; grid: 256/672/224; separation: rules; action: copyable code; imagery: type only | default |
+| How it works | Learn | Animated SVG (wide, or tall on phones); lead: the coordinator with ten skills around it; motion: loops, pausable; action: pause, transcript; imagery: the SVG | playing, paused, reduced motion |
 | Collections | Find | L5-lite; lead: collections; grid: cards; separation: cards; action: inline; imagery: type only | default |
 | 404 | Recover | L8; lead: message + search; action: inline | default |
 ```

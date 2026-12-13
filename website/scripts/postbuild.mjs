@@ -2,8 +2,8 @@
 // 1. Next 16 writes route-segment prefetch files nested (skills/x/__next.skills/$d$slug/__PAGE__.txt) but its
 //    client requests them flat (skills/x/__next.skills.$d$slug.__PAGE__.txt). A static host has no rewrites, so
 //    write the flat copy next to each nested one; without it every prefetch is a 404.
-// 2. Give every exported page a CSP that allows exactly its own inline scripts and inline style
-// attributes, by hash. GitHub Pages can't send headers, so the policy is a <meta> tag; Next inlines its bootstrap
+// 2. Give every exported page a CSP that allows exactly its own inline scripts, inline style attributes and inline
+// <style> elements (the animated SVGs), by hash. GitHub Pages can't send headers, so the policy is a <meta> tag; Next inlines its bootstrap
 // and RSC payload scripts and Radix server-renders a few style attributes. Hashes keep 'unsafe-inline' out of both
 // script-src and style-src. The tag is injected here, not rendered by React, because a hash list inside the page's
 // own payload would change the hashes.
@@ -18,6 +18,7 @@ const POLICY = (scripts, styles) => `default-src 'self'; script-src 'self' ${scr
   `object-src 'none'; base-uri 'none'; form-action 'none'`;
 const INLINE = /<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g;
 const STYLE_ATTR = /\sstyle="([^"]*)"/g;
+const STYLE_EL = /<style(?:\s[^>]*)?>([\s\S]*?)<\/style>/g; // the inline "How it works" SVGs carry their own <style>
 const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 
 let flat = 0;
@@ -37,7 +38,7 @@ for (const entry of await readdir(OUT, { recursive: true })) {
   const html = await readFile(file, "utf8");
   if (!html.startsWith("<!DOCTYPE html><html") || !html.includes("<head>")) throw new Error(`${entry}: unexpected HTML shell`);
   const scripts = new Set([...html.matchAll(INLINE)].map(([, body]) => sha(body)));
-  const styles = new Set([...html.matchAll(STYLE_ATTR)].map(([, value]) => sha(decode(value))));
+  const styles = new Set([...[...html.matchAll(STYLE_ATTR)].map(([, value]) => sha(decode(value))), ...[...html.matchAll(STYLE_EL)].map(([, body]) => sha(body))]);
   // First in <head>, so it governs every script after it. React ignores it: it isn't in the hydration payload.
   const meta = `<meta http-equiv="Content-Security-Policy" content="${POLICY([...scripts].join(" "), [...styles].join(" "))}">`;
   await writeFile(file, html.replace("<head>", `<head>${meta}`));

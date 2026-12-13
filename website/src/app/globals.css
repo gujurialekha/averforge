@@ -216,3 +216,10 @@
     .prose td::before { content: attr(data-label); font-weight: var(--weight-semibold); color: var(--muted); }
   }
 }
+
+/* "How it works": the inline animated SVGs (scripts/how-it-works-svg.mjs) loop on their own; the Pause button sets
+   data-paused on the figure (WCAG 2.2.2). Under reduced motion the SVGs show a still overview themselves. */
+@layer components {
+  .hw-art svg { width: 100%; height: auto; display: block; }
+  .hw-art[data-paused] svg * { animation-play-state: paused !important; }
+}

@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CopyPage, DocsMenu, Toc } from "@/components/docs/docs-client";
 import { DocsNav } from "@/components/docs/docs-nav";
 import { ForgeBlock } from "@/components/forge-block";
+import { HowItWorks, HowItWorksTranscript } from "@/components/how-it-works";
+import story from "@/content/how-it-works.json";
 import { Breadcrumbs } from "@/components/page-head";
 import { BASE, blob, counts, site, skill } from "@/lib/content";
 import { docHref, docPages, findDoc, renderDoc, type TocEntry } from "@/lib/docs";
@@ -55,6 +57,19 @@ function Install() {
   );
 }
 
+function HowItWorksPage() {
+  return (
+    <div className="space-y-12">
+      <p className="max-w-[42rem] text-lg text-muted-foreground">{story.example}. The coordinator briefs each skill and collects what it returns; you approve the plan and anything risky; every step leaves evidence.</p>
+      <HowItWorks id="how-it-works-art" />
+      <section aria-labelledby="transcript" className="space-y-4">
+        <h2 id="transcript" className="type-display text-2xl">Transcript</h2>
+        <HowItWorksTranscript />
+      </section>
+    </div>
+  );
+}
+
 const installToc: TocEntry[] = [
   { id: "choose-your-agent", text: "Choose your agent", depth: 2 },
   { id: "requirements", text: "Requirements", depth: 2 },
@@ -70,7 +85,7 @@ export default async function DocPage({ params }: Props) {
   const next = docPages[i + 1];
   const s = d.slug[0] === "skills" ? skill(d.slug[1]) : undefined;
   const doc = d.file ? renderDoc(d.file, s && d.slug.length === 2 ? s.body : undefined) : null;
-  const toc = doc ? doc.toc : installToc;
+  const toc = doc ? doc.toc : d.slug[0] === "how-it-works" ? [] : installToc;
   const rail = toc.length >= 3; // a one- or two-link rail only narrows the reading column
   const trail = [
     { href: "/docs/", label: "Docs" },
@@ -103,7 +118,7 @@ export default async function DocPage({ params }: Props) {
           <summary className="flex min-h-11 cursor-pointer items-center px-4 text-sm font-medium">On this page</summary>
           <div className="pb-3"><Toc entries={toc} /></div>
         </details>}
-        {doc ? <div className="prose" dangerouslySetInnerHTML={{ __html: doc.html }} /> : <Install />}
+        {doc ? <div className="prose" dangerouslySetInnerHTML={{ __html: doc.html }} /> : d.slug[0] === "how-it-works" ? <HowItWorksPage /> : <Install />}
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-sm">
           {d.file ? <a className="link" href={blob(d.file).replace("/blob/", "/edit/")} rel="noopener noreferrer">Edit this page on GitHub</a> : <span />}
         </div>

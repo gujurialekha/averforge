@@ -122,20 +122,18 @@ Limits and known gaps are in [SECURITY.md](SECURITY.md) and [THREAT-MODEL.md](TH
 
 ---
 
-## Architecture & Workflow
+## How It Works
 
-```mermaid
-flowchart LR
-  U["Idea, feature, or bug"] --> P["1. Plan & Triage<br/>(averforge-plan + blueprint)"]
-  P --> G1{"Human Approval<br/>(plan-check vN)"}
-  G1 -- "Revise" --> P
-  G1 -- "Approved" --> B["2. Build & Test<br/>(7 Builder Roles + TDD)"]
-  H["hooks/risk_gate.py<br/>(Fail-Closed Safety Hook)"] -. "Guards tools & files" .-> B
-  B --> R["3. Blind Review<br/>(Code · Security · Design)"]
-  R -- "Findings" --> B
-  R -- "Pass" --> V["4. Prove & Verify<br/>(averforge_check.py verify)"]
-  V --> O["5. Hand Off<br/>(Human commits & ships)"]
-```
+One example project, a booking tool for small clinics, from request to production. The `averforge` coordinator briefs each skill and collects what it returns, you approve the plan and anything risky, and every step leaves evidence.
+
+<p align="center"><a href="https://gujurialekha.github.io/averforge/docs/how-it-works/">See it on the website, with a pause button and a transcript</a></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="website/public/how-it-works/how-it-works-dark.svg">
+    <img alt="Animated walkthrough: the averforge coordinator at the centre and the ten skills around it, scene by scene from request, plan, design, approval, test-first build, security and privacy, blind review, verification and deploy to operate." src="website/public/how-it-works/how-it-works-light.svg" width="100%">
+  </picture>
+</p>
 
 The blueprint's phases and gates are also available in [diagrams/](diagrams/).
 

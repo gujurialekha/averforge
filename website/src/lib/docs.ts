@@ -17,6 +17,7 @@ const title = (file: string, fallback: string) => {
 
 export const docPages: DocPage[] = [
   { slug: [], title: "Install", group: "Get started" },
+  { slug: ["how-it-works"], title: "How it works", group: "Concepts" },
   { slug: ["phases"], title: "Phases and gates", file: "skills/averforge/references/phases.md", group: "Concepts" },
   { slug: ["sources"], title: "Sources", file: "skills/averforge/references/sources.md", group: "Concepts" },
   ...site.skills.flatMap((s) => [
