@@ -504,10 +504,10 @@ def expected_files():
         out[SKILLS / skill / "assets" / "logo.svg"] = logo_svg
         out[SKILLS / skill / "assets" / "logo.png"] = logo_png
     out[SKILLS / BUILD / "agents" / "openai.yaml"] = skill_openai_yaml(BUILD)
-    # The website's copies of the brand assets, with the icon licences the sprite needs wherever it is published.
+    # The website's copies of the brand assets it serves, with the licences of the icons it ships (Lucide through
+    # lucide-react, the Octicons GitHub mark in the header).
     site_img = ROOT / "website" / "public" / "img"
-    for src in ["icons/icons.svg", "icons/LICENSE-lucide.txt", "icons/LICENSE-octicons.txt", "logo.svg",
-                "og-image.png", "lockup-on-dark.svg", "lockup-on-light.svg"] + [
+    for src in ["icons/LICENSE-lucide.txt", "icons/LICENSE-octicons.txt", "logo.svg", "og-image.png"] + [
                 f"favicon/{n}" for n in ("favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-192.png",
                                          "icon-512.png", "site.webmanifest")]:
         out[site_img / src.rsplit("/", 1)[-1]] = (ROOT / "assets" / src).read_bytes()

@@ -85,20 +85,6 @@ This detects your project's AI tools, copies the 11 skills, and installs the mat
 
 ---
 
-## Launch Video
-
-<p align="center">
-  <a href="https://gujurialekha.github.io/averforge/#film">
-    <img alt="Watch the Averforge launch film (click to stream in browser)" src="website/public/img/film-poster.svg" width="100%">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://gujurialekha.github.io/averforge/#film"><b>Click the thumbnail to watch inline on the website (no download needed)</b></a>
-</p>
-
----
-
 ## Architecture & Workflow
 
 ```mermaid

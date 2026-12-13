@@ -4,8 +4,7 @@ Status: **accepted** (2026-12-13, by user) and built in `website/`. Direction "H
 
 Companion files:
 - [website/src/styles/tokens.css](website/src/styles/tokens.css): the tokens, verified with `averforge_check.py tokens-check`.
-- [design-research.md](design-research.md): the evidence behind every reference claim, with measured values and sources.
-- `research/screenshots/`: captures at 1440 px and 390 px.
+- [website/docs/design/brief.md](website/docs/design/brief.md): the accepted brief the site is checked against.
 
 **Evidence labels** used throughout:
 
@@ -67,7 +66,7 @@ The site has three jobs, in this order:
 
 ## 2. Research methodology
 
-Summary only; the full method is in [design-research.md §1](design-research.md#1-method).
+Summary only.
 
 **What was inspected.**
 - 21 pages across 13 sites, driven by Playwright (headless Chromium) at 1440 × 900 and 390 × 844: 18 with the full extraction, plus 3 docs pages measured for layout only.
@@ -92,7 +91,7 @@ Summary only; the full method is in [design-research.md §1](design-research.md#
 
 ## 3. Reference website analysis
 
-Condensed. The measured values, with their labels, are in [design-research.md §3–§6](design-research.md#3-primary-references).
+Condensed from the measured values.
 
 ### 3.1 ponytail.dev
 
@@ -186,7 +185,7 @@ Condensed. The measured values, with their labels, are in [design-research.md §
 
 ### 3.6 Skill-ecosystem repositories
 
-Detail in [design-research.md §4](design-research.md#4-skill-ecosystem-repositories). Patterns worth carrying to the site:
+Patterns worth carrying to the site:
 - **Install for many agents.** Nine of ten repos start with the Claude Code plugin pair (`/plugin marketplace add …`, `/plugin install …`), then per-agent variants.
 - **List skills by workflow phase, not alphabet.** addyosmani's table per lifecycle phase; gstack's "Start with four skills … Stop there."
 - **Claims with their evidence and their gaps.** gstack's dated "Measured" section ("not re-measured"); caveman's "Not measured yet"; ECC's capability matrix with limitation columns.
@@ -1391,7 +1390,7 @@ Run at 320, 390, 768, 1280 and 1440 px, in light and dark, keyboard only, and at
 
 ## 22. Research sources and evidence
 
-**Websites** (inspected 2026-12-13; method and values in design-research.md):
+**Websites** (inspected 2026-12-13):
 - https://ponytail.dev/
 - https://snyk.io/, https://snyk.io/plans/, https://docs.snyk.io/
 - https://www.coderabbit.ai/, https://www.coderabbit.ai/pricing, https://docs.coderabbit.ai/, https://docs.coderabbit.ai/getting-started/quickstart
@@ -1426,8 +1425,6 @@ Run at 320, 390, 768, 1280 and 1440 px, in light and dark, keyboard only, and at
 - `skills/averforge/references/phases.md` and `sources.md`
 - `skills/averforge-frontend/references/` `design-rules.md`, `design-brief.md`, `layouts.md`, `content-rules.md`, `themes/index.md` and `themes/workbench.md`
 - `skills/averforge/scripts/averforge_check.py` (`tokens-check`, `ui-lint`)
-
-**Screenshots:** `research/screenshots/`. 51 files: `<slug>-1440.png`, plus `<slug>-1440-full.jpg` and `<slug>-390.png` where taken.
 
 ---
 
