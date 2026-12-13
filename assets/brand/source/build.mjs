@@ -74,16 +74,7 @@ write('favicon/site.webmanifest', JSON.stringify({
   theme_color: C.ink, background_color: C.ink, display: 'browser',
 }, null, 2));
 
-// ---- landing-page icon sprite (Lucide, ISC; GitHub mark from Octicons, MIT) ----
-const LUCIDE = { idea: 'lightbulb', plan: 'list-checks', build: 'hammer', review: 'scan-eye', prove: 'badge-check', ship: 'rocket',
-  guard: 'shield-check', evidence: 'file-check', 'safety-hook': 'shield-alert', 'file-freeze': 'file-lock', 'design-brief': 'palette',
-  roles: 'users', checklist: 'clipboard-list', terminal: 'terminal', copy: 'copy', check: 'check', 'external-link': 'external-link' };
-const inner = (file) => fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
-  .replace(/\s*\n\s*/g, '').trim();
-const symbols = Object.entries(LUCIDE).map(([id, f]) =>
-  `<symbol id="af-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${inner(`node_modules/lucide-static/icons/${f}.svg`)}</symbol>`);
-symbols.push(`<symbol id="af-github" viewBox="0 0 24 24" fill="currentColor">${inner('node_modules/@primer/octicons/build/svg/mark-github-24.svg')}</symbol>`);
-write('icons/icons.svg', `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${symbols.join('\n')}\n</svg>`);
+// ---- licences of the icons the website ships (Lucide through lucide-react; the Octicons GitHub mark) ----
 fs.copyFileSync('node_modules/lucide-static/LICENSE', path.join(OUT, 'icons/LICENSE-lucide.txt'));
 fs.copyFileSync('node_modules/@primer/octicons/LICENSE', path.join(OUT, 'icons/LICENSE-octicons.txt'));
 

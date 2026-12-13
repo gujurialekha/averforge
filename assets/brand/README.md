@@ -17,7 +17,6 @@ A check mark whose long stroke is a hammer handle. The check is proof (*aver*: t
 | `social-preview.png` (1280×640) | Social card | GitHub repository social preview (upload in Settings) |
 | `og-image.png` (1200×630) | Social card | Landing page `og:image` and `twitter:image` |
 | `favicon/` | `favicon.svg`, `favicon.ico` (16, 32), `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `site.webmanifest` | Landing page |
-| `icons/icons.svg` | Sprite of 18 interface icons (`af-idea`, `af-plan`, `af-build`, `af-review`, `af-prove`, `af-ship`, `af-guard`, `af-evidence`, `af-safety-hook`, `af-file-freeze`, `af-design-brief`, `af-roles`, `af-checklist`, `af-terminal`, `af-copy`, `af-check`, `af-external-link`, `af-github`) | Landing page: `<svg aria-hidden="true"><use href="icons.svg#af-build"/></svg>`, coloured with CSS `color` |
 
 ## Colour
 
@@ -48,4 +47,4 @@ One accent only. Colour carries meaning: ember means "act here" or "proven", not
 Every file in `assets/` comes from `source/`. Change the geometry or colours in `source/brand.mjs`, then in `assets/brand/source/` run `npm install && npm run build`. The build is deterministic: unchanged sources produce identical files.
 
 ## Credits
-Interface icons from [Lucide](https://lucide.dev) (ISC; `icons/LICENSE-lucide.txt`) and the GitHub mark from [Octicons](https://primer.style/octicons) (MIT; `icons/LICENSE-octicons.txt`). The mark, wordmark, banners and social images are original to Averforge.
+The website's interface icons come from [Lucide](https://lucide.dev) (ISC; `icons/LICENSE-lucide.txt`) and its GitHub mark from [Octicons](https://primer.style/octicons) (MIT; `icons/LICENSE-octicons.txt`). The mark, wordmark, banners and social images are original to Averforge.
