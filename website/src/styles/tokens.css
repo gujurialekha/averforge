@@ -1,0 +1,191 @@
+/*
+  Averforge design tokens (direction "Hallmark"). Source of truth for colour, type, space,
+  shape, layout and motion. See design.md sections 7-11 for how each token is used.
+
+  Two layers:
+    1. Theme primitives (--paper, --ink, --accent ...). These names are the ones
+       `averforge_check.py tokens-check` verifies (text pairs >= 4.5:1, focus >= 3:1, sRGB).
+    2. Semantic aliases (--background, --foreground, --primary ...). Components and the
+       Tailwind @theme mapping use these. They only ever point at layer 1.
+
+  Theme switching: light is the base (also the no-JS fallback). Dark is applied by
+  [data-theme="dark"] on <html>, set before first paint by a small inline script that reads
+  localStorage, then prefers-color-scheme. See design.md section 16.
+
+  Contrast ratios are recorded in design.md section 7.4 (computed 2026-12-13, WCAG 2.x formula).
+*/
+
+:root {
+  color-scheme: light;
+
+  /* 1. Theme primitives: light */
+  --paper: #FAF7F1;          /* page */
+  --surface: #F2EDE4;        /* panels, code blocks, hover rows, cards */
+  --raised: #FFFFFF;         /* popovers, menus, dialogs, inputs */
+  --ink: #1C1A17;            /* body text; the logo's tile colour */
+  --muted: #5E564C;          /* secondary text, captions, metadata */
+  --rule: #D9D0C3;           /* dividers and card borders (decorative) */
+  --rule-strong: #8A7F71;    /* control boundaries: inputs, checkboxes (>= 3:1) */
+  --accent: #A34A06;         /* deep forge orange: primary action, links, selected state */
+  --accent-hover: #8C3F04;
+  --accent-ink: #FFFFFF;     /* text on --accent */
+  --focus: #A34A06;
+  --success: #2F7445;
+  --warning: #8A6300;
+  --danger: #B3362A;
+  --info: #245F9E;
+
+  /* Brand constants (from skills/averforge/assets/logo.svg; never used as text on light paper) */
+  --brand-orange: #F28C28;
+  --brand-amber: #FFC06B;
+  --brand-tile: #1C1A17;
+
+  /* Terminal ("forge block"): dark in both themes */
+  --terminal-paper: #14120F;
+  --terminal-ink: #F2EDE4;
+  --terminal-muted: #ABA398;
+  --terminal-rule: #3A352E;
+  --terminal-accent: #F28C28;   /* selected agent tab underline; 7.62:1 on --terminal-paper */
+  --terminal-focus: #FFC06B;
+
+  /* Syntax (categorical, on --surface) */
+  --code-keyword: #9A4508;
+  --code-string: #3F6E2A;
+  --code-function: #1F5E94;
+  --code-constant: #765700;
+  --code-comment: #675E53;
+
+  /* 2. Semantic aliases (requested names; point only at layer 1) */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --surface-elevated: var(--raised);
+  --border: var(--rule);
+  --border-strong: var(--rule-strong);
+  --primary: var(--accent);
+  --primary-hover: var(--accent-hover);
+  --primary-foreground: var(--accent-ink);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --destructive: var(--danger);
+  --ring: var(--focus);
+
+  /* Type */
+  --font-ui: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-code: var(--font-jetbrains), "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display-stretch: 112%;       /* Archivo wdth axis, display and h1-h2 only */
+
+  --type-xs: 0.75rem;     /* 12 px: hallmarks, overlines */
+  --type-sm: 0.875rem;    /* 14 px: UI labels, metadata, code */
+  --type-base: 1rem;      /* 16 px: body */
+  --type-lg: 1.125rem;    /* 18 px: lead paragraph */
+  --type-xl: 1.25rem;     /* 20 px: h4 */
+  --type-2xl: 1.5625rem;  /* 25 px: h3 */
+  --type-3xl: 1.9375rem;  /* 31 px: h2 */
+  --type-4xl: 2.4375rem;  /* 39 px: h1 (docs, detail pages) */
+  --type-inline: 0.875em;  /* code and IDs inside running text, relative to the text around them */
+  --type-display: clamp(2.25rem, 1.5rem + 3.2vw, 3.8125rem); /* 36 -> 61 px: home hero only */
+
+  --line-tight: 1.1;   /* display, h1 */
+  --line-snug: 1.25;   /* h2-h4 */
+  --line-normal: 1.6;  /* body */
+  --line-code: 1.6;
+
+  --letter-display: -0.02em;
+  --letter-normal: 0;
+  --letter-overline: 0.08em;  /* uppercase mono overlines only */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-display: 750;
+
+  /* Space: 4 px base */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4 */
+  --space-2: 0.5rem;    /* 8 */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.25rem;   /* 20 */
+  --space-6: 1.5rem;    /* 24 */
+  --space-8: 2rem;      /* 32 */
+  --space-10: 2.5rem;   /* 40 */
+  --space-12: 3rem;     /* 48 */
+  --space-16: 4rem;     /* 64 */
+  --space-20: 5rem;     /* 80 */
+  --space-24: 6rem;     /* 96 */
+  --space-inline-code: 0.05em 0.3em; /* padding of inline code, scales with its text */
+  --space-section: clamp(4rem, 2rem + 6vw, 7.5rem); /* 64 -> 120 px between home sections */
+
+  /* Layout */
+  --container: 90rem;        /* 1440 px: one content width, so header, main and footer share edges */
+  --container-wide: 90rem;   /* 1440 px: directory with filter rail */
+  --reading: 42rem;          /* 672 px: about 70 characters at 16 px */
+  --gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
+  --header-height: 3.5rem;   /* 56 px */
+  --sidebar-width: 16rem;    /* 256 px docs and directory rail */
+  --toc-width: 14rem;        /* 224 px on-page contents */
+  --row-height: 2.75rem;     /* 44 px index and table rows */
+  --target-min: 2.75rem;     /* 44 px touch target on coarse pointers */
+
+  /* Shape and depth */
+  --radius-hallmark: 2px;    /* ID stamps, badges, kbd */
+  --radius-control: 6px;     /* buttons, inputs, tabs */
+  --radius-panel: 10px;      /* cards, code blocks, dialogs */
+  --border-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --shadow-overlay: 0 8px 24px rgb(28 26 23 / 0.14), 0 1px 2px rgb(28 26 23 / 0.08); /* menus, popovers */
+  --shadow-dialog: 0 24px 64px rgb(28 26 23 / 0.22);                                 /* modal only */
+
+  /* Motion */
+  --duration-quick: 120ms;   /* hover, press, toggles */
+  --duration-base: 200ms;    /* menus, popovers, dialogs, tabs */
+  --ease: cubic-bezier(0.2, 0, 0, 1);      /* entering, responding */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* leaving */
+
+  /* Layers */
+  --overlay: rgb(20 18 15 / 0.6);  /* scrim behind dialogs and sheets, both themes */
+
+  --z-header: 40;
+  --z-overlay: 50;
+  --z-toast: 60;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 1. Theme primitives: dark */
+  --paper: #14120F;
+  --surface: #1C1A17;        /* = logo tile */
+  --raised: #25221E;
+  --terminal-paper: #0A0908;  /* a step below --paper, so the forge block still reads as the terminal */
+  --ink: #F2EDE4;
+  --muted: #ABA398;
+  --rule: #3A352E;
+  --rule-strong: #7D7468;
+  --accent: #F28C28;         /* = brand orange */
+  --accent-hover: #F5A04F;
+  --accent-ink: #1C1A17;
+  --focus: #FFC06B;          /* = brand amber */
+  --success: #7CC48F;
+  --warning: #E9C25A;
+  --danger: #F2836F;
+  --info: #86B6E8;
+
+  --code-keyword: #F0A868;
+  --code-string: #A9CF8E;
+  --code-function: #8FC1E3;
+  --code-constant: #E5C07B;
+  --code-comment: #A39B8F;
+
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.45);
+  --shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-quick: 0ms;
+    --duration-base: 0ms;
+  }
+}

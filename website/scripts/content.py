@@ -1,0 +1,138 @@
+"""Writes src/generated/content.json: the skills, the Blueprint, phases, sources, install panels and releases.
+
+Everything the site shows comes from the repository at build time, parsed with scripts/kit.py's own readers, so a
+count on the page can't disagree with the files. Exits non-zero when a Blueprint dependency names an unknown item.
+Standard library only. Run from anywhere: python website/scripts/content.py
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import kit  # noqa: E402
+
+OUT = Path(__file__).resolve().parents[1] / "src" / "generated" / "content.json"
+SKILL_ORDER = ["averforge", "averforge-plan", "averforge-design", "averforge-frontend", "averforge-backend",
+               "averforge-security", "averforge-compliance", "averforge-testing", "averforge-deploy",
+               "averforge-operate", "averforge-review"]  # lifecycle order, as the coordinator runs them
+
+
+def numbers(cell):
+    return [int(n) for n in re.findall(r"\d+", cell)]
+
+
+def ids(cell):
+    return re.findall(r"[A-Z]+-\d+", cell)
+
+
+def first_sentence(text):
+    return re.split(r"(?<=\.)\s", text, maxsplit=1)[0]
+
+
+def skills(items):
+    out = []
+    for slug in SKILL_ORDER:
+        folder = kit.SKILLS / slug
+        meta, body = kit.frontmatter(folder / "SKILL.md")
+        md = meta.get("metadata", {}) if isinstance(meta.get("metadata"), dict) else {}
+        text = kit.read(folder / "SKILL.md")
+        sub = dict(re.findall(r'(?m)^\s+([a-z-]+):\s*"?([^"\n]+)"?$', text.split("\n---", 1)[0]))
+        desc = meta["description"]
+        refs = sorted(p.stem for p in (folder / "references").glob("*.md"))
+        owned = [i["id"] for i in items if i["skill"] == slug]
+        out.append({
+            "slug": slug, "name": meta["name"], "description": desc, "summary": first_sentence(desc),
+            "useWhen": next(iter(re.findall(r"(Use when[^.]*\.)", desc)), ""),
+            "notFor": next(iter(re.findall(r"((?:Not for|Don't start)[^.]*\.)", desc)), ""),
+            "version": sub.get("version", md.get("version", "")), "riskTier": sub.get("risk-tier", ""),
+            "reviewBy": sub.get("review-by", ""), "license": meta.get("license", ""),
+            "compatibility": meta.get("compatibility", ""), "items": owned,
+            "areas": sorted({i.split("-")[0] for i in owned}, key=kit.PREFIXES.index),
+            "references": refs, "body": body.strip(),
+        })
+    return out
+
+
+def blueprint():
+    text = kit.read(kit.BLUEPRINT)
+    rows, areas = kit.checklist_rows(text), []
+    details = kit.domain_sections(text)
+    for heading in dict.fromkeys(h for h, _, _ in rows.values()):
+        code = re.search(r"\((\w+)\)$", heading).group(1)
+        areas.append({"code": code, "name": re.sub(r"^\d+ |\s*\(\w+\)$", "", heading), "owner": kit.PREFIX_OWNER[code],
+                      "detailTitle": details[code].splitlines()[0].lstrip("# ").strip()})
+    items = []
+    for item_id, (heading, _, c) in rows.items():
+        items.append({"id": item_id, "area": item_id.split("-")[0], "statement": c[1], "tag": c[2], "tier": c[3],
+                      "phase": c[4], "dependsOn": ids(c[5]), "sources": numbers(c[6]), "skill": kit.owner(item_id)})
+    known = {i["id"] for i in items}
+    dangling = [(i["id"], d) for i in items for d in i["dependsOn"] if d not in known]
+    if dangling:
+        sys.exit(f"content: unknown dependency IDs {dangling}")
+    for i in items:
+        i["requiredBy"] = [j["id"] for j in items if i["id"] in j["dependsOn"]]
+    for a in areas:
+        a["count"] = sum(i["area"] == a["code"] for i in items)
+    return items, areas
+
+
+def phases():
+    text = kit.read(kit.SKILLS / "averforge" / "references" / "phases.md")
+    out = []
+    for name, extra, goal, gate in re.findall(r"(?m)^\| \*\*(P\d [^*]+)\*\*\s*([^|]*)\| ([^|]+) \| [^|]+ \| (.+) \|$",
+                                              text):
+        out.append({"id": name[:2], "name": name[3:].strip(), "duration": extra.strip(" ()"), "goal": goal.strip(),
+                    "gate": re.sub(r"\*\*", "", gate).strip()})
+    return out
+
+
+def sources():
+    text = kit.read(kit.SKILLS / "averforge" / "references" / "sources.md")
+    return [{"n": int(n), "text": t.strip(), "url": u}
+            for n, t, u in re.findall(r"(?m)^(\d+)\. (.+?)\s*<(https?://[^>]+)>\s*$", text)]
+
+
+def install(version):
+    panels = {}
+    for a in kit.agent_matrix():
+        p = panels.setdefault(a["site"], {"id": a["site"], "agents": []})
+        p["agents"].append({"id": a["id"], "name": a["name"], "status": a["status"],
+                            "install": a["install"].replace("{tag}", f"v{version}"), "skills": a["skills"],
+                            "hook": a["hook"]})
+    return list(panels.values())
+
+
+def releases():
+    text = kit.read(kit.ROOT / "CHANGELOG.md")
+    out = []
+    for version, date, body in re.findall(r"(?ms)^## \[(\d+\.\d+\.\d+)\] \((\d{4}-\d{2}-\d{2})\)\n(.*?)(?=^## )", text):
+        out.append({"version": version, "date": date,
+                    "headings": re.findall(r"(?m)^### (.+)$", body)})
+    return out
+
+
+def main():
+    items, areas = blueprint()
+    skill_list = skills(items)
+    version = skill_list[0]["version"]
+    data = {
+        "version": version, "repository": "https://github.com/gujurialekha/averforge",
+        "skills": skill_list, "items": items, "areas": areas, "phases": phases(), "sources": sources(),
+        "install": install(version), "releases": releases(),
+        "agentCount": len(kit.agent_matrix()), "roleCount": len(list(kit.AGENTS.glob("*.md"))),
+    }
+    counts = {k: len(data[k]) for k in ("skills", "items", "areas", "phases", "sources", "install", "releases")}
+    for k in ("skills", "items", "areas", "phases", "sources"):
+        if not counts[k]:
+            sys.exit(f"content: no {k} found; has a source file changed format?")
+    if sum(len(s["items"]) for s in skill_list) != len(items):
+        sys.exit("content: some Blueprint items have no owning skill")
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("content: " + ", ".join(f"{v} {k}" for k, v in counts.items()))
+
+
+if __name__ == "__main__":
+    main()

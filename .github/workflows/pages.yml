@@ -1,14 +1,24 @@
-name: Deploy landing page to GitHub Pages
+name: Deploy the website to GitHub Pages
 
 on:
   pull_request:
     paths:
       - "website/**"
+      - "skills/**"
+      - "averforge-blueprint.md"
+      - "scripts/agents.json"
+      - "scripts/kit.py"
+      - "CHANGELOG.md"
       - ".github/workflows/pages.yml"
   push:
     branches: [main]
     paths:
       - "website/**"
+      - "skills/**"
+      - "averforge-blueprint.md"
+      - "scripts/agents.json"
+      - "scripts/kit.py"
+      - "CHANGELOG.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -26,6 +36,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: "22"
@@ -34,7 +47,7 @@ jobs:
       - name: Install website test dependencies
         working-directory: website
         run: npm ci
-      - name: Build the static site (Next export + CSP hashes)
+      - name: Build the static site (content index from skills/, Next export, post-build fixes)
         working-directory: website
         run: npm run build
       - name: Install Playwright Chromium browser
@@ -63,12 +76,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: website/package-lock.json
-      - name: Build the static site (Next export + CSP hashes)
+      - name: Build the static site (content index from skills/, Next export, post-build fixes)
         working-directory: website
         run: npm ci && npm run build
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0

@@ -565,11 +565,8 @@ class UpgradeTest(unittest.TestCase):
 
 
 class AgentMatrixTest(unittest.TestCase):
-    """scripts/agents.json is the one list of supported agents: the README table comes from it, the website and the
-    guard targets are checked against it."""
-    SITE = ('<section class="install-panel" id="panel-a"><h3>Alpha</h3><dl><dt>Safety hook included:</dt>'
-            '<dd>Yes, <code>asks</code> first.</dd></dl></section>'
-            '<section class="install-panel" id="panel-b"><h3>Beta and Gamma</h3></section>')
+    """scripts/agents.json is the one list of supported agents: the README table and the website's install panels
+    come from it, and the guard targets are checked against it."""
 
     def agent(self, **kw):
         a = {"id": "alpha", "name": "Alpha", "status": "docs", "site": "panel-a", "install": "`x@{tag}`",
@@ -580,8 +577,7 @@ class AgentMatrixTest(unittest.TestCase):
 
     def test_real_matrix_has_no_problems_and_every_guard_target(self):
         agents = kitmod.agent_matrix()
-        self.assertEqual(kitmod.agent_problems(agents, kitmod.read(kitmod.SITE),
-                                                  kitmod.GUARD_TARGETS + kitmod.ADVISORY_TARGETS), [])
+        self.assertEqual(kitmod.agent_problems(agents, kitmod.GUARD_TARGETS + kitmod.ADVISORY_TARGETS), [])
         self.assertEqual(len({a["id"] for a in agents}), len(agents))
 
     def test_readme_table_is_generated_with_the_tag(self):
@@ -594,9 +590,6 @@ class AgentMatrixTest(unittest.TestCase):
 
     def test_drift_is_found(self):
         cases = [
-            ([self.agent(hook="Not available")], "safety hook says"),
-            ([self.agent(name="Delta")], "doesn't name Delta"),
-            ([self.agent(site="panel-z")], "no install panel #panel-z"),
             ([self.agent(guard="nope")], "is not a kit.py guard target"),
             ([self.agent(status="maybe")], "status must be one of"),
             ([self.agent(skills=["~/.x/skills"])], "project-relative"),
@@ -604,9 +597,9 @@ class AgentMatrixTest(unittest.TestCase):
             ([{k: v for k, v in self.agent().items() if k != "logo"}], "keys must be"),
         ]
         for agents, expected in cases:
-            found = kitmod.agent_problems(agents, self.SITE, ["claude"])
+            found = kitmod.agent_problems(agents, ["claude"])
             self.assertTrue(any(expected in p for p in found), (expected, found))
-        found = kitmod.agent_problems([self.agent(guard=None)], self.SITE, ["claude"])
+        found = kitmod.agent_problems([self.agent(guard=None)], ["claude"])
         self.assertTrue(any("no agent uses the guard target 'claude'" in p for p in found), found)
 
     def test_skills_copy_puts_every_skill_in_the_agents_folder(self):
@@ -666,11 +659,6 @@ class AgentMatrixTest(unittest.TestCase):
             self.assertFalse((Path(tmp) / ".averforge-guard").exists())
             chosen = kit("install", tmp, "--tools", "gemini")
             self.assertTrue((Path(tmp) / ".gemini/settings.json").exists(), chosen.stdout)
-
-    def test_shared_panel_names_each_agent_without_comparing_hooks(self):
-        agents = [self.agent(id="b", name="Beta", site="panel-b", hook="One"),
-                  self.agent(id="g", name="Gamma", site="panel-b", hook="Two"), self.agent()]
-        self.assertEqual(kitmod.agent_problems(agents, self.SITE, ["claude"]), [])
 
 
 if __name__ == "__main__":
