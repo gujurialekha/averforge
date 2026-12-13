@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CopyButton } from "@/components/copy-button";
-import type { InstallPanel } from "@/lib/content";
+import type { AgentIcon, InstallPanel } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 // The install terminal (design.md 12.11): dark in both themes, one tab per install panel in scripts/agents.json.
@@ -16,14 +16,30 @@ const EVENT = "averforge:install-panel";
 const PINNED = 3; // agents shown as tabs; the rest sit in the "More" menu, so the strip fits a 320 px screen
 const STATUS: Record<string, string> = { verified: "Tested live", docs: "Built from its docs", unverified: "Paths unconfirmed" };
 
-/** Backtick spans with a space in them are commands to run; the rest are names (paths, settings). */
-export const commandsOf = (install: string) => [...install.matchAll(/`([^`]+)`/g)].map((m) => m[1]).filter((c) => c.includes(" "));
+/** Backtick spans with a space in them are commands to run; the rest are names (paths, settings) or, starting with
+ * "-", options to add to a command ("add `-a <tool>`"). */
+export const commandsOf = (install: string) =>
+  [...install.matchAll(/`([^`]+)`/g)].map((m) => m[1]).filter((c) => c.includes(" ") && !c.startsWith("-"));
 
 /** The generic "any SKILL.md tool" entry leads its panel; the named agents follow. */
 const ordered = (p: InstallPanel) => [...p.agents].sort((a, b) => Number(b.name.startsWith("Any")) - Number(a.name.startsWith("Any")));
 
 /** True when the instruction says more than its commands (a setting to change, a menu to open). */
 const hasProse = (install: string) => install.replace(/`[^`]+ [^`]*`/g, "").replace(/\bthen\b|[,.\s]/g, "") !== "";
+
+/** An agent's one-colour mark (public/agent-icons), drawn in the text colour. Decorative: the name always sits next to it. */
+function AgentMark({ icon, className }: { icon: AgentIcon | null; className?: string }) {
+  if (!icon) return null;
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox={icon.viewBox} fill="currentColor" fillRule={icon.fillRule} className={cn("size-4 shrink-0", className)}>
+      {icon.paths.map((d, i) => <path key={i} d={d} />)}
+    </svg>
+  );
+}
+
+/** Marks shown on a tab: its named agents', none for the catch-all "Other agents" panel. */
+const marks = (p: InstallPanel, className?: string) =>
+  p.id === "panel-skillmd" ? null : p.agents.map((a) => <AgentMark key={a.id} icon={a.icon} className={className} />);
 
 export function tabLabel(p: InstallPanel) {
   if (p.id === "panel-skillmd") return "Other agents";
@@ -70,6 +86,7 @@ export function ForgeBlock({ panels, compact = false, className }: { panels: Ins
           <TabsList aria-label="Choose your coding agent" className="min-w-0 flex-1 border-0 px-1 sm:px-2">
             {tabs.map((p) => (
               <TabsTrigger key={p.id} value={p.id} className="mb-0 max-sm:px-2 text-terminal-muted hover:text-terminal-foreground data-[state=active]:border-terminal-accent data-[state=active]:text-terminal-foreground">
+                {marks(p, "max-sm:hidden")}
                 {tabLabel(p)}
               </TabsTrigger>
             ))}
@@ -79,12 +96,13 @@ export function ForgeBlock({ panels, compact = false, className }: { panels: Ins
               <DropdownMenuTrigger aria-label={picked ? `${tabLabel(picked)}, more agents` : "More agents"}
                 className={cn("inline-flex h-10 shrink-0 items-center gap-1 border-b-2 border-transparent px-2 sm:mr-2 sm:px-3 text-sm font-medium whitespace-nowrap text-terminal-muted hover:text-terminal-foreground focus-visible:-outline-offset-2 pointer-coarse:h-11",
                   picked && "border-terminal-accent text-terminal-foreground")}>
+                {picked && marks(picked)}
                 <span className="max-sm:hidden">{picked ? tabLabel(picked) : "More"}</span>
                 <ChevronDown aria-hidden="true" className="size-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-48">
                 <DropdownMenuRadioGroup value={current} onValueChange={choose}>
-                  {more.map((p) => <DropdownMenuRadioItem key={p.id} value={p.id}>{tabLabel(p)}</DropdownMenuRadioItem>)}
+                  {more.map((p) => <DropdownMenuRadioItem key={p.id} value={p.id} className="gap-2">{marks(p)}{tabLabel(p)}</DropdownMenuRadioItem>)}
                 </DropdownMenuRadioGroup>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -97,7 +115,7 @@ export function ForgeBlock({ panels, compact = false, className }: { panels: Ins
               const cmds = commandsOf(a.install);
               return (
                 <div key={a.id} className={cn("space-y-3", p.agents.length > 1 && !compact && "border-t border-terminal-rule pt-4 first:border-0 first:pt-0")}>
-                  {p.agents.length > 1 && !compact && <h3 className="text-sm font-semibold">{a.name}</h3>}
+                  {p.agents.length > 1 && !compact && <h3 className="flex items-center gap-2 text-sm font-semibold"><AgentMark icon={a.icon} />{a.name}</h3>}
                   {cmds.length > 0 && (
                     <ul className="space-y-1" aria-label={`Commands for ${a.name}`}>
                       {cmds.map((c) => (

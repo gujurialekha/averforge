@@ -14,7 +14,8 @@ export type Item = {
 };
 export type Area = { code: string; name: string; owner: string; detailTitle: string; count: number };
 export type Source = { n: number; text: string; url: string };
-export type InstallAgent = { id: string; name: string; status: string; install: string; skills: string[]; hook: string };
+export type AgentIcon = { viewBox: string; fillRule: "evenodd" | "nonzero"; paths: string[] };
+export type InstallAgent = { id: string; name: string; status: string; install: string; skills: string[]; hook: string; icon: AgentIcon | null };
 export type InstallPanel = { id: string; agents: InstallAgent[] };
 export type Release = { version: string; date: string; headings: string[] };
 

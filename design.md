@@ -1331,7 +1331,7 @@ app/
 **Don't.**
 - Gradients, glass or blur, glows, noise textures.
 - Typing, scrambling or scroll-reveal animations.
-- Stat-card rows, badge walls, star counts, logo walls, testimonials without a recorded source.
+- Stat-card rows, badge walls, star counts, logo walls, testimonials without a recorded source. The one exception: a 16 px one-colour agent mark, in the text colour, next to each agent's name inside the install tabs (`website/public/agent-icons/`); agents without a licensed mark show their name only.
 - Pill-shaped everything: controls are 6 px; only hallmarks are 2 px.
 - More than one accent colour.
 - Emoji.

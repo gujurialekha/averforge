@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import kit  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "src" / "generated" / "content.json"
+ICONS = Path(__file__).resolve().parents[1] / "public" / "agent-icons"
 SKILL_ORDER = kit.SKILL_ORDER  # lifecycle order, as the coordinator runs them
 
 
@@ -93,13 +94,30 @@ def sources():
             for n, t, u in re.findall(r"(?m)^(\d+)\. (.+?)\s*<(https?://[^>]+)>\s*$", text)]
 
 
+def agent_icon(agent_id):
+    """{viewBox, fillRule, paths} from public/agent-icons/<id>.svg, or None. Only path data is kept, so the site draws
+    the icon itself (no copied markup, no style attributes for the CSP to block); any other drawing element fails."""
+    f = ICONS / f"{agent_id}.svg"
+    if not f.exists():
+        return None
+    svg = f.read_text(encoding="utf-8")
+    root = re.match(r"\s*<svg([^>]*)>", svg)
+    view = re.search(r'viewBox="([^"]+)"', root.group(1) if root else "")
+    body = re.sub(r"<title>.*?</title>|<defs>.*?</defs>", "", svg[root.end():] if root else "", flags=re.S)
+    tags = {t for t in re.findall(r"<([a-zA-Z]+)", body)}
+    if not view or tags - {"path", "g"} or re.search(r"<g[^>]*\b(?:transform|fill|opacity)=", body):
+        sys.exit(f"{f.relative_to(ROOT)}: an agent icon may hold only plain <path> shapes in a viewBox")
+    return {"viewBox": view.group(1), "fillRule": "evenodd" if 'fill-rule="evenodd"' in root.group(1) else "nonzero",
+            "paths": re.findall(r'<path[^>]*\sd="([^"]+)"', body)}
+
+
 def install(version):
     panels = {}
     for a in kit.agent_matrix():
         p = panels.setdefault(a["site"], {"id": a["site"], "agents": []})
         p["agents"].append({"id": a["id"], "name": a["name"], "status": a["status"],
                             "install": a["install"].replace("{tag}", f"v{version}"), "skills": a["skills"],
-                            "hook": a["hook"]})
+                            "hook": a["hook"], "icon": agent_icon(a["id"])})
     return list(panels.values())
 
 
