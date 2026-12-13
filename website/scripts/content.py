@@ -42,8 +42,9 @@ def skills(items):
         owned = [i["id"] for i in items if i["skill"] == slug]
         out.append({
             "slug": slug, "name": meta["name"], "description": desc, "summary": first_sentence(desc),
-            "useWhen": next(iter(re.findall(r"(Use when[^.]*\.)", desc)), ""),
-            "notFor": next(iter(re.findall(r"((?:Not for|Don't start)[^.]*\.)", desc)), ""),
+            # A sentence ends at a full stop followed by a space or the end, so "testing...)" stays inside it.
+            "useWhen": next(iter(re.findall(r"(Use when.*?\.)(?=\s|$)", desc)), ""),
+            "notFor": next(iter(re.findall(r"((?:Not for|Don't start).*?\.)(?=\s|$)", desc)), ""),
             "version": sub.get("version", md.get("version", "")), "riskTier": sub.get("risk-tier", ""),
             "reviewBy": sub.get("review-by", ""), "license": meta.get("license", ""),
             "compatibility": meta.get("compatibility", ""), "items": owned,

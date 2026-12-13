@@ -121,7 +121,7 @@ export default async function SkillPage({ params }: Props) {
             <p className="flex flex-wrap gap-1.5"><Hallmark>v{s.version}</Hallmark><Hallmark>{s.license}</Hallmark><RiskHallmark tier={s.riskTier} /></p>
             <dl className="space-y-3 text-sm">
               <div><dt className="text-muted-foreground">Review by</dt><dd className="font-mono">{s.reviewBy}</dd></div>
-              <div><dt className="text-muted-foreground">Items</dt><dd className="tabular-nums">{items.length ? `${items.length} of ${counts.items}` : s.slug === "averforge" ? `Applies all ${counts.items}` : "Owns none; holds the review rubric and checklists"}</dd></div>
+              <div><dt className="text-muted-foreground">Items</dt><dd className="tabular-nums">{items.length ? `${items.length} of ${counts.items}` : s.slug === "averforge" ? `All ${counts.items} items` : "Owns none; holds the review rubric and checklists"}</dd></div>
               <div><dt className="text-muted-foreground">Works with</dt><dd>{s.compatibility.split(". ")[0]}.</dd></div>
               <div><dt className="text-muted-foreground">Source</dt><dd><a className="link break-all" href={blob(`skills/${s.slug}/SKILL.md`)} rel="noopener noreferrer">skills/{s.slug}/SKILL.md</a></dd></div>
             </dl>
