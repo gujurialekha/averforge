@@ -12,7 +12,7 @@ export default function SkillsPage() {
   return (
     <div className="container-wide pb-20">
       <PageHead trail={[{ href: "/", label: "Home" }, { label: "Skills" }]} title="Skills"
-        lead={`Search the ${counts.skills} skills and the ${counts.items} Blueprint items. Filter by phase, area and tier; tick "Blueprint items" to see both.`} />
+        lead={`Search the ${counts.skills} skills and filter them by area and review tier. Tick "Blueprint items" to search the ${counts.items} items too, by phase, tier and requirement.`} />
       <Directory {...directoryProps()} defaultType="skill" />
     </div>
   );

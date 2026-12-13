@@ -17,6 +17,7 @@ type State = Record<Facet, string[]> & { q: string; sort: string };
 export type Option = { value: string; label: string };
 export type Facets = Record<Exclude<Facet, "type">, Option[]>;
 
+const ITEM_ONLY: Facet[] = ["phase", "tier", "tag", "skill"];
 const LONG = 8; // facets with more options than this fold away
 const FACETS: Facet[] = ["type", "skill", "area", "phase", "tier", "tag", "risk"];
 const LEGEND: Record<Facet, string> = {
@@ -118,9 +119,10 @@ export function Directory({ skills, items, facets, defaultType }: {
 
   const groups: { f: Facet; options: Option[] }[] = [
     { f: "type", options: [{ value: "skill", label: "Skills" }, { value: "item", label: "Blueprint items" }] },
-    // Phase and tier first (the page intro promises them). The Skill filter only narrows items, and the review tier only skills.
+    // Phase, tier, requirement and skill describe Blueprint items, so they show only while items are listed; the review
+    // tier describes skills. With skills alone, only Area and Review tier remain.
     ...(["phase", "tier", "tag", "skill", "area", "risk"] as const)
-      .filter((f) => (f === "skill" ? types.includes("item") : f === "risk" ? types.includes("skill") : true))
+      .filter((f) => (ITEM_ONLY.includes(f) ? types.includes("item") : f === "risk" ? types.includes("skill") : true))
       .map((f) => ({ f, options: facets[f] })),
   ];
 

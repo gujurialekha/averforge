@@ -64,6 +64,16 @@ test("directory filters live in the URL and survive a reload", async ({ page }) 
   await expect(page).not.toHaveURL(/area=/);
 });
 
+test("item-only filters show only while Blueprint items are listed", async ({ page }) => {
+  const legend = (name: string) => page.getByRole("complementary", { name: "Filters" }).getByText(name, { exact: true });
+  await page.goto("skills/");
+  await expect(legend("Review tier (skills)")).toBeVisible();
+  for (const name of ["Phase", "Tier", "Requirement"]) await expect(legend(name)).toHaveCount(0);
+  await page.goto("blueprint/");
+  for (const name of ["Phase", "Tier", "Requirement"]) await expect(legend(name)).toBeVisible();
+  await expect(legend("Review tier (skills)")).toHaveCount(0);
+});
+
 test("no results names the filter to drop", async ({ page }) => {
   await page.goto("blueprint/?area=API&phase=P0");
   await expect(page.getByText(/Nothing matches/)).toBeVisible();
