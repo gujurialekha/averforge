@@ -9,6 +9,7 @@
   <a href="https://github.com/gujurialekha/averforge/actions/workflows/kit-check.yml"><img alt="kit-check" src="https://github.com/gujurialekha/averforge/actions/workflows/kit-check.yml/badge.svg"></a>
   <a href="https://github.com/gujurialekha/averforge/tags"><img alt="Latest tag" src="https://img.shields.io/github/v/tag/gujurialekha/averforge?label=release&sort=semver"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
+  <a href="https://skills.sh/gujurialekha/averforge"><img alt="skills.sh installs" src="https://skills.sh/b/gujurialekha/averforge"></a>
 </p>
 
 <p align="center"><b>Idea to production, proven.</b></p>
