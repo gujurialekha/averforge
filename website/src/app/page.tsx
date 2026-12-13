@@ -151,8 +151,8 @@ export default function Home() {
           <dl className="divide-y divide-border border-y border-border">
             {[
               ["Sourced", <>Items cite <Link className="link" href="/docs/sources/">{counts.sources} numbered sources</Link>: standards, RFCs and vendor documentation, with dates.</>],
-              ["Reviewed by a date", <>Every skill names an owner and a review-by date ({reviewBy.join(", ")}). The repository&apos;s checks warn once a date has passed.</>],
-              ["Risk-tiered", <>Each skill has a risk tier: {tiers.map(([t, n]) => `${n} ${t}`).join(", ")}. Higher tiers get more review.</>],
+              ["Next review due", <>Every skill names an owner and the date its next review is due ({reviewBy.join(", ")}). The repository&apos;s checks warn once a date has passed.</>],
+              ["Review tiers", <>Each skill has a review tier: {tiers.map(([t, n]) => `${n} ${t}`).join(", ")}. A change to a higher-tier skill gets more review.</>],
               ["Checked by scripts", <><code className="font-mono text-sm">kit.py check</code> fails the build when skills, versions, install panels or generated files disagree.</>],
               ["Versioned", <>Every skill and plugin manifest carries the same version, v{site.version}{latest ? `, released ${latest.date}` : ""}.</>],
             ].map(([term, text]) => (

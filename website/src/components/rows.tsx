@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { Hallmark, RiskHallmark } from "@/components/hallmark";
+import { Hallmark, ReviewTierHallmark } from "@/components/hallmark";
 import type { ItemRowData, SkillRowData } from "@/lib/rows";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +27,7 @@ export function SkillRow({ skill: s }: { skill: SkillRowData }) {
           )}
         </div>
         <div className="flex items-center gap-3 text-sm sm:justify-end">
-          <RiskHallmark tier={s.riskTier} />
+          <ReviewTierHallmark tier={s.riskTier} />
           <span className="min-w-28 text-muted-foreground tabular-nums sm:text-right">{s.countLabel}</span>
           <ChevronRight aria-hidden="true" strokeWidth={1.5} className="hidden size-5 text-muted-foreground transition-[color] group-hover:text-primary sm:block" />
         </div>

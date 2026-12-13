@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Hallmark, RiskHallmark } from "@/components/hallmark";
+import { Hallmark } from "@/components/hallmark";
 import { PageHead } from "@/components/page-head";
 import { ItemRow } from "@/components/rows";
 import { area, blob, counts, item, itemRow, site, skill } from "@/lib/content";
@@ -118,9 +118,14 @@ export default async function SkillPage({ params }: Props) {
         <aside aria-labelledby="facts-title" className="lg:pt-12">
           <div className="space-y-4 rounded-lg border border-border p-5 lg:sticky lg:top-[calc(var(--header-height)+var(--space-6))]">
             <h2 id="facts-title" className="overline">Facts</h2>
-            <p className="flex flex-wrap gap-1.5"><Hallmark>v{s.version}</Hallmark><Hallmark>{s.license}</Hallmark><RiskHallmark tier={s.riskTier} /></p>
+            <p className="flex flex-wrap gap-1.5"><Hallmark>v{s.version}</Hallmark><Hallmark>{s.license}</Hallmark></p>
             <dl className="space-y-3 text-sm">
-              <div><dt className="text-muted-foreground">Review by</dt><dd className="font-mono">{s.reviewBy}</dd></div>
+              <div>
+                <dt className="text-muted-foreground">Review tier</dt>
+                <dd className="capitalize">{s.riskTier}</dd>
+                <dd className="text-xs text-muted-foreground">How much review a change to this skill needs.</dd>
+              </div>
+              <div><dt className="text-muted-foreground">Next review due</dt><dd className="font-mono">{s.reviewBy}</dd></div>
               <div><dt className="text-muted-foreground">Items</dt><dd className="tabular-nums">{items.length ? `${items.length} of ${counts.items}` : s.slug === "averforge" ? `All ${counts.items} items` : "Owns none; holds the review rubric and checklists"}</dd></div>
               <div><dt className="text-muted-foreground">Works with</dt><dd>{s.compatibility.split(". ")[0]}.</dd></div>
               <div><dt className="text-muted-foreground">Source</dt><dd><a className="link break-all" href={blob(`skills/${s.slug}/SKILL.md`)} rel="noopener noreferrer">skills/{s.slug}/SKILL.md</a></dd></div>

@@ -600,7 +600,7 @@ Groups are headed by type. Arrow keys move, Enter opens, Esc closes and returns 
 | `phase` | `P2` | Default; the phase name is in `title` and the accessible name ("Phase 2: Build") |
 | `tier` | `MVP` / `ENT` | Default |
 | `tag` | `MANDATORY` / `SITUATIONAL` / `OPTIONAL` / `VARIES` | Default. The Blueprint defines M mandatory, S situational (mandatory once its trigger applies), O optional; a situational item shows its trigger on the detail page |
-| `risk` | `RISK HIGH` | Text plus a 6 × 6 px square in `--warning` (high) or `--muted` (medium, low) |
+| `review tier` | `REVIEW TIER HIGH` | Text only, the same for every tier: a review tier is not a warning |
 | `fact` | `v2.1.0`, `MIT`, `REVIEW 2027-06` | Default; the review fact switches to `--warning` text plus an icon within 60 days, and to `--danger` when overdue |
 | `type` | `SKILL`, `ITEM` | `--surface` fill, no border |
 
@@ -665,8 +665,8 @@ Groups are headed by type. Arrow keys move, Enter opens, Esc closes and returns 
 | Areas | ID prefixes of the tables in `references/` | Row, detail |
 | Item count | Rows in those tables | Row, detail |
 | Version | `metadata.version` | Detail facts |
-| Risk tier | `metadata.risk-tier` | Row, detail |
-| Review-by | `metadata.review-by` | Detail facts |
+| Review tier | `metadata.risk-tier` | Row, detail |
+| Next review due | `metadata.review-by` | Detail facts |
 | Licence | `license` | Detail facts |
 | Compatibility / agents | `compatibility`; `agents/openai.yaml` for the umbrella | Detail ("Works with") |
 | Repository link | `plugin.json` `repository` plus path | Detail |
@@ -823,7 +823,7 @@ Copy confirmations are **not** toasts (§12.10).
 | Phase | P0 Discover … P6 Operate and scale | 7 |
 | Tier | MVP, Enterprise | 2 |
 | Requirement | Mandatory, Situational, Optional, Varies (by tier) | 4 |
-| Risk tier | High, Medium, Low (skills only) | 3 |
+| Review tier | High, Medium, Low (skills only) | 3 |
 
 **Deliberately omitted, with a note at the bottom of the rail** ("Why no language filter?"):
 - Programming language, framework and platform: the skills are stack-agnostic, and nothing in `skills/` tags them by language.
@@ -962,7 +962,7 @@ Each page states its job and layout fingerprint (`skills/averforge-frontend/refe
  [11 SKILLS] [241 ITEMS] [25 AREAS] [7 PHASES] [285 SOURCES] [MIT]
 ─────────────────────────────────────────────────────────────────────────────────────────── rule
  01        The eleven skills                                              [View directory →]
- SKILLS    ┃ averforge   Coordinator. Uses all ten skills…      RISK HIGH   all 241     →
+ SKILLS    ┃ averforge   Coordinator. Uses all ten skills…      REVIEW TIER HIGH   all 241     →
            │ [DISC] averforge-plan    Product discovery, PRD…   RISK LOW    10 items    →
            │ [ARCH][DOC][STACK] averforge-design   …            RISK LOW    21 items    →
            │ … (ruled index rows, §12.6; order follows the lifecycle, not the alphabet)
@@ -1053,7 +1053,7 @@ On ≥ 80rem the page may show **A3 list and detail**: the selected item's detai
  Skills / averforge-backend
  averforge-backend                                         ┌ FACTS (aside, sticky) ───────┐
  Backend engineering, REST/HTTP API, SQL database,         │ [v2.1.0] [MIT] [RISK MEDIUM] │
- multi-tenancy, billing and integration rules.             │ REVIEW BY 2027-06-30         │
+ multi-tenancy, billing and integration rules.             │ NEXT REVIEW DUE 2027-06-30   │
  [API][DATA][DOC][INT][SAAS]                                │ Works with: any agent that   │
  ┌ FORGE BLOCK: Claude Code │ Codex │ Other agents ┐        │ reads SKILL.md (agentskills) │
  │ $ {install…}                           [copy]  │        │ Requires: nothing extra      │

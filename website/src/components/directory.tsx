@@ -20,7 +20,7 @@ export type Facets = Record<Exclude<Facet, "type">, Option[]>;
 const LONG = 8; // facets with more options than this fold away
 const FACETS: Facet[] = ["type", "skill", "area", "phase", "tier", "tag", "risk"];
 const LEGEND: Record<Facet, string> = {
-  type: "Type", skill: "Skill", area: "Area", phase: "Phase", tier: "Tier", tag: "Requirement", risk: "Risk tier (skills)",
+  type: "Type", skill: "Skill", area: "Area", phase: "Phase", tier: "Tier", tag: "Requirement", risk: "Review tier (skills)",
 };
 const empty = (): State => ({ type: [], skill: [], area: [], phase: [], tier: [], tag: [], risk: [], q: "", sort: "lifecycle" });
 
@@ -118,7 +118,7 @@ export function Directory({ skills, items, facets, defaultType }: {
 
   const groups: { f: Facet; options: Option[] }[] = [
     { f: "type", options: [{ value: "skill", label: "Skills" }, { value: "item", label: "Blueprint items" }] },
-    // Phase and tier first (the page intro promises them). The Skill filter only narrows items, and the risk tier only skills.
+    // Phase and tier first (the page intro promises them). The Skill filter only narrows items, and the review tier only skills.
     ...(["phase", "tier", "tag", "skill", "area", "risk"] as const)
       .filter((f) => (f === "skill" ? types.includes("item") : f === "risk" ? types.includes("skill") : true))
       .map((f) => ({ f, options: facets[f] })),
