@@ -23,7 +23,7 @@ Tokens file: src/styles/tokens.css
 ## Screens
 | Screen | Job | Layout | States |
 |---|---|---|---|
-| Home (`/`) | Persuade | L1; lead: claim + search; grid: asymmetric 7/5 then rail + content; separation: rules; action: top + end; imagery: type only + the forge block | default |
+| Home (`/`) | Persuade | L1; lead: claim + install; grid: asymmetric 7/5 then rail + content; separation: rules; action: top + end; imagery: type only + the forge block | default |
 | Directory (`/skills/`, `/blueprint/`) | Find | L6 + filters; lead: search + results; grid: sidebar 256 + results; separation: rules; action: inline; imagery: type only | default, items, no results |
 | Skill detail (`/skills/<slug>/`) | Learn (reference) | D2; lead: name + install; grid: reading + facts aside; separation: rules; action: top; imagery: type only | default |
 | Blueprint item (`/blueprint/<ID>/`) | Learn (reference) | D2; lead: ID + statement; grid: reading column; separation: rules; action: none (links); imagery: type only | default |

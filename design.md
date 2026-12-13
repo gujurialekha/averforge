@@ -489,7 +489,7 @@ A 4 px base (`--space-*`). Tailwind's `--spacing: 0.25rem` produces the same ste
 | Element | < 48rem (phone) | 48–64rem (tablet) | ≥ 64rem (desktop) |
 |---|---|---|---|
 | Header | Logo, search icon button, menu button; nav in a sheet (`aria-expanded`) | Same, plus wordmark | Full nav inline |
-| Home hero | Claim → search → forge block, stacked; the lead stays first | Stacked, wider | 7/5 split: claim and search left, forge block right |
+| Home hero | Claim → actions → forge block, stacked; the lead stays first | Stacked, wider | 7/5 split: claim and actions left, forge block right |
 | Section rail | Overline above heading | Overline above heading | Left rail (2/12) |
 | Skills index | One row per skill, hallmarks wrap under the title | Same | Row: hallmarks, name and description, facts, arrow |
 | Directory | Filters in a bottom sheet ("Filters (3)") above results | Same | Filter rail (`--sidebar-width`) plus results |
@@ -561,7 +561,7 @@ On coarse pointers every size becomes at least 44 px tall.
 
 ### 12.3 Search and command palette (shadcn `Command` in `Dialog`)
 
-**Triggers.** The header button (search icon plus "Search" plus a `kbd` hint showing `⌘K` on macOS and `Ctrl K` elsewhere), the `/` key and `⌘/Ctrl K`. The hero has an inline search field that opens the same palette with the typed text.
+**Triggers.** The header button (search icon plus "Search" plus a `kbd` hint showing `⌘K` on macOS and `Ctrl K` elsewhere), the `/` key and `⌘/Ctrl K`. The 404 page has an inline search field that opens the same palette with the typed text. The home hero has none: next to the header button it was the same control twice on one screen.
 
 **Index.** Built at build time from `skills/` (see §19): 11 skills, 241 Blueprint items, UI rules UI-01…37 and reference documents. That is roughly 300 entries.
 
@@ -941,7 +941,7 @@ Each page states its job and layout fingerprint (`skills/averforge-frontend/refe
 
 ### 15.1 Homepage
 
-**Fingerprint:** `L1 claim and proof; lead: claim + search; grid: asymmetric 7/5, then rail + content; separation: rules and space; action: top, repeated at end; imagery: type only + the forge block`
+**Fingerprint:** `L1 claim and proof; lead: claim + install; grid: asymmetric 7/5, then rail + content; separation: rules and space; action: top, repeated at end; imagery: type only + the forge block`
 
 ```
 ┌ HEADER (sticky 56) ─────────────────────────────────────────────────────────────────────┐
@@ -1457,7 +1457,7 @@ Tokens file: src/styles/tokens.css (relative to website/)
 ## Screens
 | Screen | Job | Layout | States |
 |---|---|---|---|
-| Home | Persuade | L1; lead: claim + search; grid: asymmetric 7/5 then rail+content; separation: rules; action: top + end; imagery: type only | default |
+| Home | Persuade | L1; lead: claim + install; grid: asymmetric 7/5 then rail+content; separation: rules; action: top + end; imagery: type only | default |
 | Directory | Find | L6 + filters (A3 ≥ 80rem); lead: search + results; grid: sidebar; separation: rules; action: inline; imagery: type only | default, no results, index loading |
 | Skill detail | Learn (reference) | D2; lead: name + install; grid: reading + facts aside; separation: rules; action: top; imagery: type only | default |
 | Blueprint item | Learn (reference) | D2; lead: ID + statement; grid: reading + facts; separation: rules; action: none; imagery: type only | default |

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { HeroSearch } from "@/components/command-palette";
 import { ForgeBlock } from "@/components/forge-block";
 import { Hallmark } from "@/components/hallmark";
 import { SkillRow } from "@/components/rows";
@@ -20,7 +19,7 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero: claim + search on the left, the forge block on the right (L1, asymmetric 7/5). */}
+      {/* Hero: the claim and actions on the left, the forge block on the right (L1, asymmetric 7/5). Search is in the header. */}
       <section aria-labelledby="hero-title" className="container-page grid gap-12 pt-12 pb-16 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16 lg:pt-20 lg:pb-24">
         <div className="min-w-0 space-y-6">
           <p className="overline">Averforge Blueprint · v{site.version}</p>
@@ -31,7 +30,6 @@ export default function Home() {
             {counts.skills} Agent Skills for Claude Code, Codex and any agent that reads SKILL.md, built on one{" "}
             {counts.items}-item engineering Blueprint. Every item has an ID, a phase and the sources behind it.
           </p>
-          <HeroSearch placeholder={`Search ${counts.skills} skills and ${counts.items} items`} />
           <div className="flex flex-wrap gap-3">
             <Button asChild size="lg"><a href="#install">Install Averforge</a></Button>
             <Button asChild size="lg" variant="secondary"><Link href="/docs/">Read the docs</Link></Button>
