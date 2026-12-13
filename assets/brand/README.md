@@ -35,7 +35,7 @@ One accent only. Colour carries meaning: ember means "act here" or "proven", not
 
 ## Type
 - **Wordmark:** custom geometric capitals drawn as paths in `source/brand.mjs` (no font needed). Don't retype the name in a font to stand in for the wordmark.
-- **Text typeface:** IBM Plex Sans, with IBM Plex Mono for commands and evidence (both SIL Open Font License, self-host as woff2). The banners and social images ask for Plex and fall back to the system sans.
+- **Text typeface:** Archivo, with JetBrains Mono for commands and evidence (both SIL Open Font License, self-host as woff2), as on the website. The banners and social images still ask for IBM Plex Sans and fall back to the system sans until `build.mjs` loads Archivo.
 
 ## Use it well
 - **Clear space:** keep at least a quarter of the tile's height clear around the icon and the lockups.
