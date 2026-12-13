@@ -126,7 +126,9 @@ def releases():
     out = []
     for version, date, body in re.findall(r"(?ms)^## \[(\d+\.\d+\.\d+)\] \((\d{4}-\d{2}-\d{2})\)\n(.*?)(?=^## )", text):
         out.append({"version": version, "date": date,
-                    "headings": re.findall(r"(?m)^### (.+)$", body)})
+                    # What changed, by area: not the upgrade notes or the folded-in 1.x sections' titles.
+                    "headings": [h for h in re.findall(r"(?m)^### (.+)$", body)
+                                 if h != "Upgrading" and not h.startswith("Also in ")]})
     return out
 
 
