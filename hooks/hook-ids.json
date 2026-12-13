@@ -15,7 +15,7 @@
     },
     "plugin.copilot": {
       "file": "com.github.copilot/hooks/hooks.json",
-      "sha256": "854fc07d81623c25"
+      "sha256": "3702c4aab18f94b0"
     },
     "plugin.antigravity": {
       "file": "hooks.json",
@@ -35,7 +35,7 @@
     },
     "guard.copilot": {
       "file": "adapters/copilot/.github/hooks/averforge-guard.json",
-      "sha256": "71da0e29e68d6aad"
+      "sha256": "d50674b97fab4916"
     },
     "guard.cursor": {
       "file": "adapters/cursor/.cursor/hooks.json",
@@ -43,7 +43,7 @@
     },
     "guard.gemini": {
       "file": "adapters/gemini/.gemini/settings.json",
-      "sha256": "e5b09fcfff465afd"
+      "sha256": "0a4371ecf266b999"
     },
     "guard.opencode": {
       "file": "adapters/opencode/.opencode/plugins/averforge-guard.js",

@@ -415,13 +415,18 @@ class StandaloneSkillTest(unittest.TestCase):
             (d / "references").mkdir(parents=True)
             (d / "SKILL.md").write_text("---\nname: averforge-x\ndescription: A test skill.\n---\n"
                                         "[ok](references/a.md) [gone](references/b.md) [out](../averforge-y/SKILL.md)\n"
-                                        "See `skills/averforge-y/references/c.md` and [web](https://example.com).\n",
+                                        "See `skills/averforge-y/references/c.md` and [web](https://example.com).\n"
+                                        "Run `python scripts/kit.py guard ci-github .` and read the security "
+                                        "skill's `references/api-security.md`.\n",
                                         encoding="utf-8")
             (d / "references/a.md").write_text("[back](../SKILL.md) [anchor](#top)\n", encoding="utf-8")
             found = [p.split(": ", 1)[1] for p in kitmod.standalone_problems(d)]
             self.assertEqual(sorted(found), ["links outside the skill: ../averforge-y/SKILL.md",
                                              "links to missing references/b.md",
-                                             "names a repository path: skills/averforge-y/references/c.md"])
+                                             "names a repository path: skills/averforge-y/references/c.md",
+                                             "points into another skill's folder: references/api-security.md",
+                                             "runs scripts/kit.py, which a skill installed alone doesn't have: "
+                                             "python scripts/kit.py guard ci-github ."])
 
     def test_frontmatter_outside_the_spec_and_plugin_paths_are_found(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -437,6 +442,15 @@ class StandaloneSkillTest(unittest.TestCase):
                 self.assertIn(expected, found)
             (d / "SKILL.md").unlink()
             self.assertIn("SKILL.md: missing", " | ".join(kitmod.standalone_problems(d)))
+
+    def test_skill_governance_metadata(self):
+        text = '---\nname: x\nmetadata:\n  version: "2.1.0"\n  owner: "me"\n  risk-tier: high\n---\nbody\n'
+        self.assertEqual(kitmod.skill_metadata(text), {"version": "2.1.0", "owner": "me", "risk-tier": "high"})
+        self.assertEqual(kitmod.skill_metadata("---\nname: x\n---\n"), {})
+        errors, warnings = kitmod.governance_problems(datetime.date(2026, 12, 12))
+        self.assertEqual((errors, warnings), ([], []))  # every shipped skill has all three, none overdue
+        _, late = kitmod.governance_problems(datetime.date(2099, 1, 1))
+        self.assertEqual(len(late), len(self.SKILL_NAMES))  # an overdue review warns, never fails
 
     def test_version_like_skill_names_are_rejected(self):
         for name in ("latest", "v2", "v2.1.0", "2.1.0", "next"):
@@ -460,7 +474,9 @@ class StandaloneSkillTest(unittest.TestCase):
 
     def test_entry_skill_checks_for_every_sibling(self):
         text = (ROOT / "skills/averforge/SKILL.md").read_text(encoding="utf-8")
-        step0 = text.split("## Step 0", 1)[1].split("\n2. ", 1)[0]
+        self.assertIn("[references/bootstrap.md](references/bootstrap.md)",
+                      text.split("## Step 0", 1)[1].split("\n2. ", 1)[0])  # Step 0 sends the agent there
+        step0 = (ROOT / "skills/averforge/references/bootstrap.md").read_text(encoding="utf-8").split("\n2. ", 1)[0]
         for name in self.SKILL_NAMES:
             if name != "averforge":
                 self.assertRegex(step0, rf"\b{name}\b", name)
@@ -549,11 +565,8 @@ class UpgradeTest(unittest.TestCase):
 
 
 class AgentMatrixTest(unittest.TestCase):
-    """scripts/agents.json is the one list of supported agents: the README table comes from it, the website and the
-    guard targets are checked against it."""
-    SITE = ('<section class="install-panel" id="panel-a"><h3>Alpha</h3><dl><dt>Safety hook included:</dt>'
-            '<dd>Yes, <code>asks</code> first.</dd></dl></section>'
-            '<section class="install-panel" id="panel-b"><h3>Beta and Gamma</h3></section>')
+    """scripts/agents.json is the one list of supported agents: the README table and the website's install panels
+    come from it, and the guard targets are checked against it."""
 
     def agent(self, **kw):
         a = {"id": "alpha", "name": "Alpha", "status": "docs", "site": "panel-a", "install": "`x@{tag}`",
@@ -564,22 +577,27 @@ class AgentMatrixTest(unittest.TestCase):
 
     def test_real_matrix_has_no_problems_and_every_guard_target(self):
         agents = kitmod.agent_matrix()
-        self.assertEqual(kitmod.agent_problems(agents, kitmod.read(kitmod.SITE),
-                                                  kitmod.GUARD_TARGETS + kitmod.ADVISORY_TARGETS), [])
+        self.assertEqual(kitmod.agent_problems(agents, kitmod.GUARD_TARGETS + kitmod.ADVISORY_TARGETS), [])
         self.assertEqual(len({a["id"] for a in agents}), len(agents))
 
     def test_readme_table_is_generated_with_the_tag(self):
         readme = "intro\n" + kitmod.README_TABLE[0] + "\nold row\n" + kitmod.README_TABLE[1] + "\nafter\n"
         out = kitmod.with_agents_table(readme, [self.agent(status="unverified")], "v9.9.9")
-        self.assertIn("| Alpha | `x@v9.9.9` | `.agents/skills` (unverified) | No | Yes, `asks` first |", out)
+        self.assertIn("| Alpha | No, paths unconfirmed | `x@v9.9.9` | `.agents/skills` (unverified) | No "
+                      "| Yes, `asks` first |", out)
         self.assertNotIn("old row", out)
         self.assertTrue(out.startswith("intro\n") and out.endswith("after\n"))
 
+    def test_readme_skills_table_lists_every_skill_in_lifecycle_order(self):
+        rows = kitmod.skills_table().splitlines()[2:]
+        self.assertEqual([r.split("`")[1] for r in rows], kitmod.SKILL_ORDER)
+        self.assertIn("| Plans, builds", rows[0])  # the coordinator: its opening sentence, not its "Use when"
+        compliance = rows[kitmod.SKILL_ORDER.index("averforge-compliance")]
+        self.assertIn("| When a feature collects", compliance)  # a clause without a leading -ing verb gets "When"
+        self.assertNotIn("Use when", "\n".join(rows))
+
     def test_drift_is_found(self):
         cases = [
-            ([self.agent(hook="Not available")], "safety hook says"),
-            ([self.agent(name="Delta")], "doesn't name Delta"),
-            ([self.agent(site="panel-z")], "no install panel #panel-z"),
             ([self.agent(guard="nope")], "is not a kit.py guard target"),
             ([self.agent(status="maybe")], "status must be one of"),
             ([self.agent(skills=["~/.x/skills"])], "project-relative"),
@@ -587,9 +605,9 @@ class AgentMatrixTest(unittest.TestCase):
             ([{k: v for k, v in self.agent().items() if k != "logo"}], "keys must be"),
         ]
         for agents, expected in cases:
-            found = kitmod.agent_problems(agents, self.SITE, ["claude"])
+            found = kitmod.agent_problems(agents, ["claude"])
             self.assertTrue(any(expected in p for p in found), (expected, found))
-        found = kitmod.agent_problems([self.agent(guard=None)], self.SITE, ["claude"])
+        found = kitmod.agent_problems([self.agent(guard=None)], ["claude"])
         self.assertTrue(any("no agent uses the guard target 'claude'" in p for p in found), found)
 
     def test_skills_copy_puts_every_skill_in_the_agents_folder(self):
@@ -631,6 +649,8 @@ class AgentMatrixTest(unittest.TestCase):
             meta = kitmod.frontmatter(Path(tmp) / ".agents/skills/averforge/SKILL.md")[0]
             self.assertLessEqual(set(meta), kitmod.SPEC_FIELDS)
             self.assertEqual(meta["name"], "averforge")
+            self.assertNotIn("allowed-tools", meta)  # Claude Code tool names
+            self.assertIn("explicitly asks for Averforge", meta["description"])  # never starts on its own
             self.assertFalse((Path(tmp) / ".roo/skills").exists() or (Path(tmp) / ".kilo/skills").exists())
             self.assertTrue((Path(tmp) / ".averforge-guard/risk_gate.py").exists())  # Claude's guard
             mine = Path(tmp) / ".agents/skills/averforge/SKILL.md"
@@ -647,11 +667,6 @@ class AgentMatrixTest(unittest.TestCase):
             self.assertFalse((Path(tmp) / ".averforge-guard").exists())
             chosen = kit("install", tmp, "--tools", "gemini")
             self.assertTrue((Path(tmp) / ".gemini/settings.json").exists(), chosen.stdout)
-
-    def test_shared_panel_names_each_agent_without_comparing_hooks(self):
-        agents = [self.agent(id="b", name="Beta", site="panel-b", hook="One"),
-                  self.agent(id="g", name="Gamma", site="panel-b", hook="Two"), self.agent()]
-        self.assertEqual(kitmod.agent_problems(agents, self.SITE, ["claude"]), [])
 
 
 if __name__ == "__main__":

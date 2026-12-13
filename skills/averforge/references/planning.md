@@ -1,5 +1,11 @@
 # Planning and delegation rules
 
+## The plan file
+
+Write `.averforge/plans/YYYY-MM-DD-<slug>.md` from [templates/plan.md](../templates/plan.md), format `averforge-plan/2` ([plan-review.md](plan-review.md)). Fill every header line and section; the existing architecture carries `path:line` evidence. The `## Tasks` table is the task board: each task's **Tier** is at or above `triage --task <ID>` ([budgets.md](budgets.md)), and each has a verify command with its expected result.
+
+Every criterion has a task; tasks in one parallel group share no file and don't depend on each other (`plan-check` confirms these). Then follow the rules below.
+
 ## A good plan
 - **First check the work is needed.** Before planning a feature, look for behaviour, configuration or an installed library that already does it. If something does, tell the user what exists and where, and ask before planning anything.
 - **Plan the next slice, not the whole product.** A plan has about 10 tasks or fewer. For a new product, the first plan covers only the decisions, a walking skeleton and the first vertical slice that delivers the core outcome end to end. Later phases (load tests, monitoring, launch readiness) get their own plans when you reach them; list them in one line under "Later" instead of planning them now.

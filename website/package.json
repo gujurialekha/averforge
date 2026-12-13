@@ -1,13 +1,38 @@
 {
   "name": "averforge-website",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "private": true,
-  "description": "Playwright end-to-end, accessibility, and design-screenshot checks for the Averforge landing page.",
+  "description": "Averforge website: the 11 skills and the 241-item Blueprint as a Next.js static export for GitHub Pages, built from skills/ at build time.",
   "scripts": {
-    "test": "playwright test"
+    "content": "python scripts/content.py",
+    "dev": "npm run content && next dev",
+    "build": "npm run content && node scripts/how-it-works-svg.mjs && next build && node scripts/postbuild.mjs",
+    "preview": "node tests/static-server.mjs",
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "cmdk": "1.1.1",
+    "lucide-react": "1.91.0",
+    "marked": "18.4.1",
+    "next": "16.5.1",
+    "radix-ui": "1.8.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.65.1"
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
   }
 }

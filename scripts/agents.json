@@ -1,12 +1,12 @@
 {
-  "_about": "The coding agents Averforge supports: one entry each. scripts/kit.py build writes the README install table from this file, kit.py check fails when the website or GUARD_TARGETS disagree with it, and kit.py install / skills-copy use `skills` and `detect`. `skills`: project skill folders the agent reads, the first is where skills-copy puts them. `guard`: the kit.py guard target, or null. `status`: verified (tested live), docs (built from the agent's documentation), unverified (paths from secondary sources). `site`: the website install panel that covers it. {tag} is replaced by the release tag.",
+  "_about": "The coding agents Averforge supports: one entry each. scripts/kit.py build writes the README install table from this file, the website renders its install panels from it (website/scripts/content.py), kit.py check fails when GUARD_TARGETS disagree with it, and kit.py install / skills-copy use `skills` and `detect`. `skills`: project skill folders the agent reads, the first is where skills-copy puts them. `guard`: the kit.py guard target, or null. `status`: verified (tested live), docs (built from the agent's documentation), unverified (paths from secondary sources). `site`: the website install panel (tab) that covers it; agents sharing a value share a tab. {tag} is replaced by the release tag.",
   "agents": [
     {
       "id": "claude",
       "name": "Claude Code",
       "status": "verified",
       "site": "panel-claude",
-      "install": "`/plugin marketplace add gujurialekha/averforge`, then `/plugin install averforge@averforge`",
+      "install": "`/plugin marketplace add gujurialekha/averforge#{tag}`, then `/plugin install averforge@averforge`",
       "skills": [
         ".claude/skills"
       ],

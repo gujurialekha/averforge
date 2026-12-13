@@ -2,7 +2,9 @@ name: release
 
 # Runs on a version tag (v1.2.3). Fails if the tag doesn't match the plugin version, then runs every kit check
 # (kit-check.yml: kit.py check, risk-gate self-test, unit tests on three OSes, claude plugin validate --strict).
-# It only checks the release; it publishes nothing.
+# Then, after approval in the protected `release` environment, it publishes a GitHub Release with the source
+# archive, SHA256SUMS, a CycloneDX SBOM and a signed build-provenance attestation. Check a download with:
+#   sha256sum -c SHA256SUMS && gh attestation verify averforge-<tag>.tar.gz -R gujurialekha/averforge
 on:
   push:
     tags: ["v*"]
@@ -28,3 +30,49 @@ jobs:
   checks:
     needs: version
     uses: ./.github/workflows/kit-check.yml
+
+  publish:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release  # add required reviewers to this environment in the repository settings
+    permissions:
+      contents: write       # create the release
+      id-token: write       # sign the attestation (Sigstore)
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Archive, checksums and SBOM
+        env:
+          TAG: ${{ github.ref_name }}
+        # The kit has no runtime dependencies (standard-library Python), so the SBOM lists only the kit itself.
+        run: |
+          mkdir dist
+          git archive --format=tar.gz --prefix="averforge-$TAG/" -o "dist/averforge-$TAG.tar.gz" HEAD  # the checked-out tag
+          python3 - <<'PY'
+          import hashlib, json, os, uuid, datetime
+          tag = os.environ["TAG"]; name = f"averforge-{tag}.tar.gz"
+          digest = hashlib.sha256(open(f"dist/{name}", "rb").read()).hexdigest()
+          sbom = {"bomFormat": "CycloneDX", "specVersion": "1.6", "serialNumber": f"urn:uuid:{uuid.uuid4()}", "version": 1,
+                  "metadata": {"timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                               "component": {"type": "application", "name": "averforge", "version": tag.lstrip("v"),
+                                             "purl": f"pkg:github/gujurialekha/averforge@{tag}",
+                                             "licenses": [{"license": {"id": "MIT"}}],
+                                             "hashes": [{"alg": "SHA-256", "content": digest}]}},
+                  "components": [], "dependencies": [{"ref": "pkg:github/gujurialekha/averforge@" + tag, "dependsOn": []}]}
+          sbom["metadata"]["component"]["bom-ref"] = "pkg:github/gujurialekha/averforge@" + tag
+          json.dump(sbom, open("dist/sbom.cdx.json", "w"), indent=2)
+          PY
+          cd dist && sha256sum "averforge-$TAG.tar.gz" sbom.cdx.json > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4.2.2
+        with:
+          subject-path: dist/averforge-*.tar.gz
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "Averforge $TAG" --verify-tag \
+            --notes "See CHANGELOG.md. Verify: sha256sum -c SHA256SUMS; gh attestation verify averforge-$TAG.tar.gz -R $GITHUB_REPOSITORY"

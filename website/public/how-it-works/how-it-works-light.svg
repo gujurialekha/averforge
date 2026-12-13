@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" class="hw-root" role="img" aria-labelledby="hw-t hw-d">
+<title id="hw-t">How Averforge works</title>
+<desc id="hw-d">Example project: a booking tool for small clinics, with team accounts and monthly plans. 1. You ask for a product: You type one request. The coordinator loads, opens the project's state, and the safety hook starts checking every tool call. 2. Requirements first: The coordinator briefs averforge-plan. The product analyst returns a PRD with acceptance-criteria IDs and measurable NFRs, and flags health data. 3. Decide before building: The PRD goes to averforge-design. The architect records the hard-to-reverse choices as ADRs: a modular monolith, Postgres, one schema with tenant_id. 4. You approve v1: The coordinator writes a plan with tasks, review tiers and checks, shows it to you and stops. Nothing is built until you approve this exact version. 5. Test first, then code: A tenant-isolation test is written first and fails. Then the backend engineer adds the bookings API and a migration until it passes. 6. The booking screen: The frontend engineer builds the screen from the design brief. An install the plan didn't list stops at the safety hook until you allow it. 7. Security and privacy: averforge-security checks sessions, roles and secrets against a threat model. Patients' data is stored, so averforge-compliance records the processing. 8. Blind review: Reviewers see the diff and the evidence, never the builder's reasoning. A missing tenant check goes back to the builder; after one fix round it passes. 9. Proof, not &quot;done&quot;: The coordinator runs the recorded checks itself and saves each command with its exit code. verify re-runs them, so a pass that isn't real fails. 10. You ship it: averforge-deploy sets up the pipeline, container and blue/green rollout. Agents never push: you do, and the CI evidence gate checks the plan and evidence. 11. Run it, learn, repeat: averforge-operate watches SLOs in production. A latency alert leads to a postmortem, and its fix comes back to the coordinator as the next request.</desc>
+<style>
+.hw-root{font-family:Archivo, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif}
+.hw-bg{fill:#FAF7F1}
+.hw-orbit{fill:none;stroke:#8A7F71;stroke-opacity:.5;stroke-dasharray:4 6}
+.hw-off{fill:#FFFFFF;stroke:#8A7F71}
+.hw-on{fill:#F2EDE4;stroke:#A34A06;stroke-width:2.5}
+.hw-root text{text-anchor:middle;fill:#5E564C}
+.hw-root .hw-ink{fill:#1C1A17}
+.hw-prefix{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12px}
+.hw-name{font-size:21px;font-weight:600}
+.hw-you{font-size:15px;font-weight:600}
+.hw-hook{fill:none;stroke:#8A7F71;stroke-width:1.5;stroke-dasharray:2 5}
+.hw-hook-ask{fill:none;stroke:#8A6300;stroke-width:3}
+.hw-core{fill:#1C1A17;stroke:#8A7F71}
+.hw-check{stroke:#F28C28}
+.hw-hammer{fill:#FFC06B}
+.hw-core-on{fill:none;stroke:#A34A06;stroke-width:3}
+.hw-root .hw-core-label{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:16px;fill:#F2EDE4}
+.hw-spoke{stroke:#A34A06;stroke-width:2.5;stroke-dasharray:1}
+.hw-token{opacity:0}
+.hw-token rect{fill:#FFFFFF;stroke:#1C1A17;stroke-width:1.5}
+.hw-root .hw-token text{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:15px;fill:#1C1A17}
+.hw-token,.hw-stamp{transform-box:fill-box;transform-origin:center}
+.hw-stamp rect{fill:#FAF7F1;stroke-width:2.5}
+.hw-root .hw-stamp text{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:18px;font-weight:600;letter-spacing:.06em}
+.hw-ok rect{stroke:#2F7445}.hw-root .hw-ok text{fill:#2F7445}
+.hw-ask rect{stroke:#8A6300}.hw-root .hw-ask text{fill:#8A6300}
+.hw-info rect{stroke:#A34A06}.hw-root .hw-info text{fill:#A34A06}
+.hw-root :is(.hw-over,.hw-title,.hw-caption,.hw-step,.hw-head,.hw-sub){text-anchor:start}
+.hw-root .hw-over{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:14px;letter-spacing:.08em}
+.hw-root .hw-title{font-size:34px;font-weight:700;fill:#1C1A17}
+.hw-root .hw-caption{font-size:22px;fill:#1C1A17}
+.hw-root .hw-step{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:15px;fill:#1C1A17}
+.hw-root .hw-head{font-size:26px;font-weight:700;fill:#1C1A17}
+.hw-root .hw-sub{font-size:16px}
+.hw-scene{opacity:0}
+.hw-track{fill:#D9D0C3}
+.hw-bar{fill:#A34A06;transform-box:fill-box;transform-origin:left;animation:hw-bar 74600ms linear infinite}
+@keyframes hw-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hw-overview{opacity:0}
+@keyframes hw-v0{0%,0.000%{opacity:0}0.001%,5.964%{opacity:1}5.965%,100%{opacity:0}}
+.hw-s0{animation:hw-v0 74600ms linear infinite}
+@keyframes hw-d0{0%,0.000%{stroke-dashoffset:1}0.670%,100%{stroke-dashoffset:0}}
+.hw-s0 .hw-spoke{animation:hw-d0 74600ms linear infinite}
+@keyframes hw-h0_0{0%,0.670%{opacity:0;transform:translate(-182px,0px)}0.858%{opacity:1}1.780%{opacity:1;transform:translate(0,0)}2.212%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h0_0{animation:hw-h0_0 74600ms linear infinite}
+@keyframes hw-g0_1{0%,2.212%{opacity:0;transform:scale(1.35)}2.614%,5.964%{opacity:1;transform:scale(1)}5.965%,100%{opacity:1}}
+.hw-g0_1{animation:hw-g0_1 74600ms linear infinite}
+@keyframes hw-l0_0{0%,0.670%{fill-opacity:.45}0.938%,100%{fill-opacity:1}}
+.hw-l0_0{animation:hw-l0_0 74600ms linear infinite}
+@keyframes hw-l0_1{0%,2.212%{fill-opacity:.45}2.480%,100%{fill-opacity:1}}
+.hw-l0_1{animation:hw-l0_1 74600ms linear infinite}
+@keyframes hw-v1{0%,5.965%{opacity:0}5.966%,13.940%{opacity:1}13.941%,100%{opacity:0}}
+.hw-s1{animation:hw-v1 74600ms linear infinite}
+@keyframes hw-d1{0%,5.965%{stroke-dashoffset:1}6.635%,100%{stroke-dashoffset:0}}
+.hw-s1 .hw-spoke{animation:hw-d1 74600ms linear infinite}
+@keyframes hw-h1_0{0%,6.635%{opacity:0;transform:translate(0px,97px)}6.823%{opacity:1}7.745%{opacity:1;transform:translate(0,0)}8.177%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h1_0{animation:hw-h1_0 74600ms linear infinite}
+@keyframes hw-h1_1{0%,8.177%{opacity:0;transform:translate(0px,-97px)}8.365%{opacity:1}9.287%{opacity:1;transform:translate(0,0)}9.718%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h1_1{animation:hw-h1_1 74600ms linear infinite}
+@keyframes hw-h1_2{0%,9.718%{opacity:0;transform:translate(0px,-97px)}9.906%{opacity:1}10.828%{opacity:1;transform:translate(0,0)}11.260%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h1_2{animation:hw-h1_2 74600ms linear infinite}
+@keyframes hw-l1_0{0%,6.635%{fill-opacity:.45}6.903%,100%{fill-opacity:1}}
+.hw-l1_0{animation:hw-l1_0 74600ms linear infinite}
+@keyframes hw-l1_1{0%,8.177%{fill-opacity:.45}8.445%,100%{fill-opacity:1}}
+.hw-l1_1{animation:hw-l1_1 74600ms linear infinite}
+@keyframes hw-l1_2{0%,9.718%{fill-opacity:.45}9.987%,100%{fill-opacity:1}}
+.hw-l1_2{animation:hw-l1_2 74600ms linear infinite}
+@keyframes hw-v2{0%,13.941%{opacity:0}13.942%,21.916%{opacity:1}21.917%,100%{opacity:0}}
+.hw-s2{animation:hw-v2 74600ms linear infinite}
+@keyframes hw-d2{0%,13.941%{stroke-dashoffset:1}14.611%,100%{stroke-dashoffset:0}}
+.hw-s2 .hw-spoke{animation:hw-d2 74600ms linear infinite}
+@keyframes hw-h2_0{0%,14.611%{opacity:0;transform:translate(-77.7px,87.4px)}14.799%{opacity:1}15.721%{opacity:1;transform:translate(0,0)}16.153%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h2_0{animation:hw-h2_0 74600ms linear infinite}
+@keyframes hw-h2_1{0%,16.153%{opacity:0;transform:translate(77.7px,-87.4px)}16.340%{opacity:1}17.263%{opacity:1;transform:translate(0,0)}17.694%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h2_1{animation:hw-h2_1 74600ms linear infinite}
+@keyframes hw-h2_2{0%,17.694%{opacity:0;transform:translate(77.7px,-87.4px)}17.882%{opacity:1}18.804%{opacity:1;transform:translate(0,0)}19.236%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h2_2{animation:hw-h2_2 74600ms linear infinite}
+@keyframes hw-l2_0{0%,14.611%{fill-opacity:.45}14.879%,100%{fill-opacity:1}}
+.hw-l2_0{animation:hw-l2_0 74600ms linear infinite}
+@keyframes hw-l2_1{0%,16.153%{fill-opacity:.45}16.421%,100%{fill-opacity:1}}
+.hw-l2_1{animation:hw-l2_1 74600ms linear infinite}
+@keyframes hw-l2_2{0%,17.694%{fill-opacity:.45}17.962%,100%{fill-opacity:1}}
+.hw-l2_2{animation:hw-l2_2 74600ms linear infinite}
+@keyframes hw-v3{0%,21.917%{opacity:0}21.918%,29.422%{opacity:1}29.424%,100%{opacity:0}}
+.hw-s3{animation:hw-v3 74600ms linear infinite}
+@keyframes hw-d3{0%,21.917%{stroke-dashoffset:1}22.587%,100%{stroke-dashoffset:0}}
+.hw-s3 .hw-spoke{animation:hw-d3 74600ms linear infinite}
+@keyframes hw-h3_0{0%,22.587%{opacity:0;transform:translate(182px,0px)}22.775%{opacity:1}23.697%{opacity:1;transform:translate(0,0)}24.129%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h3_0{animation:hw-h3_0 74600ms linear infinite}
+@keyframes hw-h3_1{0%,24.129%{opacity:0;transform:translate(-182px,0px)}24.316%{opacity:1}25.239%{opacity:1;transform:translate(0,0)}25.670%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h3_1{animation:hw-h3_1 74600ms linear infinite}
+@keyframes hw-g3_2{0%,25.670%{opacity:0;transform:scale(1.35)}26.072%,29.422%{opacity:1;transform:scale(1)}29.424%,100%{opacity:1}}
+.hw-g3_2{animation:hw-g3_2 74600ms linear infinite}
+@keyframes hw-l3_0{0%,22.587%{fill-opacity:.45}22.855%,100%{fill-opacity:1}}
+.hw-l3_0{animation:hw-l3_0 74600ms linear infinite}
+@keyframes hw-l3_1{0%,24.129%{fill-opacity:.45}24.397%,100%{fill-opacity:1}}
+.hw-l3_1{animation:hw-l3_1 74600ms linear infinite}
+@keyframes hw-l3_2{0%,25.670%{fill-opacity:.45}25.938%,100%{fill-opacity:1}}
+.hw-l3_2{animation:hw-l3_2 74600ms linear infinite}
+@keyframes hw-v4{0%,29.424%{opacity:0}29.425%,41.084%{opacity:1}41.086%,100%{opacity:0}}
+.hw-s4{animation:hw-v4 74600ms linear infinite}
+@keyframes hw-d4{0%,29.424%{stroke-dashoffset:1}30.094%,100%{stroke-dashoffset:0}}
+.hw-s4 .hw-spoke{animation:hw-d4 74600ms linear infinite}
+@keyframes hw-h4_0{0%,30.094%{opacity:0;transform:translate(77.7px,-87.4px)}30.282%{opacity:1}31.204%{opacity:1;transform:translate(0,0)}31.635%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h4_0{animation:hw-h4_0 74600ms linear infinite}
+@keyframes hw-h4_1{0%,31.635%{opacity:0;transform:translate(-77.7px,87.4px)}31.823%{opacity:1}32.745%{opacity:1;transform:translate(0,0)}33.177%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h4_1{animation:hw-h4_1 74600ms linear infinite}
+@keyframes hw-g4_2{0%,33.177%{opacity:0;transform:scale(1.35)}33.579%,37.331%{opacity:1;transform:scale(1)}37.332%,100%{opacity:0}}
+.hw-g4_2{animation:hw-g4_2 74600ms linear infinite}
+@keyframes hw-h4_3{0%,34.249%{opacity:0;transform:translate(-142px,-37.9px)}34.437%{opacity:1}35.359%{opacity:1;transform:translate(0,0)}35.791%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h4_3{animation:hw-h4_3 74600ms linear infinite}
+@keyframes hw-h4_4{0%,35.791%{opacity:0;transform:translate(142px,37.9px)}35.979%{opacity:1}36.901%{opacity:1;transform:translate(0,0)}37.332%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h4_4{animation:hw-h4_4 74600ms linear infinite}
+@keyframes hw-g4_5{0%,37.332%{opacity:0;transform:scale(1.35)}37.735%,41.084%{opacity:1;transform:scale(1)}41.086%,100%{opacity:1}}
+.hw-g4_5{animation:hw-g4_5 74600ms linear infinite}
+@keyframes hw-l4_0{0%,30.094%{fill-opacity:.45}30.362%,100%{fill-opacity:1}}
+.hw-l4_0{animation:hw-l4_0 74600ms linear infinite}
+@keyframes hw-l4_1{0%,31.635%{fill-opacity:.45}31.903%,100%{fill-opacity:1}}
+.hw-l4_1{animation:hw-l4_1 74600ms linear infinite}
+@keyframes hw-l4_2{0%,33.177%{fill-opacity:.45}33.445%,100%{fill-opacity:1}}
+.hw-l4_2{animation:hw-l4_2 74600ms linear infinite}
+@keyframes hw-l4_3{0%,34.249%{fill-opacity:.45}34.517%,100%{fill-opacity:1}}
+.hw-l4_3{animation:hw-l4_3 74600ms linear infinite}
+@keyframes hw-l4_4{0%,35.791%{fill-opacity:.45}36.059%,100%{fill-opacity:1}}
+.hw-l4_4{animation:hw-l4_4 74600ms linear infinite}
+@keyframes hw-l4_5{0%,37.332%{fill-opacity:.45}37.601%,100%{fill-opacity:1}}
+.hw-l4_5{animation:hw-l4_5 74600ms linear infinite}
+@keyframes hw-v5{0%,41.086%{opacity:0}41.087%,51.674%{opacity:1}51.676%,100%{opacity:0}}
+.hw-s5{animation:hw-v5 74600ms linear infinite}
+@keyframes hw-d5{0%,41.086%{stroke-dashoffset:1}41.756%,100%{stroke-dashoffset:0}}
+.hw-s5 .hw-spoke{animation:hw-d5 74600ms linear infinite}
+@keyframes hw-h5_0{0%,41.756%{opacity:0;transform:translate(-142px,37.9px)}41.944%{opacity:1}42.866%{opacity:1;transform:translate(0,0)}43.298%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h5_0{animation:hw-h5_0 74600ms linear infinite}
+@keyframes hw-h5_1{0%,43.298%{opacity:0;transform:translate(142px,-37.9px)}43.485%{opacity:1}44.408%{opacity:1;transform:translate(0,0)}44.839%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h5_1{animation:hw-h5_1 74600ms linear infinite}
+@keyframes hw-g5_2{0%,44.839%{opacity:0;transform:scale(1.35)}45.241%,51.674%{opacity:1;transform:scale(1)}51.676%,100%{opacity:1}}
+.hw-g5_2{animation:hw-g5_2 74600ms linear infinite}
+@keyframes hw-h5_3{0%,45.912%{opacity:0;transform:translate(-182px,0px)}46.099%{opacity:1}47.021%{opacity:1;transform:translate(0,0)}47.453%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h5_3{animation:hw-h5_3 74600ms linear infinite}
+@keyframes hw-h5_4{0%,47.453%{opacity:0;transform:translate(142px,-37.9px)}47.641%{opacity:1}48.563%{opacity:1;transform:translate(0,0)}48.995%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h5_4{animation:hw-h5_4 74600ms linear infinite}
+@keyframes hw-l5_0{0%,41.756%{fill-opacity:.45}42.024%,100%{fill-opacity:1}}
+.hw-l5_0{animation:hw-l5_0 74600ms linear infinite}
+@keyframes hw-l5_1{0%,43.298%{fill-opacity:.45}43.566%,100%{fill-opacity:1}}
+.hw-l5_1{animation:hw-l5_1 74600ms linear infinite}
+@keyframes hw-l5_2{0%,44.839%{fill-opacity:.45}45.107%,100%{fill-opacity:1}}
+.hw-l5_2{animation:hw-l5_2 74600ms linear infinite}
+@keyframes hw-l5_3{0%,45.912%{fill-opacity:.45}46.180%,100%{fill-opacity:1}}
+.hw-l5_3{animation:hw-l5_3 74600ms linear infinite}
+@keyframes hw-l5_4{0%,47.453%{fill-opacity:.45}47.721%,100%{fill-opacity:1}}
+.hw-l5_4{animation:hw-l5_4 74600ms linear infinite}
+@keyframes hw-v6{0%,51.676%{opacity:0}51.677%,61.192%{opacity:1}61.193%,100%{opacity:0}}
+.hw-s6{animation:hw-v6 74600ms linear infinite}
+@keyframes hw-d6{0%,51.676%{stroke-dashoffset:1}52.346%,100%{stroke-dashoffset:0}}
+.hw-s6 .hw-spoke{animation:hw-d6 74600ms linear infinite}
+@keyframes hw-h6_0{0%,52.346%{opacity:0;transform:translate(-77.7px,-87.4px)}52.534%{opacity:1}53.456%{opacity:1;transform:translate(0,0)}53.887%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h6_0{animation:hw-h6_0 74600ms linear infinite}
+@keyframes hw-h6_1{0%,53.887%{opacity:0;transform:translate(77.7px,87.4px)}54.075%{opacity:1}54.997%{opacity:1;transform:translate(0,0)}55.429%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h6_1{animation:hw-h6_1 74600ms linear infinite}
+@keyframes hw-h6_2{0%,55.429%{opacity:0;transform:translate(0px,-97px)}55.617%{opacity:1}56.539%{opacity:1;transform:translate(0,0)}56.971%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h6_2{animation:hw-h6_2 74600ms linear infinite}
+@keyframes hw-h6_3{0%,56.971%{opacity:0;transform:translate(0px,97px)}57.158%{opacity:1}58.080%{opacity:1;transform:translate(0,0)}58.512%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h6_3{animation:hw-h6_3 74600ms linear infinite}
+@keyframes hw-l6_0{0%,52.346%{fill-opacity:.45}52.614%,100%{fill-opacity:1}}
+.hw-l6_0{animation:hw-l6_0 74600ms linear infinite}
+@keyframes hw-l6_1{0%,53.887%{fill-opacity:.45}54.155%,100%{fill-opacity:1}}
+.hw-l6_1{animation:hw-l6_1 74600ms linear infinite}
+@keyframes hw-l6_2{0%,55.429%{fill-opacity:.45}55.697%,100%{fill-opacity:1}}
+.hw-l6_2{animation:hw-l6_2 74600ms linear infinite}
+@keyframes hw-l6_3{0%,56.971%{fill-opacity:.45}57.239%,100%{fill-opacity:1}}
+.hw-l6_3{animation:hw-l6_3 74600ms linear infinite}
+@keyframes hw-v7{0%,61.193%{opacity:0}61.194%,72.854%{opacity:1}72.855%,100%{opacity:0}}
+.hw-s7{animation:hw-v7 74600ms linear infinite}
+@keyframes hw-d7{0%,61.193%{stroke-dashoffset:1}61.863%,100%{stroke-dashoffset:0}}
+.hw-s7 .hw-spoke{animation:hw-d7 74600ms linear infinite}
+@keyframes hw-h7_0{0%,61.863%{opacity:0;transform:translate(77.7px,87.4px)}62.051%{opacity:1}62.973%{opacity:1;transform:translate(0,0)}63.405%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h7_0{animation:hw-h7_0 74600ms linear infinite}
+@keyframes hw-h7_1{0%,63.405%{opacity:0;transform:translate(-77.7px,-87.4px)}63.592%{opacity:1}64.515%{opacity:1;transform:translate(0,0)}64.946%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h7_1{animation:hw-h7_1 74600ms linear infinite}
+@keyframes hw-g7_2{0%,64.946%{opacity:0;transform:scale(1.35)}65.349%,69.101%{opacity:1;transform:scale(1)}69.102%,100%{opacity:0}}
+.hw-g7_2{animation:hw-g7_2 74600ms linear infinite}
+@keyframes hw-h7_3{0%,66.019%{opacity:0;transform:translate(-142px,-37.9px)}66.206%{opacity:1}67.129%{opacity:1;transform:translate(0,0)}67.560%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h7_3{animation:hw-h7_3 74600ms linear infinite}
+@keyframes hw-h7_4{0%,67.560%{opacity:0;transform:translate(142px,37.9px)}67.748%{opacity:1}68.670%{opacity:1;transform:translate(0,0)}69.102%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h7_4{animation:hw-h7_4 74600ms linear infinite}
+@keyframes hw-g7_5{0%,69.102%{opacity:0;transform:scale(1.35)}69.504%,72.854%{opacity:1;transform:scale(1)}72.855%,100%{opacity:1}}
+.hw-g7_5{animation:hw-g7_5 74600ms linear infinite}
+@keyframes hw-l7_0{0%,61.863%{fill-opacity:.45}62.131%,100%{fill-opacity:1}}
+.hw-l7_0{animation:hw-l7_0 74600ms linear infinite}
+@keyframes hw-l7_1{0%,63.405%{fill-opacity:.45}63.673%,100%{fill-opacity:1}}
+.hw-l7_1{animation:hw-l7_1 74600ms linear infinite}
+@keyframes hw-l7_2{0%,64.946%{fill-opacity:.45}65.214%,100%{fill-opacity:1}}
+.hw-l7_2{animation:hw-l7_2 74600ms linear infinite}
+@keyframes hw-l7_3{0%,66.019%{fill-opacity:.45}66.287%,100%{fill-opacity:1}}
+.hw-l7_3{animation:hw-l7_3 74600ms linear infinite}
+@keyframes hw-l7_4{0%,67.560%{fill-opacity:.45}67.828%,100%{fill-opacity:1}}
+.hw-l7_4{animation:hw-l7_4 74600ms linear infinite}
+@keyframes hw-l7_5{0%,69.102%{fill-opacity:.45}69.370%,100%{fill-opacity:1}}
+.hw-l7_5{animation:hw-l7_5 74600ms linear infinite}
+@keyframes hw-v8{0%,72.855%{opacity:0}72.857%,80.361%{opacity:1}80.362%,100%{opacity:0}}
+.hw-s8{animation:hw-v8 74600ms linear infinite}
+@keyframes hw-d8{0%,72.855%{stroke-dashoffset:1}73.525%,100%{stroke-dashoffset:0}}
+.hw-s8 .hw-spoke{animation:hw-d8 74600ms linear infinite}
+@keyframes hw-h8_0{0%,73.525%{opacity:0;transform:translate(77.7px,-87.4px)}73.713%{opacity:1}74.635%{opacity:1;transform:translate(0,0)}75.067%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h8_0{animation:hw-h8_0 74600ms linear infinite}
+@keyframes hw-h8_1{0%,75.067%{opacity:0;transform:translate(-77.7px,87.4px)}75.255%{opacity:1}76.177%{opacity:1;transform:translate(0,0)}76.609%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h8_1{animation:hw-h8_1 74600ms linear infinite}
+@keyframes hw-g8_2{0%,76.609%{opacity:0;transform:scale(1.35)}77.011%,80.361%{opacity:1;transform:scale(1)}80.362%,100%{opacity:1}}
+.hw-g8_2{animation:hw-g8_2 74600ms linear infinite}
+@keyframes hw-l8_0{0%,73.525%{fill-opacity:.45}73.794%,100%{fill-opacity:1}}
+.hw-l8_0{animation:hw-l8_0 74600ms linear infinite}
+@keyframes hw-l8_1{0%,75.067%{fill-opacity:.45}75.335%,100%{fill-opacity:1}}
+.hw-l8_1{animation:hw-l8_1 74600ms linear infinite}
+@keyframes hw-l8_2{0%,76.609%{fill-opacity:.45}76.877%,100%{fill-opacity:1}}
+.hw-l8_2{animation:hw-l8_2 74600ms linear infinite}
+@keyframes hw-v9{0%,80.362%{opacity:0}80.363%,90.950%{opacity:1}90.952%,100%{opacity:0}}
+.hw-s9{animation:hw-v9 74600ms linear infinite}
+@keyframes hw-d9{0%,80.362%{stroke-dashoffset:1}81.032%,100%{stroke-dashoffset:0}}
+.hw-s9 .hw-spoke{animation:hw-d9 74600ms linear infinite}
+@keyframes hw-h9_0{0%,81.032%{opacity:0;transform:translate(142px,-37.9px)}81.220%{opacity:1}82.142%{opacity:1;transform:translate(0,0)}82.574%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h9_0{animation:hw-h9_0 74600ms linear infinite}
+@keyframes hw-h9_1{0%,82.574%{opacity:0;transform:translate(-142px,37.9px)}82.761%{opacity:1}83.684%{opacity:1;transform:translate(0,0)}84.115%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h9_1{animation:hw-h9_1 74600ms linear infinite}
+@keyframes hw-h9_2{0%,84.115%{opacity:0;transform:translate(182px,0px)}84.303%{opacity:1}85.225%{opacity:1;transform:translate(0,0)}85.657%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h9_2{animation:hw-h9_2 74600ms linear infinite}
+@keyframes hw-h9_3{0%,85.657%{opacity:0;transform:translate(-182px,0px)}85.845%{opacity:1}86.767%{opacity:1;transform:translate(0,0)}87.198%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h9_3{animation:hw-h9_3 74600ms linear infinite}
+@keyframes hw-g9_4{0%,87.198%{opacity:0;transform:scale(1.35)}87.601%,90.950%{opacity:1;transform:scale(1)}90.952%,100%{opacity:1}}
+.hw-g9_4{animation:hw-g9_4 74600ms linear infinite}
+@keyframes hw-l9_0{0%,81.032%{fill-opacity:.45}81.300%,100%{fill-opacity:1}}
+.hw-l9_0{animation:hw-l9_0 74600ms linear infinite}
+@keyframes hw-l9_1{0%,82.574%{fill-opacity:.45}82.842%,100%{fill-opacity:1}}
+.hw-l9_1{animation:hw-l9_1 74600ms linear infinite}
+@keyframes hw-l9_2{0%,84.115%{fill-opacity:.45}84.383%,100%{fill-opacity:1}}
+.hw-l9_2{animation:hw-l9_2 74600ms linear infinite}
+@keyframes hw-l9_3{0%,85.657%{fill-opacity:.45}85.925%,100%{fill-opacity:1}}
+.hw-l9_3{animation:hw-l9_3 74600ms linear infinite}
+@keyframes hw-l9_4{0%,87.198%{fill-opacity:.45}87.466%,100%{fill-opacity:1}}
+.hw-l9_4{animation:hw-l9_4 74600ms linear infinite}
+@keyframes hw-v10{0%,90.952%{opacity:0}90.953%,99.999%{opacity:1}100.000%,100%{opacity:0}}
+.hw-s10{animation:hw-v10 74600ms linear infinite}
+@keyframes hw-d10{0%,90.952%{stroke-dashoffset:1}91.622%,100%{stroke-dashoffset:0}}
+.hw-s10 .hw-spoke{animation:hw-d10 74600ms linear infinite}
+@keyframes hw-h10_0{0%,91.622%{opacity:0;transform:translate(142px,37.9px)}91.810%{opacity:1}92.732%{opacity:1;transform:translate(0,0)}93.164%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h10_0{animation:hw-h10_0 74600ms linear infinite}
+@keyframes hw-h10_1{0%,93.164%{opacity:0;transform:translate(-142px,-37.9px)}93.351%{opacity:1}94.273%{opacity:1;transform:translate(0,0)}94.705%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h10_1{animation:hw-h10_1 74600ms linear infinite}
+@keyframes hw-h10_2{0%,94.705%{opacity:0;transform:translate(-142px,-37.9px)}94.893%{opacity:1}95.815%{opacity:1;transform:translate(0,0)}96.247%,100%{opacity:0;transform:translate(0,0)}}
+.hw-h10_2{animation:hw-h10_2 74600ms linear infinite}
+@keyframes hw-g10_3{0%,96.247%{opacity:0;transform:scale(1.35)}96.649%,99.999%{opacity:1;transform:scale(1)}100.000%,100%{opacity:1}}
+.hw-g10_3{animation:hw-g10_3 74600ms linear infinite}
+@keyframes hw-l10_0{0%,91.622%{fill-opacity:.45}91.890%,100%{fill-opacity:1}}
+.hw-l10_0{animation:hw-l10_0 74600ms linear infinite}
+@keyframes hw-l10_1{0%,93.164%{fill-opacity:.45}93.432%,100%{fill-opacity:1}}
+.hw-l10_1{animation:hw-l10_1 74600ms linear infinite}
+@keyframes hw-l10_2{0%,94.705%{fill-opacity:.45}94.973%,100%{fill-opacity:1}}
+.hw-l10_2{animation:hw-l10_2 74600ms linear infinite}
+@keyframes hw-l10_3{0%,96.247%{fill-opacity:.45}96.515%,100%{fill-opacity:1}}
+.hw-l10_3{animation:hw-l10_3 74600ms linear infinite}
+@media (prefers-reduced-motion:reduce){.hw-root *{animation:none!important}.hw-scene{opacity:0}.hw-overview{opacity:1}}</style>
+<rect width="1280" height="720" class="hw-bg"/>
+<text x="36" y="44" class="hw-head">How Averforge works</text><text x="327.5" y="44" class="hw-sub">Example project: a booking tool for small clinics, with team accounts and monthly plans</text>
+<g transform="translate(0 64)"><ellipse cx="400" cy="320" rx="285" ry="245" class="hw-orbit"/><g transform="translate(400 75)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-off"/><text y="-7" class="hw-prefix">averforge-</text><text y="16" class="hw-name">plan</text></g><g transform="translate(576 122)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-off"/><text y="-7" class="hw-prefix">averforge-</text><text y="16" class="hw-name">design</text></g><g transform="translate(685 244)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-off"/><text y="-7" class="hw-prefix">averforge-</text><text y="16" class="hw-name">frontend</text></g><g transform="translate(685 396)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-off"/><text y="-7" class="hw-prefix">averforge-</text><text y="16" class="hw-name">backend</text></g><g transform="translate(576 518)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-off"/><text y="-7" class="hw-prefix">averforge-</text><text y="16" class="hw-name">security</text></g><g transform="translate(400 565)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-off"/><text y="-7" class="hw-prefix">averforge-</text><text y="16" class="hw-name">compliance</text></g><g transform="translate(224 518)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-off"/><text y="-7" class="hw-prefix">averforge-</text><text y="16" class="hw-name">testing</text></g><g transform="translate(115 396)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-off"/><text y="-7" class="hw-prefix">averforge-</text><text y="16" class="hw-name">deploy</text></g><g transform="translate(115 244)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-off"/><text y="-7" class="hw-prefix">averforge-</text><text y="16" class="hw-name">operate</text></g><g transform="translate(224 122)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-off"/><text y="-7" class="hw-prefix">averforge-</text><text y="16" class="hw-name">review</text></g><g transform="translate(14 302)"><rect width="96" height="36" rx="18" class="hw-off"/><text x="48" y="24" class="hw-you">You</text></g><circle cx="400" cy="320" r="98" class="hw-hook"/><text x="400" y="406" class="hw-prefix">safety hook</text><rect x="338" y="258" width="124" height="124" rx="22" class="hw-core"/><g transform="translate(368 276) scale(0.25)"><path d="M58 134 L106 182 L182 92" fill="none" class="hw-check" stroke-width="30" stroke-linecap="square"/><rect x="-44" y="-20" width="88" height="40" rx="6" transform="translate(186 80) rotate(39.8)" class="hw-hammer"/></g><text x="400" y="358" class="hw-core-label">averforge</text><g class="hw-scene hw-s0"><line x1="114" y1="320" x2="296" y2="320" pathLength="1" class="hw-spoke"/><g transform="translate(14 302)"><rect width="96" height="36" rx="18" class="hw-on"/><text x="48" y="24" class="hw-you hw-ink">You</text></g><rect x="338" y="258" width="124" height="124" rx="22" class="hw-core-on"/><g transform="translate(296 320)"><g class="hw-token hw-h0_0"><rect x="-139.4" y="-13" width="278.8" height="26" rx="3"/><text y="5">/averforge a booking tool…</text></g></g><g transform="translate(400 180)"><g class="hw-stamp hw-info hw-g0_1"><rect x="-56" y="-18" width="112" height="36" rx="3"/><text y="6">HOOK ON</text></g></g><g transform="translate(824 84)"><text x="0" y="0" class="hw-over">SCENE 1 OF 11 · YOU + COORDINATOR</text><text x="0" y="44" class="hw-title">You ask for a product</text><text x="0" y="86" class="hw-caption">You type one request. The coordinator</text><text x="0" y="115" class="hw-caption">loads, opens the project's state, and</text><text x="0" y="144" class="hw-caption">the safety hook starts checking every</text><text x="0" y="173" class="hw-caption">tool call.</text><text x="0" y="217" class="hw-step hw-l0_0">you → coordinator: /averforge a booking tool…</text><text x="0" y="242" class="hw-step hw-l0_1">Gate: HOOK ON</text></g></g><g class="hw-scene hw-s1"><line x1="400" y1="119" x2="400" y2="216" pathLength="1" class="hw-spoke"/><g transform="translate(400 75)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-on"/><text y="-7" class="hw-prefix hw-ink">averforge-</text><text y="16" class="hw-name hw-ink">plan</text></g><rect x="338" y="258" width="124" height="124" rx="22" class="hw-core-on"/><g transform="translate(400 119)"><g class="hw-token hw-h1_0"><rect x="-46.300000000000004" y="-13" width="92.60000000000001" height="26" rx="3"/><text y="5">request</text></g></g><g transform="translate(400 216)"><g class="hw-token hw-h1_1"><rect x="-41.400000000000006" y="-13" width="82.80000000000001" height="26" rx="3"/><text y="5">PRD.md</text></g></g><g transform="translate(400 216)"><g class="hw-token hw-h1_2"><rect x="-65.9" y="-13" width="131.8" height="26" rx="3"/><text y="5">AC-1 … AC-9</text></g></g><g transform="translate(824 84)"><text x="0" y="0" class="hw-over">SCENE 2 OF 11 · PRODUCT-ANALYST</text><text x="0" y="44" class="hw-title">Requirements first</text><text x="0" y="86" class="hw-caption">The coordinator briefs averforge-plan.</text><text x="0" y="115" class="hw-caption">The product analyst returns a PRD with</text><text x="0" y="144" class="hw-caption">acceptance-criteria IDs and measurable</text><text x="0" y="173" class="hw-caption">NFRs, and flags health data.</text><text x="0" y="217" class="hw-step hw-l1_0">coordinator → plan: request</text><text x="0" y="242" class="hw-step hw-l1_1">plan → coordinator: PRD.md</text><text x="0" y="267" class="hw-step hw-l1_2">plan → coordinator: AC-1 … AC-9</text></g></g><g class="hw-scene hw-s2"><line x1="546.8" y1="154.9" x2="469.1" y2="242.3" pathLength="1" class="hw-spoke"/><g transform="translate(576 122)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-on"/><text y="-7" class="hw-prefix hw-ink">averforge-</text><text y="16" class="hw-name hw-ink">design</text></g><rect x="338" y="258" width="124" height="124" rx="22" class="hw-core-on"/><g transform="translate(546.8 154.9)"><g class="hw-token hw-h2_0"><rect x="-41.400000000000006" y="-13" width="82.80000000000001" height="26" rx="3"/><text y="5">PRD.md</text></g></g><g transform="translate(469.1 242.3)"><g class="hw-token hw-h2_1"><rect x="-90.4" y="-13" width="180.8" height="26" rx="3"/><text y="5">ADR-001 monolith</text></g></g><g transform="translate(469.1 242.3)"><g class="hw-token hw-h2_2"><rect x="-85.5" y="-13" width="171" height="26" rx="3"/><text y="5">ADR-003 tenancy</text></g></g><g transform="translate(824 84)"><text x="0" y="0" class="hw-over">SCENE 3 OF 11 · ARCHITECT</text><text x="0" y="44" class="hw-title">Decide before building</text><text x="0" y="86" class="hw-caption">The PRD goes to averforge-design. The</text><text x="0" y="115" class="hw-caption">architect records the hard-to-reverse</text><text x="0" y="144" class="hw-caption">choices as ADRs: a modular monolith,</text><text x="0" y="173" class="hw-caption">Postgres, one schema with tenant_id.</text><text x="0" y="217" class="hw-step hw-l2_0">coordinator → design: PRD.md</text><text x="0" y="242" class="hw-step hw-l2_1">design → coordinator: ADR-001 monolith</text><text x="0" y="267" class="hw-step hw-l2_2">design → coordinator: ADR-003 tenancy</text></g></g><g class="hw-scene hw-s3"><line x1="114" y1="320" x2="296" y2="320" pathLength="1" class="hw-spoke"/><g transform="translate(14 302)"><rect width="96" height="36" rx="18" class="hw-on"/><text x="48" y="24" class="hw-you hw-ink">You</text></g><rect x="338" y="258" width="124" height="124" rx="22" class="hw-core-on"/><g transform="translate(114 320)"><g class="hw-token hw-h3_0"><rect x="-46.300000000000004" y="-13" width="92.60000000000001" height="26" rx="3"/><text y="5">plan v1</text></g></g><g transform="translate(296 320)"><g class="hw-token hw-h3_1"><rect x="-61" y="-13" width="122" height="26" rx="3"/><text y="5">approve v1</text></g></g><g transform="translate(400 180)"><g class="hw-stamp hw-ok hw-g3_2"><rect x="-80" y="-18" width="160" height="36" rx="3"/><text y="6">APPROVED v1</text></g></g><g transform="translate(824 84)"><text x="0" y="0" class="hw-over">SCENE 4 OF 11 · YOU + COORDINATOR</text><text x="0" y="44" class="hw-title">You approve v1</text><text x="0" y="86" class="hw-caption">The coordinator writes a plan with</text><text x="0" y="115" class="hw-caption">tasks, review tiers and checks, shows</text><text x="0" y="144" class="hw-caption">it to you and stops. Nothing is built</text><text x="0" y="173" class="hw-caption">until you approve this exact version.</text><text x="0" y="217" class="hw-step hw-l3_0">coordinator → you: plan v1</text><text x="0" y="242" class="hw-step hw-l3_1">you → coordinator: approve v1</text><text x="0" y="267" class="hw-step hw-l3_2">Gate: APPROVED v1</text></g></g><g class="hw-scene hw-s4"><line x1="253.2" y1="485.1" x2="330.9" y2="397.7" pathLength="1" class="hw-spoke"/><line x1="642.5" y1="384.7" x2="500.5" y2="346.8" pathLength="1" class="hw-spoke"/><g transform="translate(685 396)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-on"/><text y="-7" class="hw-prefix hw-ink">averforge-</text><text y="16" class="hw-name hw-ink">backend</text></g><g transform="translate(224 518)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-on"/><text y="-7" class="hw-prefix hw-ink">averforge-</text><text y="16" class="hw-name hw-ink">testing</text></g><rect x="338" y="258" width="124" height="124" rx="22" class="hw-core-on"/><g transform="translate(253.2 485.1)"><g class="hw-token hw-h4_0"><rect x="-46.300000000000004" y="-13" width="92.60000000000001" height="26" rx="3"/><text y="5">task T1</text></g></g><g transform="translate(330.9 397.7)"><g class="hw-token hw-h4_1"><rect x="-80.60000000000001" y="-13" width="161.20000000000002" height="26" rx="3"/><text y="5">isolation test</text></g></g><g transform="translate(400 180)"><g class="hw-stamp hw-ask hw-g4_2"><rect x="-32" y="-18" width="64" height="36" rx="3"/><text y="6">RED</text></g></g><g transform="translate(642.5 384.7)"><g class="hw-token hw-h4_3"><rect x="-70.80000000000001" y="-13" width="141.60000000000002" height="26" rx="3"/><text y="5">make it pass</text></g></g><g transform="translate(500.5 346.8)"><g class="hw-token hw-h4_4"><rect x="-80.60000000000001" y="-13" width="161.20000000000002" height="26" rx="3"/><text y="5">POST /bookings</text></g></g><g transform="translate(400 180)"><g class="hw-stamp hw-ok hw-g4_5"><rect x="-44" y="-18" width="88" height="36" rx="3"/><text y="6">GREEN</text></g></g><g transform="translate(824 84)"><text x="0" y="0" class="hw-over">SCENE 5 OF 11 · TESTING + BACKEND-ENGINEER</text><text x="0" y="44" class="hw-title">Test first, then code</text><text x="0" y="86" class="hw-caption">A tenant-isolation test is written</text><text x="0" y="115" class="hw-caption">first and fails. Then the backend</text><text x="0" y="144" class="hw-caption">engineer adds the bookings API and a</text><text x="0" y="173" class="hw-caption">migration until it passes.</text><text x="0" y="217" class="hw-step hw-l4_0">coordinator → testing: task T1</text><text x="0" y="242" class="hw-step hw-l4_1">testing → coordinator: isolation test</text><text x="0" y="267" class="hw-step hw-l4_2">Gate: RED</text><text x="0" y="292" class="hw-step hw-l4_3">coordinator → backend: make it pass</text><text x="0" y="317" class="hw-step hw-l4_4">backend → coordinator: POST /bookings</text><text x="0" y="342" class="hw-step hw-l4_5">Gate: GREEN</text></g></g><g class="hw-scene hw-s5"><line x1="642.5" y1="255.3" x2="500.5" y2="293.2" pathLength="1" class="hw-spoke"/><line x1="114" y1="320" x2="296" y2="320" pathLength="1" class="hw-spoke"/><g transform="translate(685 244)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-on"/><text y="-7" class="hw-prefix hw-ink">averforge-</text><text y="16" class="hw-name hw-ink">frontend</text></g><g transform="translate(14 302)"><rect width="96" height="36" rx="18" class="hw-on"/><text x="48" y="24" class="hw-you hw-ink">You</text></g><rect x="338" y="258" width="124" height="124" rx="22" class="hw-core-on"/><g transform="translate(642.5 255.3)"><g class="hw-token hw-h5_0"><rect x="-46.300000000000004" y="-13" width="92.60000000000001" height="26" rx="3"/><text y="5">task T2</text></g></g><g transform="translate(500.5 293.2)"><g class="hw-token hw-h5_1"><rect x="-110" y="-13" width="220" height="26" rx="3"/><text y="5">npm install date-fns</text></g></g><circle cx="400" cy="320" r="98" class="hw-hook-ask"/><g transform="translate(400 180)"><g class="hw-stamp hw-ask hw-g5_2"><rect x="-32" y="-18" width="64" height="36" rx="3"/><text y="6">ASK</text></g></g><g transform="translate(296 320)"><g class="hw-token hw-h5_3"><rect x="-36.5" y="-13" width="73" height="26" rx="3"/><text y="5">allow</text></g></g><g transform="translate(500.5 293.2)"><g class="hw-token hw-h5_4"><rect x="-61" y="-13" width="122" height="26" rx="3"/><text y="5">booking UI</text></g></g><g transform="translate(824 84)"><text x="0" y="0" class="hw-over">SCENE 6 OF 11 · FRONTEND-ENGINEER</text><text x="0" y="44" class="hw-title">The booking screen</text><text x="0" y="86" class="hw-caption">The frontend engineer builds the</text><text x="0" y="115" class="hw-caption">screen from the design brief. An</text><text x="0" y="144" class="hw-caption">install the plan didn't list stops at</text><text x="0" y="173" class="hw-caption">the safety hook until you allow it.</text><text x="0" y="217" class="hw-step hw-l5_0">coordinator → frontend: task T2</text><text x="0" y="242" class="hw-step hw-l5_1">frontend → coordinator: npm install date-fns</text><text x="0" y="267" class="hw-step hw-l5_2">Gate: ASK</text><text x="0" y="292" class="hw-step hw-l5_3">you → coordinator: allow</text><text x="0" y="317" class="hw-step hw-l5_4">frontend → coordinator: booking UI</text></g></g><g class="hw-scene hw-s6"><line x1="546.8" y1="485.1" x2="469.1" y2="397.7" pathLength="1" class="hw-spoke"/><line x1="400" y1="521" x2="400" y2="424" pathLength="1" class="hw-spoke"/><g transform="translate(576 518)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-on"/><text y="-7" class="hw-prefix hw-ink">averforge-</text><text y="16" class="hw-name hw-ink">security</text></g><g transform="translate(400 565)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-on"/><text y="-7" class="hw-prefix hw-ink">averforge-</text><text y="16" class="hw-name hw-ink">compliance</text></g><rect x="338" y="258" width="124" height="124" rx="22" class="hw-core-on"/><g transform="translate(546.8 485.1)"><g class="hw-token hw-h6_0"><rect x="-31.6" y="-13" width="63.2" height="26" rx="3"/><text y="5">diff</text></g></g><g transform="translate(469.1 397.7)"><g class="hw-token hw-h6_1"><rect x="-70.80000000000001" y="-13" width="141.60000000000002" height="26" rx="3"/><text y="5">threat model</text></g></g><g transform="translate(400 521)"><g class="hw-token hw-h6_2"><rect x="-51.2" y="-13" width="102.4" height="26" rx="3"/><text y="5">data map</text></g></g><g transform="translate(400 424)"><g class="hw-token hw-h6_3"><rect x="-61" y="-13" width="122" height="26" rx="3"/><text y="5">RoPA + DPA</text></g></g><g transform="translate(824 84)"><text x="0" y="0" class="hw-over">SCENE 7 OF 11 · SECURITY + PRIVACY</text><text x="0" y="44" class="hw-title">Security and privacy</text><text x="0" y="86" class="hw-caption">averforge-security checks sessions,</text><text x="0" y="115" class="hw-caption">roles and secrets against a threat</text><text x="0" y="144" class="hw-caption">model. Patients' data is stored, so</text><text x="0" y="173" class="hw-caption">averforge-compliance records the</text><text x="0" y="202" class="hw-caption">processing.</text><text x="0" y="246" class="hw-step hw-l6_0">coordinator → security: diff</text><text x="0" y="271" class="hw-step hw-l6_1">security → coordinator: threat model</text><text x="0" y="296" class="hw-step hw-l6_2">coordinator → compliance: data map</text><text x="0" y="321" class="hw-step hw-l6_3">compliance → coordinator: RoPA + DPA</text></g></g><g class="hw-scene hw-s7"><line x1="253.2" y1="154.9" x2="330.9" y2="242.3" pathLength="1" class="hw-spoke"/><line x1="642.5" y1="384.7" x2="500.5" y2="346.8" pathLength="1" class="hw-spoke"/><g transform="translate(685 396)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-on"/><text y="-7" class="hw-prefix hw-ink">averforge-</text><text y="16" class="hw-name hw-ink">backend</text></g><g transform="translate(224 122)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-on"/><text y="-7" class="hw-prefix hw-ink">averforge-</text><text y="16" class="hw-name hw-ink">review</text></g><rect x="338" y="258" width="124" height="124" rx="22" class="hw-core-on"/><g transform="translate(253.2 154.9)"><g class="hw-token hw-h7_0"><rect x="-85.5" y="-13" width="171" height="26" rx="3"/><text y="5">diff + evidence</text></g></g><g transform="translate(330.9 242.3)"><g class="hw-token hw-h7_1"><rect x="-114.9" y="-13" width="229.8" height="26" rx="3"/><text y="5">finding: tenant check</text></g></g><g transform="translate(400 180)"><g class="hw-stamp hw-ask hw-g7_2"><rect x="-80" y="-18" width="160" height="36" rx="3"/><text y="6">FIX ROUND 1</text></g></g><g transform="translate(642.5 384.7)"><g class="hw-token hw-h7_3"><rect x="-46.300000000000004" y="-13" width="92.60000000000001" height="26" rx="3"/><text y="5">finding</text></g></g><g transform="translate(500.5 346.8)"><g class="hw-token hw-h7_4"><rect x="-26.700000000000003" y="-13" width="53.400000000000006" height="26" rx="3"/><text y="5">fix</text></g></g><g transform="translate(400 180)"><g class="hw-stamp hw-ok hw-g7_5"><rect x="-38" y="-18" width="76" height="36" rx="3"/><text y="6">PASS</text></g></g><g transform="translate(824 84)"><text x="0" y="0" class="hw-over">SCENE 8 OF 11 · 3 BLIND REVIEWERS</text><text x="0" y="44" class="hw-title">Blind review</text><text x="0" y="86" class="hw-caption">Reviewers see the diff and the</text><text x="0" y="115" class="hw-caption">evidence, never the builder's</text><text x="0" y="144" class="hw-caption">reasoning. A missing tenant check goes</text><text x="0" y="173" class="hw-caption">back to the builder; after one fix</text><text x="0" y="202" class="hw-caption">round it passes.</text><text x="0" y="246" class="hw-step hw-l7_0">coordinator → review: diff + evidence</text><text x="0" y="271" class="hw-step hw-l7_1">review → coordinator: finding: tenant check</text><text x="0" y="296" class="hw-step hw-l7_2">Gate: FIX ROUND 1</text><text x="0" y="321" class="hw-step hw-l7_3">coordinator → backend: finding</text><text x="0" y="346" class="hw-step hw-l7_4">backend → coordinator: fix</text><text x="0" y="371" class="hw-step hw-l7_5">Gate: PASS</text></g></g><g class="hw-scene hw-s8"><line x1="253.2" y1="485.1" x2="330.9" y2="397.7" pathLength="1" class="hw-spoke"/><g transform="translate(224 518)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-on"/><text y="-7" class="hw-prefix hw-ink">averforge-</text><text y="16" class="hw-name hw-ink">testing</text></g><rect x="338" y="258" width="124" height="124" rx="22" class="hw-core-on"/><g transform="translate(253.2 485.1)"><g class="hw-token hw-h8_0"><rect x="-61" y="-13" width="122" height="26" rx="3"/><text y="5">run checks</text></g></g><g transform="translate(330.9 397.7)"><g class="hw-token hw-h8_1"><rect x="-80.60000000000001" y="-13" width="161.20000000000002" height="26" rx="3"/><text y="5">exit 0 · 48/48</text></g></g><g transform="translate(400 180)"><g class="hw-stamp hw-ok hw-g8_2"><rect x="-62" y="-18" width="124" height="36" rx="3"/><text y="6">VERIFIED</text></g></g><g transform="translate(824 84)"><text x="0" y="0" class="hw-over">SCENE 9 OF 11 · COORDINATOR</text><text x="0" y="44" class="hw-title">Proof, not &quot;done&quot;</text><text x="0" y="86" class="hw-caption">The coordinator runs the recorded</text><text x="0" y="115" class="hw-caption">checks itself and saves each command</text><text x="0" y="144" class="hw-caption">with its exit code. verify re-runs</text><text x="0" y="173" class="hw-caption">them, so a pass that isn't real fails.</text><text x="0" y="217" class="hw-step hw-l8_0">coordinator → testing: run checks</text><text x="0" y="242" class="hw-step hw-l8_1">testing → coordinator: exit 0 · 48/48</text><text x="0" y="267" class="hw-step hw-l8_2">Gate: VERIFIED</text></g></g><g class="hw-scene hw-s9"><line x1="157.5" y1="384.7" x2="299.5" y2="346.8" pathLength="1" class="hw-spoke"/><line x1="114" y1="320" x2="296" y2="320" pathLength="1" class="hw-spoke"/><g transform="translate(115 396)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-on"/><text y="-7" class="hw-prefix hw-ink">averforge-</text><text y="16" class="hw-name hw-ink">deploy</text></g><g transform="translate(14 302)"><rect width="96" height="36" rx="18" class="hw-on"/><text x="48" y="24" class="hw-you hw-ink">You</text></g><rect x="338" y="258" width="124" height="124" rx="22" class="hw-core-on"/><g transform="translate(157.5 384.7)"><g class="hw-token hw-h9_0"><rect x="-70.80000000000001" y="-13" width="141.60000000000002" height="26" rx="3"/><text y="5">release task</text></g></g><g transform="translate(299.5 346.8)"><g class="hw-token hw-h9_1"><rect x="-80.60000000000001" y="-13" width="161.20000000000002" height="26" rx="3"/><text y="5">CI + container</text></g></g><g transform="translate(114 320)"><g class="hw-token hw-h9_2"><rect x="-75.7" y="-13" width="151.4" height="26" rx="3"/><text y="5">ready to push</text></g></g><g transform="translate(296 320)"><g class="hw-token hw-h9_3"><rect x="-51.2" y="-13" width="102.4" height="26" rx="3"/><text y="5">git push</text></g></g><g transform="translate(400 180)"><g class="hw-stamp hw-ok hw-g9_4"><rect x="-98" y="-18" width="196" height="36" rx="3"/><text y="6">CI GATE PASSED</text></g></g><g transform="translate(824 84)"><text x="0" y="0" class="hw-over">SCENE 10 OF 11 · DEVOPS-ENGINEER + YOU</text><text x="0" y="44" class="hw-title">You ship it</text><text x="0" y="86" class="hw-caption">averforge-deploy sets up the pipeline,</text><text x="0" y="115" class="hw-caption">container and blue/green rollout.</text><text x="0" y="144" class="hw-caption">Agents never push: you do, and the CI</text><text x="0" y="173" class="hw-caption">evidence gate checks the plan and</text><text x="0" y="202" class="hw-caption">evidence.</text><text x="0" y="246" class="hw-step hw-l9_0">coordinator → deploy: release task</text><text x="0" y="271" class="hw-step hw-l9_1">deploy → coordinator: CI + container</text><text x="0" y="296" class="hw-step hw-l9_2">coordinator → you: ready to push</text><text x="0" y="321" class="hw-step hw-l9_3">you → coordinator: git push</text><text x="0" y="346" class="hw-step hw-l9_4">Gate: CI GATE PASSED</text></g></g><g class="hw-scene hw-s10"><line x1="157.5" y1="255.3" x2="299.5" y2="293.2" pathLength="1" class="hw-spoke"/><g transform="translate(115 244)"><rect x="-80" y="-26" width="160" height="52" rx="8" class="hw-on"/><text y="-7" class="hw-prefix hw-ink">averforge-</text><text y="16" class="hw-name hw-ink">operate</text></g><rect x="338" y="258" width="124" height="124" rx="22" class="hw-core-on"/><g transform="translate(157.5 255.3)"><g class="hw-token hw-h10_0"><rect x="-46.300000000000004" y="-13" width="92.60000000000001" height="26" rx="3"/><text y="5">release</text></g></g><g transform="translate(299.5 293.2)"><g class="hw-token hw-h10_1"><rect x="-75.7" y="-13" width="151.4" height="26" rx="3"/><text y="5">latency alert</text></g></g><g transform="translate(299.5 293.2)"><g class="hw-token hw-h10_2"><rect x="-61" y="-13" width="122" height="26" rx="3"/><text y="5">postmortem</text></g></g><g transform="translate(400 180)"><g class="hw-stamp hw-info hw-g10_3"><rect x="-86" y="-18" width="172" height="36" rx="3"/><text y="6">NEXT REQUEST</text></g></g><g transform="translate(824 84)"><text x="0" y="0" class="hw-over">SCENE 11 OF 11 · SRE-ENGINEER</text><text x="0" y="44" class="hw-title">Run it, learn, repeat</text><text x="0" y="86" class="hw-caption">averforge-operate watches SLOs in</text><text x="0" y="115" class="hw-caption">production. A latency alert leads to a</text><text x="0" y="144" class="hw-caption">postmortem, and its fix comes back to</text><text x="0" y="173" class="hw-caption">the coordinator as the next request.</text><text x="0" y="217" class="hw-step hw-l10_0">coordinator → operate: release</text><text x="0" y="242" class="hw-step hw-l10_1">operate → coordinator: latency alert</text><text x="0" y="267" class="hw-step hw-l10_2">operate → coordinator: postmortem</text><text x="0" y="292" class="hw-step hw-l10_3">Gate: NEXT REQUEST</text></g></g>
+<g class="hw-overview" transform="translate(824 84)"><text x="0" y="44" class="hw-title">Plan, build, prove, ship</text><text x="0" y="86" class="hw-caption">The coordinator briefs each skill and</text><text x="0" y="115" class="hw-caption">collects its output: plan, design,</text><text x="0" y="144" class="hw-caption">your approval, test-first build,</text><text x="0" y="173" class="hw-caption">security and privacy, blind review,</text><text x="0" y="202" class="hw-caption">verified evidence, your push,</text><text x="0" y="231" class="hw-caption">operations.</text></g>
+</g>
+<rect x="824" y="690" width="420" height="4" class="hw-track"/>
+<rect x="824" y="690" width="420" height="4" class="hw-bar"/>
+</svg>

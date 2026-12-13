@@ -1,10 +1,13 @@
 ---
 name: averforge-operate
-description: SRE, observability, reliability, and production operations rules covering SLIs/SLOs and burn-rate alerts, structured logs, metrics, and traces, database backups and disaster recovery (RPO/RTO), peak-load testing, launch readiness reviews, runbooks, and incident response. Use when defining SLOs or alerts, adding telemetry, planning backups or DR drills, running a pre-launch readiness check, or handling production incidents.
+description: SRE, observability, reliability, and production operations rules covering SLIs/SLOs and burn-rate alerts, structured logs, metrics, and traces, database backups and disaster recovery (RPO/RTO), peak-load testing, launch readiness reviews, runbooks, and incident response. Use when defining SLOs or alerts, adding telemetry, planning backups or DR drills, running a pre-launch readiness check, or handling production incidents. Not for building CI/CD pipelines or deployment config (averforge-deploy).
 license: MIT
 compatibility: Any agent that reads SKILL.md (agentskills.io). Works installed on its own; no scripts, hooks or network.
 metadata:
   version: "2.1.0"
+  owner: "gujurialekha"
+  risk-tier: "medium"
+  review-by: "2027-06-30"
 ---
 
 # Operations

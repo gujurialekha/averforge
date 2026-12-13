@@ -39,9 +39,10 @@
     python averforge_check.py security-check [project] [--json]  # docs/security/: every surface x class has a verdict
                                                                   # and every finding is resolved; exit 1 while open
 
-Standard library only. Reads files under the project folder; writes nothing; makes no network calls.
-Two exceptions: `verify` runs the check commands recorded in .averforge/state.md, which run project code, and
-`event` appends one line to .averforge/events.jsonl.
+Standard library only. Reads files under the project folder and makes no network calls. Writes only inside the
+project's .averforge/ folder: `event` appends one line to .averforge/events.jsonl, and `memory save`, `used`,
+`forget`, `supersede`, `prune` and `import-lessons` rewrite .averforge/memory/. `verify` runs the check commands
+recorded in .averforge/state.md, which run project code. Every other command only reads.
 `kit.py guard` copies this file to <project>/.averforge-guard/ so a CI job can run it.
 
 File formats (versioned so the parsers never guess):
@@ -620,7 +621,7 @@ def evidence_problems(root):
         if tiers.get((s["plan"], s["task"])) == "enterprise" and s["security_review"] in (None, "n/a"):
             errors.append(f"{s['path'].relative_to(root).as_posix()}: task {s['task']} is Enterprise tier "
                           "but has no security-reviewer verdict")
-    errs, warns = evidence_secrets(root)
+    errs, warns = evidence_leaks(root)
     errors += errs
     warnings += warns
     evidenced = defaultdict(set)
@@ -634,7 +635,7 @@ def evidence_problems(root):
     return errors, warnings
 
 
-def evidence_secrets(root):
+def evidence_leaks(root):
     """(errors, warnings) for the committed evidence files: a secret is an error, a personal email a warning.
     Messages name the kind and the line, never the value. raw/ and browser/ are git-ignored and not read."""
     errors, warnings = [], []
@@ -1403,7 +1404,7 @@ INLINE = {
     "UI-08": re.compile(r"\b(?:margin|padding|gap)(?:-?[a-z]+)?\s*:\s*[\"'`]?\s*(?:[2-9]|\d{2,})(?:px)?\b"
                         r"|(?<![\w-])-?(?:[mp][trblxy]?|gap(?:-[xy])?)-\[\d", re.I),
     "UI-04": re.compile(r"\btransition-all\b|\btransition\s*:\s*[\"'`]?all\b", re.I),
-    "UI-10": re.compile("[\U0001F300-\U0001FAFF\U0001F000-\U0001F2FF☀-➿⭐⭕]"),
+    "UI-10": re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B50\u2B55]"),  # emoji and pictographs, one astral range
     "UI-11": re.compile(r"lorem ipsum|\b(?:john|jane) doe\b|\bitem [1-9]\b(?! of)|\bplaceholder text\b"
                         r"|\byour (?:company|name) here\b", re.I),
     "UI-12": re.compile(r"\bsupercharge|\bunlock the (?:full )?power|\bseamless(?:ly)?\b|\brevolutioni[sz]e"

@@ -31,6 +31,9 @@ permissions:
 jobs:
   evals:
     runs-on: ubuntu-latest
+    # ANTHROPIC_API_KEY lives in this environment; add required reviewers to it in the repository settings, so a
+    # run that hands the key to an agent with a shell needs a person's approval.
+    environment: evals
     timeout-minutes: 120
     steps:
       # Actions are pinned to full commit SHAs. Update them deliberately (Dependabot can propose updates).
@@ -46,7 +49,8 @@ jobs:
       - name: Sandbox for the agent's shell (bubblewrap needs user namespaces)
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q bubblewrap socat
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true  # the key is absent on some images
+          bwrap --ro-bind / / --dev /dev true  # fail here, not silently later, if the sandbox can't start
       - name: Install Claude Code
         env:
           CLAUDE_VERSION: ${{ inputs.claude_version }}

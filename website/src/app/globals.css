@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* No stock palette: only the Averforge colours below exist as utilities (design.md section 18). */
+@theme {
+  --color-*: initial;
+}
+
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--raised);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--raised);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-primary-hover: var(--accent-hover);
+  --color-primary-foreground: var(--accent-ink);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--surface);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--surface);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--rule);
+  --color-border-strong: var(--rule-strong);
+  --color-input: var(--rule-strong);
+  --color-ring: var(--focus);
+  --color-terminal: var(--terminal-paper);
+  --color-terminal-foreground: var(--terminal-ink);
+  --color-terminal-muted: var(--terminal-muted);
+  --color-terminal-rule: var(--terminal-rule);
+  --color-terminal-accent: var(--terminal-accent);
+  --color-terminal-focus: var(--terminal-focus);
+  --color-overlay: var(--overlay);
+
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+  --text-xs: var(--type-xs);
+  --text-xs--line-height: 1.33;
+  --text-sm: var(--type-sm);
+  --text-sm--line-height: 1.5;
+  --text-base: var(--type-base);
+  --text-base--line-height: var(--line-normal);
+  --text-lg: var(--type-lg);
+  --text-lg--line-height: var(--line-normal);
+  --text-xl: var(--type-xl);
+  --text-xl--line-height: var(--line-snug);
+  --text-2xl: var(--type-2xl);
+  --text-2xl--line-height: var(--line-snug);
+  --text-3xl: var(--type-3xl);
+  --text-3xl--line-height: var(--line-snug);
+  --text-4xl: var(--type-4xl);
+  --text-4xl--line-height: var(--line-tight);
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--line-tight);
+  --font-weight-display: var(--weight-display);
+
+  --radius-xs: var(--radius-hallmark);
+  --radius-sm: var(--radius-hallmark);
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-panel);
+  --ease-out: var(--ease);
+  --ease-in: var(--ease-exit);
+  --container-reading: var(--reading);
+  --container-page: var(--container);
+  --container-wide: var(--container-wide);
+}
+
+@layer base {
+  * {
+    border-color: var(--rule);
+  }
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  }
+  body {
+    min-height: 100dvh;
+    font-size: var(--type-base);
+    line-height: var(--line-normal);
+    font-variant-numeric: tabular-nums;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    line-height: var(--line-snug);
+    font-weight: var(--weight-semibold);
+  }
+  p, li {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  code, kbd, pre, samp {
+    font-family: var(--font-code);
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+  [data-terminal] :focus-visible {
+    outline-color: var(--terminal-focus);
+  }
+}
+
+@layer components {
+  /* Skip link: off-screen until focused, then pinned top-left above the header (design.md 12.8). */
+  .skip-link {
+    position: fixed;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: var(--z-toast);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-control);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: var(--weight-medium);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+  /* Display type: Archivo's width axis (112%) on the home hero and h1-h2 only. */
+  .type-display {
+    font-stretch: var(--font-display-stretch);
+    font-weight: var(--weight-display);
+    letter-spacing: var(--letter-display);
+    line-height: var(--line-tight);
+  }
+  .overline {
+    font-family: var(--font-code);
+    font-size: var(--type-xs);
+    letter-spacing: var(--letter-overline);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .link {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--duration-quick) var(--ease);
+  }
+  .link:hover {
+    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
+  }
+  .container-page {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .container-wide {
+    width: 100%;
+    max-width: var(--container-wide);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Rendered Markdown (skill instructions and reference documents). */
+  .prose { font-size: var(--type-base); }
+  /* Text keeps the reading measure; tables take the whole column, so their cells don't wrap to a word or two. */
+  .prose > :not(.table-scroll) { max-width: var(--reading); }
+  .prose > * + * { margin-block-start: var(--space-4); }
+  .prose h1 { font-size: var(--type-3xl); font-stretch: var(--font-display-stretch); font-weight: var(--weight-display); letter-spacing: var(--letter-display); margin-block-start: var(--space-12); }
+  .prose h2 { font-size: var(--type-2xl); margin-block-start: var(--space-12); padding-block-start: var(--space-6); border-top: 1px solid var(--rule); }
+  .prose h3 { font-size: var(--type-xl); margin-block-start: var(--space-8); }
+  .prose h4 { font-size: var(--type-lg); margin-block-start: var(--space-6); }
+  .prose > :first-child { margin-block-start: 0; padding-block-start: 0; border-top: 0; }
+  .prose a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .prose a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
+  .prose ul, .prose ol { padding-inline-start: var(--space-6); }
+  .prose ul { list-style: disc; }
+  .prose ol { list-style: decimal; }
+  .prose li + li { margin-block-start: var(--space-1); }
+  .prose li > ul, .prose li > ol { margin-block-start: var(--space-1); }
+  .prose strong { font-weight: var(--weight-semibold); }
+  .prose blockquote { border-inline-start: 2px solid var(--accent); padding-inline-start: var(--space-4); color: var(--muted); }
+  .prose :not(pre) > code { font-size: var(--type-inline); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-hallmark); padding: var(--space-inline-code); overflow-wrap: anywhere; }
+  .prose pre { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-panel); padding: var(--space-4); overflow-x: auto; font-size: var(--type-sm); line-height: var(--line-code); }
+  .prose hr { border: 0; border-top: 1px solid var(--rule); }
+  .prose .table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius-panel); }
+  .prose table { width: 100%; border-collapse: collapse; font-size: var(--type-sm); }
+  .prose th, .prose td { text-align: start; vertical-align: top; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); }
+  .prose th { background: var(--surface); font-weight: var(--weight-semibold); }
+  .prose tr:last-child td { border-bottom: 0; }
+  .prose td:first-child code, .prose td:first-child a { white-space: nowrap; }
+  .prose a.id { font-family: var(--font-code); font-size: var(--type-inline); white-space: nowrap; }
+  /* Below 48rem a table row becomes a card: each cell shows its column name (data-label, set in lib/docs.ts). */
+  @media (width < 48rem) {
+    .prose .table-scroll { border: 0; overflow: visible; }
+    .prose table, .prose tbody, .prose tr, .prose td { display: block; }
+    .prose thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .prose tr { border: 1px solid var(--rule); border-radius: var(--radius-panel); margin-block-end: var(--space-3); }
+    .prose td { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-3); }
+    .prose td:last-child { border-bottom: 0; }
+    .prose td::before { content: attr(data-label); font-weight: var(--weight-semibold); color: var(--muted); }
+  }
+}
+
+/* "How it works": the inline animated SVGs (scripts/how-it-works-svg.mjs) loop on their own; the Pause button sets
+   data-paused on the figure (WCAG 2.2.2). Under reduced motion the SVGs show a still overview themselves. */
+@layer components {
+  .hw-art svg { width: 100%; height: auto; display: block; }
+  .hw-art[data-paused] svg * { animation-play-state: paused !important; }
+}

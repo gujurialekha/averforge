@@ -1,51 +1,33 @@
 # Design brief
-Status: accepted (2026-12-06, by user)
-Product and audience: Official landing page for Averforge (`https://gujurialekha.github.io/averforge/`). Built for developers and tech leads who use AI coding agents daily, read code all day, and distrust marketing hype. Static marketing route (`FE-01`: `website/public/index.html` and `website/public/404.html`, zero framework or runtime server).
-Use: marketing
-Feel: precise, cinematic, candid        Not: hyped, generic, cluttered
-References:
-- Ghostty (`ghostty.org`), borrow terminal-native dark restraint, clean mono-plus-sans pairing, and immediate single-screen clarity with zero fluff.
-- Tailscale Docs (`tailscale.com/kb`), borrow multi-tool tabbed install panels with clear copy feedback and honest platform-support caveats.
-- Stripe Docs (`docs.stripe.com`), borrow crisp 1px hairline separation, ordered sequence rails, and comfortable editorial measure (~66ch) without decorative card grids.
-Directions considered: 1 Brief v1 (dual dark/light Ink & Paper, static hero, 4-section layout); 2 Brief v2 (dark-only Ink `#1C1A17` + `#141210` atmosphere, 16:9 self-hosted film stage, 10 distinct section layouts, selective ember glow on primary CTA and human gates). Chosen: 2, by user (2026-12-06).
-Theme: custom dark-only (`Ink & Ember`); changed: dropped `prefers-color-scheme: light` (`color-scheme: dark` only), added `#141210` atmosphere layer, raised display scale ceiling to `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)`, added 400ms reveal and 8s hero glow drift under `prefers-reduced-motion: no-preference`, and added selective ember glow on primary CTA and human-gate markers.
-Signature: The hammer-check mark and forge metaphor (`assets/logo.svg`: a check mark whose long stroke is a hammer handle) carried by the dark-only Ink (`#1C1A17`), atmosphere (`#141210`), and Paper (`#FAF7F2`) neutral palette with Ember (`#F28C28`) and Hot (`#FFC06B`), a radial ember glow and 39.8-degree rising sparks (`img/forge-texture.svg`) behind the hero, Paper (`#FAF7F2`) outlines on human-gate markers, a standalone one-line problem-statement band (`"AI agents say 'done'. Averforge makes them prove it."`), and `IBM Plex Mono` reserved strictly for real `/averforge` invocations, install commands, file paths, and the `averforge-evidence/1` block.
-Existing assets: `assets/brand/README.md` brand kit (`assets/logo.svg`, `assets/lockup-on-dark.svg`, `assets/favicon/*`, `assets/og-image.png`, `assets/icons/icons.svg` copied to `website/public/img/icons.svg`), `website/public/img/forge-texture.svg` (< 3 KB), `website/public/img/film-poster.svg` (16:9 SVG forge/hammer-check stage poster, < 8 KB, zero `<text>` elements), and self-hosted `website/public/video/averforge-promo-v1-1080p.mp4` (`preload="none"`).
-Type: family IBM Plex Sans (all UI, headings, body, eyebrows, step numbers, badges) + IBM Plex Mono (strictly real `/averforge` invocations, install commands, file paths, and `averforge-evidence/1` output only), scale ratio 1.25 (display `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)`, h2 `--text-2xl`), body `1rem` (`16px`, line-height `1.6`), weights 400/500/600 (Sans) and 400/500 (Mono), tabular figures (`font-variant-numeric: tabular-nums`), self-hosted `.woff2` under SIL OFL 1.1.
-Colour: dark-only (`color-scheme: dark`, no `prefers-color-scheme: light`); bg `#1C1A17` (Ink base), atmosphere `#141210`, surface `#23201C`, surface-raised `#2A2723` (Ink 2), hairline border `#3B3731` (strong `#524C44`), text `#FAF7F2` (Paper, 16.3:1 on Ink), text-muted `#B9B1A8` (Ash, 8.2:1 on Ink), accent `#F28C28` (Ember, 7.1:1 on Ink; primary CTA fill with `#1C1A17` Ink text, active indicator, focus), accent-hover / sparks `#FFC06B` (Hot, 10.8:1 on Ink), semantic verified `#34D399`, semantic docs-only `#FFC06B`, human-gate markers `#FAF7F2` (Paper) outline; dark mode: yes (dark-only).
-Space: base 4 px (`0.25rem` increments, tokens only — no raw pixel/rem off-scale literals), density comfortable, content max width `70rem` (`1120px`), prose max width `66ch`.
-Shape and depth: radius `4px` (buttons, tabs, badges) and `6px` (code, terminal, evidence, and film stage frames); separation by `1px solid` hairline borders (`#3B3731`) and subtle section gradients; one radial ember glow + `forge-texture.svg` behind the hero; soft ember glow allowed only on the primary CTA and human-gate markers; zero other elevation shadows (`box-shadow` forbidden elsewhere).
-Icons: `assets/icons/icons.svg` sprite copied to `website/public/img/icons.svg` (Lucide ISC + Octicons MIT), referenced as `<use href="./img/icons.svg#af-..."/>` with `aria-hidden="true"` and CSS `currentColor`; zero emoji icons.
-Motion: `150ms cubic-bezier(0.2, 0, 0, 1)` on state transitions (links, buttons, tabs), `400ms` reveal-on-scroll via `IntersectionObserver` (only when JS is on; content stays visible without JS), and one `8s` slow hero glow drift; all motion and `scroll-behavior: smooth` run strictly under `@media (prefers-reduced-motion: no-preference)` and collapse to `0ms` / disabled under `prefers-reduced-motion: reduce`; zero animation on decorative `forge-texture.svg`.
-Data display: structured install, mechanism-ledger, and evidence rows with left-aligned labels, monospace values, and tabular numerals (`font-variant-numeric: tabular-nums`).
-States:
-- Navigation: below `640px`, shows lockup, `Install` link, and `Menu` disclosure `<button aria-expanded aria-controls>` (closes on `Escape` and link choice, returning focus to button; without JS, links render wrapped).
-- Film (`#film`): `<figure class="film" data-film-src="..." data-film-captions="..." data-film-poster="./img/film-poster.svg">`; empty `data-film-src` shows `film-poster.svg` plus `"The film is in production."` (no dead button); populated `data-film-src` (`./video/averforge-promo-v1-1080p.mp4`) injects `<video controls playsinline preload="none" poster>` + optional `<track kind="captions">` + large play overlay calling `play()` (zero autoplay; audio only after click); without JS, static poster and fallback text remain visible.
-- Reveal: elements render visible (`opacity: 1`) by default when JS is disabled or `prefers-reduced-motion: reduce`; reveal transitions run only with JS enabled and `no-preference`.
-- Tabs (`#install`): single-row horizontal scroll on narrow screens with padded visible focus ring; last tab labelled `"Other"` (full heading inside panel); `aria-selected="true"` underlined with 2px bottom accent border; keyboard `ArrowLeft`/`ArrowRight`/`Home`/`End`; without JS, all 12 tool blocks render stacked with no dangling `role="tabpanel"`.
-- Copy buttons: idle (`Copy`), copied confirmation (`Copied` + live-region announcement for 2s), clipboard-unavailable fallback (select text and show visible `Ctrl+C / Cmd+C` prompt for both target-based and `data-copy-text` buttons).
-- Badges: `Verified` (`--status-verified`) vs `Built from docs` (`--status-docs`) with explicit host-report link; `Read-only` badge on reviewer agents.
-- Static / offline / error tolerance: marketing site has zero runtime API calls or third-party requests; self-hosted fonts and video (`preload="none"`) keep initial payload bounded and resilient.
-Voice: candid, technical, unvarnished — e.g. `"AI agents say 'done'. Averforge makes them prove it."`
-Browser support: Baseline Widely Available; progressive enhancement works with JavaScript disabled; tested in Chromium via Playwright at 320, 768, and 1280 px, dark-only, plus no-JS fallback.
-Tokens file: public/styles.css
+Status: accepted v4 (2026-12-13, by user). Supersedes v3 (the dark-only cinematic landing page), which was removed with the old site.
+Product and audience: Averforge website (`https://gujurialekha.github.io/averforge/`): the 11 skills, the 241-item Blueprint and the docs, for engineers, engineering managers, technical founders and AI engineers who use Claude Code, Codex or any SKILL.md agent. Next.js App Router static export (`output: "export"`, `basePath: "/averforge"`), built to `website/out/`; every page is generated from `skills/`, `averforge-blueprint.md`, `scripts/agents.json` and `CHANGELOG.md` at build time (`scripts/content.py`). No runtime server, no runtime API calls, no third-party requests.
+Use: now and then (lookup) + marketing; docs read at length
+Feel: exact, calm, workmanlike        Not: loud, playful, generic
+References: CodeRabbit, borrow semantic token layering and docs "Copy page"; ponytail.dev, borrow the numbered section rail and logic-as-rows; gstack README, borrow evidence shown with its gaps. Full design system: ../../../design.md.
+Directions considered: 1 Hallmark (custom from Workbench) + hallmark stamps; 2 Workbench as-is + mono display; 3 Editorial ledger + serif display   Chosen: 1, by user (2026-12-13)
+Theme: custom (from workbench); changed: light base added, display Archivo at 112% width instead of JetBrains Mono, accent brand orange instead of amber, neutrals warmed to the logo's black, comfortable density for prose
+Signature: hallmark stamps (mono uppercase IDs in 1 px boxes, 2 px radius) on every ID, phase, tier and trust fact, because Averforge is an ID-addressed standard and every mark is data. The install terminal ("forge block") stays dark in both themes.
+Existing assets: assets/logo.svg (#1C1A17, #F28C28, #FFC06B), copied to public/img by `kit.py build`; openai.yaml brand_color #F28C28
+Type: family Archivo (display 112% width, body 100%) + JetBrains Mono (IDs, code); both SIL OFL 1.1, self-hosted from @fontsource-variable (licences in public/fonts/); scale ratio 1.25; body 16 px; weights 400/500/600/750; tabular figures
+Colour: neutral ramp warm (paper #FAF7F1 / #14120F); accent #A34A06 light, #F28C28 dark (primary action, links, focus light); focus #FFC06B dark; semantic success/warning/danger/info; dark mode yes (System / Light / Dark, no flash: inline script hashed into the CSP)
+Space: base 4 px, density comfortable (prose) / compact (index rows 44 px), content max width 75rem (directory and docs 90rem), reading 42rem
+Shape and depth: radius 2 (hallmarks) / 6 (controls) / 10 (panels); separation by rules (borders); elevation levels 3 (flat, overlay, dialog)
+Icons: Lucide (lucide-react, ISC), 1.5 px stroke, 16/20 px; GitHub mark from Octicons (MIT)
+Motion: 120 ms hover, 200 ms overlays, ease cubic-bezier(0.2,0,0,1); colour and border transitions only; none under reduced motion. Exception: the "How it works" animated SVG (spokes draw, artifacts travel, stamps press) loops with a Pause button and shows a still overview under reduced motion
+Data display: rows 44 px, numbers right-aligned tabular, dates ISO (2027-06-30), IDs mono
+States: empty and no-results say what to do next and name the filter to drop; the search index loads on first open with static skeleton rows; copy confirms in place, and says how to copy by hand when the clipboard is blocked
+Voice: plain, specific, sourced, for example "241 items, each with an ID, a phase and the sources behind it."
+Components: shadcn/ui (Radix primitives, MIT) chosen by the user for dialog, sheet, tabs, dropdown menu, checkbox and command (cmdk); restyled to these tokens in src/components/ui, default theme removed. Toasts are not used. Home JavaScript budget 240 kB gzip (React and Next are about 160 kB of it; the search dialog loads on first open).
+Tokens file: src/styles/tokens.css
 
 ## Screens
 | Screen | Job | Layout | States |
 |---|---|---|---|
-| Landing (`/` — `index.html`) | Explain Averforge, demonstrate proof-first workflow, and drive `@v2.1.0` install | 10-section dark-only editorial sequence (see Section layouts below) | Default, JS-enhanced (film video, tabs, copy, mobile menu, reveal), no-JS fallback, empty film-src, reduced-motion |
-| Not found (`404.html`) | Recover broken links with brand lockup and navigation back to `/` | Single centered dark-only Ink frame matching header lockup and footer links | Default, no-JS |
-
-## Section layouts (10 distinct sections on `/`)
-| # | Section | Layout | Lead, separation, action, imagery |
-|---|---|---|---|
-| 1 | Hero | Split (copy + forge console) + statement band | Left: eyebrow, display H1 (`"Idea to production. Proven."`), lead, CTAs (`#approach` primary with ember glow, `#film` secondary, GitHub). Right: forge console frame over radial ember glow + `forge-texture.svg`. Followed by `"AI agents say 'done'. Averforge makes them prove it."` band. |
-| 2 | Film (`#film`) | Full-bleed 16:9 stage | Title `"Proof Before the Storm"`, 1-line description, 16:9 stage (`film-poster.svg` + `averforge-promo-v1-1080p.mp4` with `preload="none"` or empty-src production status). |
-| 3 | Problem | 3×2 `"gap → answer"` rows | `"Generating code isn't engineering software."` Hairline-separated rows pairing each engineering gap with its Averforge mechanism; zero statistics. |
-| 4 | Approach (`#approach`) | Horizontal-to-vertical rail diagram | `Idea → Plan → You approve vN → Build → Review → Prove → You commit and push → CI`; horizontal rail on desktop, vertical rail on mobile; Paper (`#FAF7F2`) outline + ember glow on the two human gates. |
-| 5 | Skills (`#skills`) | Grouped matrix | All 11 skills across 7 domain groups (`averforge`; `plan`, `design`; `frontend`, `backend`; `security`, `compliance`; `testing`; `deploy`, `operate`; `review`) linking to `skills/<name>`. |
-| 6 | Agents (`#agents`) | Two zones with glass divider | Left/top zone: 7 builders (`product-analyst`, `architect`, `backend-`, `frontend-`, `qa-`, `devops-`, `sre-engineer`). Glass hairline divider. Right/bottom zone: 3 **Read-only** reviewers (`code-`, `security-`, `design-reviewer`). |
-| 7 | Trust (`#trust`) | Mechanism ledger + evidence frame | Mechanism ledger, `averforge-evidence/1` code frame (`Red:`/`Green:` lines), and `"What it can't guarantee"` caveat box. |
-| 8 | Install (`#install`) | Tabs (with 3-step quick start + FAQ) | 3-step quick start, status banner, 12-tool keyboard-accessible tabs, guard callout, and preserved FAQ disclosure list. |
-| 9 | Final CTA | Centered closing band | `"Stop stitching together prompts. Start engineering with Averforge."` with Install (`#install`), GitHub, and Documentation actions. |
-| 10 | Footer | Hairline-separated multi-link footer | GitHub, Documentation (README), Blueprint, Changelog, Release notes, Security policy, MIT licence, NOTICE, Report a host, and author. |
+| Home (`/`) | Persuade | L1; lead: claim + install; grid: asymmetric 7/5 then rail + content; separation: rules; action: top + end; imagery: type only + the forge block | default |
+| Directory (`/skills/`, `/blueprint/`) | Find | L6 + filters; lead: search + results; grid: sidebar 256 + results; separation: rules; action: inline; imagery: type only | default, items, no results |
+| Skill detail (`/skills/<slug>/`) | Learn (reference) | D2; lead: name + install; grid: reading + facts aside; separation: rules; action: top; imagery: type only | default |
+| Blueprint item (`/blueprint/<ID>/`) | Learn (reference) | D2; lead: ID + statement; grid: reading column; separation: rules; action: none (links); imagery: type only | default |
+| Docs page (`/docs/...`) | Learn | D1; lead: task + first command; grid: 256 / reading / 224; separation: rules; action: copyable code; imagery: type only | default, install |
+| How it works (home §01, `/docs/how-it-works/`) | Learn | Animated SVG (wide; tall on phones); lead: coordinator with the ten skills around it; motion: loops, pausable; action: pause, transcript; imagery: the SVG | playing, paused, reduced motion |
+| Collections (`/collections/`) | Find | L5-lite; lead: collections; grid: cards; separation: cards; action: inline; imagery: type only | default |
+| 404 | Recover | L8; lead: message + search; action: inline | default |

@@ -56,7 +56,8 @@ DISCIPLINE_START = ("<!-- code-discipline: copied from skills/averforge/referenc
 DISCIPLINE_END = "<!-- /code-discipline -->"
 BUILDERS = {"backend-engineer", "frontend-engineer", "qa-engineer", "devops-engineer", "sre-engineer"}
 CODEX_EFFORT = {"opus": "high", "sonnet": "medium", "haiku": "low"}   # role model tier -> Codex reasoning effort
-# Claude Code tool -> Antigravity tool, from Antigravity's docs (2026-12-03). Glob and Grep have no documented name.
+# Claude Code tool -> Antigravity tool, from Antigravity's docs (2026-12-03, rechecked 2026-12-12). Glob and Grep have
+# no documented name, and the subagent docs warn an unmapped name can hang the subagent, so they are left out.
 ANTIGRAVITY_TOOLS = {"Read": "read_file", "Write": "write_file", "Edit": "edit_file", "Bash": "run_command",
                      "WebSearch": "search_web"}
 # Claude Code tool -> each tool's subagent tool name, from their custom-agent docs (2026-12-05). A tool with no
@@ -65,6 +66,8 @@ COPILOT_TOOLS = {"Read": "read", "Write": "edit", "Edit": "edit", "Glob": "searc
                  "WebSearch": "web"}
 GEMINI_TOOLS = {"Read": "read_file", "Write": "write_file", "Edit": "replace", "Glob": "glob", "Grep": "grep_search",
                 "Bash": "run_shell_command", "WebSearch": "google_web_search"}
+# Devin: on a subagent `allowed-tools` restricts the tool set (docs.devin.ai/cli/subagents, 2026-12-12); on a skill
+# it only pre-approves, so it is never written into a SKILL.md for Devin.
 DEVIN_TOOLS = {"Read": "read", "Write": "write", "Edit": "edit", "Glob": "glob", "Grep": "grep", "Bash": "exec",
                "WebSearch": "webfetch"}
 KIRO_TOOLS = {"Read": "read", "Glob": "read", "Grep": "read", "Write": "write", "Edit": "write", "Bash": "shell",
@@ -72,6 +75,7 @@ KIRO_TOOLS = {"Read": "read", "Glob": "read", "Grep": "read", "Write": "write", 
 KIRO_SKILLS = ["skill://.kiro/skills/**/SKILL.md", "skill://.agents/skills/**/SKILL.md"]
 KILO_ACTIONS = {"edit": {"Write", "Edit"}, "bash": {"Bash"}, "webfetch": {"WebSearch"}}   # Kilo permission -> tools
 EVALS = ROOT / "evals"
+ACTIVATION = EVALS / "activation.json"
 FIXTURE = EVALS / "_fixtures" / "shopkit" / "generate.py"
 GUARDRAILS = ROOT / "guardrails"   # CI templates; each tool's project files are in adapters/<tool>/
 GUARD_SCRIPT = ".averforge-guard/risk_gate.py"
@@ -128,6 +132,7 @@ SKILL_FIELDS = {"name", "description", "license", "compatibility", "metadata", "
 SHARED = {
     "averforge": ["averforge-review/references/definition-of-done.md", "averforge-review/references/launch-checklist.md",
                   "averforge-security/references/api-security.md", "averforge-security/references/web-top10.md"],
+    "averforge-backend": ["averforge-security/references/api-security.md"],
     "averforge-design": ["averforge/references/decisions.md", "averforge/references/writing.md"],
     "averforge-plan": ["averforge/references/writing.md"],
     "averforge-review": ["averforge-security/references/api-security.md", "averforge-backend/references/http-semantics.md",
@@ -150,21 +155,29 @@ GUARD_TARGETS = ["claude", "codex", "copilot", "cursor", "antigravity", "gemini"
 # Agents with no pre-tool hook the gate can use: their files hold agents and AGENTS.md rules, advisory, not enforced.
 ADVISORY_TARGETS = ["kilo", "advisory"]
 # OpenCode V2 permission action -> the Claude Code tools that grant it (opencode.ai/docs/tools, read 2026-12-03).
-OPENCODE_ACTIONS = {"edit": {"Write", "Edit"}, "shell": {"Bash"}, "webfetch": {"WebFetch"}, "websearch": {"WebSearch"}}
+OPENCODE_ACTIONS = {"edit": {"Write", "Edit"}, "shell": {"Bash"}, "webfetch": {"WebFetch"}, "websearch": {"WebSearch"},
+                    "subagent": {"Agent", "Task"}}  # no role delegates (check fails one that could)
 CI_TARGETS = ["ci-github", "ci-gitlab", "ci-github-enterprise", "ci-gitlab-enterprise"]   # evidence gate in CI
 # Enterprise CI templates: the base template with its verify job switched on, generated so the two can't drift.
 CI_ENTERPRISE = {"ci-github": (".github/workflows/averforge.yml", "  # Optional: re-run", "  # verify:"),
                  "ci-gitlab": (".gitlab-ci.averforge.yml", "# Optional: re-run", "# averforge-verify:")}
 # Every hook config the kit ships, with a stable ID and a fingerprint, so a changed matcher or command can't
 # slip through unreviewed. Payload fixtures per hook target live in tests/fixtures/payloads/<target>/.
-# The supported coding agents, one entry each: the README install table is generated from it, and check compares the
-# website and GUARD_TARGETS with it.
+# The supported coding agents, one entry each: the README install table is generated from it, the website renders its
+# install panels from it (website/scripts/content.py), and check compares GUARD_TARGETS with it.
 AGENT_MATRIX = ROOT / "scripts" / "agents.json"
 AGENT_KEYS = {"id", "name", "status", "site", "install", "skills", "logo", "hook", "guard", "detect"}
-AGENT_STATUS = {"verified", "docs", "unverified"}
+AGENT_STATUS_TEXT = {"verified": "Yes, live", "docs": "No, built from its docs",
+                     "unverified": "No, paths unconfirmed"}
+AGENT_STATUS = set(AGENT_STATUS_TEXT)
 README_TABLE = ("<!-- agents:start (generated by scripts/kit.py build from scripts/agents.json; edit it there) -->",
                 "<!-- agents:end -->")
-SITE = ROOT / "website" / "public" / "index.html"
+README_SKILLS = ("<!-- skills:start (generated by scripts/kit.py build from each SKILL.md description; edit it there) -->",
+                 "<!-- skills:end -->")
+# Lifecycle order, as the coordinator runs them: the README skills table and the website list skills in this order.
+SKILL_ORDER = ["averforge", "averforge-plan", "averforge-design", "averforge-frontend", "averforge-backend",
+               "averforge-security", "averforge-compliance", "averforge-testing", "averforge-deploy",
+               "averforge-operate", "averforge-review"]
 HOOK_IDS = HOOKS / "hook-ids.json"
 PAYLOADS = ROOT / "tests" / "fixtures" / "payloads"
 FORBIDDEN =["without asking", "no-verify", "commit automatically", "skip review",
@@ -235,8 +248,10 @@ def plugin_readme(name, about, repo):
             "Neither hook sends data anywhere or fetches anything. The hook can only ask or block; it never approves "
             f"a call on its own. Its limits are in [SECURITY.md]({repo}/blob/main/SECURITY.md).\n\n"
             "## Install\n\n"
-            "You don't install it directly: it comes with any single Averforge skill plugin, once, however many you "
-            "add. The full `averforge` plugin has its own copy of the hook, so don't add single skills next to it.\n")
+            "You don't need to install it directly: it comes with any single Averforge skill plugin, once, however "
+            "many you add. The full `averforge` plugin has its own copy of the hook, so don't add single skills or "
+            "this plugin next to it. To add only the hook, without any skills (Claude Code 2.1.275 or later):\n\n"
+            f"```\n/plugin install {GUARD_PLUGIN} --marketplace {repo.removeprefix('https://github.com/')}\n```\n")
     else:
         runs = ("- `scripts/averforge_check.py`: the Averforge checker (Python standard library only). The skill "
                 "runs its `ui-lint` and `tokens-check` commands, which read your project's files and send nothing.\n"
@@ -264,30 +279,47 @@ def agent_matrix():
 
 def agents_table(agents, tag):
     """The README install table, one row per agent."""
-    rows = ["| Tool | Install | Skills folder (project) | Logo shown | Safety hook included |", "|---|---|---|---|---|"]
+    rows = ["| Tool | Tested | Install | Skills folder (project) | Logo shown | Safety hook included |",
+            "|---|---|---|---|---|---|"]
     for a in agents:
         folders = ", ".join(f"`{s}`" for s in a["skills"]) + (" (unverified)" if a["status"] == "unverified" else "")
-        rows.append(f"| {a['name']} | {a['install'].replace('{tag}', tag)} | {folders} | {a['logo']} | {a['hook']} |")
+        rows.append(f"| {a['name']} | {AGENT_STATUS_TEXT[a['status']]} | {a['install'].replace('{tag}', tag)} "
+                    f"| {folders} | {a['logo']} | {a['hook']} |")
     return "\n".join(rows) + "\n"
 
 
-def with_agents_table(readme, agents, tag):
-    start, end = README_TABLE
+def with_block(readme, markers, body):
+    """README with the text between a pair of generated-block markers replaced by body (unchanged without them)."""
+    start, end = markers
     if start not in readme or end not in readme:
         return readme
     head, rest = readme.split(start, 1)
-    return f"{head}{start}\n{agents_table(agents, tag)}{end}{rest.split(end, 1)[1]}"
+    return f"{head}{start}\n{body}{end}{rest.split(end, 1)[1]}"
 
 
-def plain(html):
-    """Text of an HTML or Markdown snippet, for comparing facts: no tags, backticks, case or end punctuation."""
-    text = re.sub(r"<[^>]+>|`", "", html).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
-    return re.sub(r"\s+", " ", text).strip().rstrip(".").lower()
+def with_agents_table(readme, agents, tag):
+    return with_block(readme, README_TABLE, agents_table(agents, tag))
 
 
-def agent_problems(agents, site, guard_targets):
-    """agents.json is well formed, every agent has a website panel naming it, single-agent panels state the same
-    safety-hook fact, and every guard target belongs to an agent."""
+def skills_table():
+    """The README skills table: what each skill is for, from its SKILL.md description (the "Use when" clause; the
+    coordinator's opening sentence, since its clause is about invoking it by name)."""
+    rows = ["| Skill | What it's for |", "|---|---|"]
+    for name in SKILL_ORDER:
+        about = frontmatter(SKILLS / name / "SKILL.md")[0]["description"]
+        when = re.search(r"Use (?:it )?when (.*?)(?:\.\s|\.$)", about)
+        if name == SKILL_ORDER[0] or not when:
+            text = about.split(". ")[0] + "."
+        else:  # "Designing or reviewing ..." reads on its own; "a feature collects ..." needs its "When"
+            clause = when.group(1)
+            text = (clause[0].upper() + clause[1:] if clause.split()[0].endswith("ing") else "When " + clause) + "."
+        rows.append(f"| [`{name}`](skills/{name}/) | " + text.replace("|", "\\|") + " |")
+    return "\n".join(rows) + "\n"
+
+
+def agent_problems(agents, guard_targets):
+    """agents.json is well formed and every guard target belongs to an agent. The website builds its install panels
+    from this file, so it can't disagree with it."""
     found, ids = [], set()
     for a in agents:
         who = a.get("id", "?")
@@ -309,23 +341,6 @@ def agent_problems(agents, site, guard_targets):
     for t in guard_targets:
         if t not in {a.get("guard") for a in agents}:
             found.append(f"scripts/agents.json: no agent uses the guard target '{t}'")
-    panels = dict(re.findall(r'(?s)<section class="install-panel" id="([\w-]+)"[^>]*>(.*?)</section>', site))
-    sharing = {}
-    for a in agents:
-        sharing.setdefault(a.get("site"), []).append(a)
-    for panel, members in sharing.items():
-        if panel not in panels:
-            found.append(f"website/public/index.html: no install panel #{panel} (scripts/agents.json: "
-                         f"{', '.join(a['id'] for a in members)})")
-            continue
-        text = plain(panels[panel])
-        for a in members:
-            if plain(a["name"]) not in text:
-                found.append(f"website/public/index.html: #{panel} doesn't name {a['name']}")
-        hook = re.search(r"(?s)Safety hook included:</dt>\s*<dd>(.*?)</dd>", panels[panel])
-        if len(members) == 1 and (not hook or plain(hook.group(1)) != plain(members[0]["hook"])):
-            found.append(f"website/public/index.html: #{panel} safety hook says "
-                         f"'{plain(hook.group(1)) if hook else ''}', scripts/agents.json says '{members[0]['hook']}'")
     return found
 
 
@@ -467,6 +482,26 @@ def expected_files():
               f"trigger as it is and give it no secrets.\n")
         out[GUARDRAILS / f"{tool}-enterprise" / rel] = head + on + re.sub(r"(?m)^(\s*)# ?", r"\1", tail, count=0)
 
+    # Skill activation cases from evals/activation.json: one case per prompt, one grader each, so a case's pass
+    # rate is its activation result (evals/bench.py --activation turns them into precision and recall per skill).
+    # ponytail: a prompt removed from activation.json leaves its old folder behind; delete it by hand.
+    act = json.loads(read(ACTIVATION))
+    head = ("---\n# Generated by scripts/kit.py from evals/activation.json. Do not edit by hand.\nmax_turns: 3\n"
+            "timeout_seconds: 180\ntags: [activation]\nallowed_tools: [Read, Glob, Grep, Skill]\n---\n\n")
+    cases = [("none", "neg", i, p, "averforge", 0) for i, p in enumerate(act["negative"], 1)]
+    for skill, sets in act["skills"].items():
+        # The entry skill's Skill input is `averforge` or `averforge:averforge`; a knowledge skill's name is unique.
+        match = '"(averforge:)?averforge"' if skill == BUILD else skill
+        cases += [(skill, "pos", i, p, match, 1) for i, p in enumerate(sets.get("positive", []), 1)]
+        cases += [(skill, "near", i, p, match, 0) for i, p in enumerate(sets.get("near", []), 1)]
+    for skill, kind, i, prompt, match, want in cases:
+        d = EVALS / f"act-{skill}-{kind}-{i:02d}"
+        out[d / "prompt.md"] = head + prompt + "\n"
+        out[d / "case.yaml"] = f'schema_version: "1.1"\nname: {d.name}\n'
+        bounds = "min: 1\n" if want else "min: 0\nmax: 0\n"
+        out[d / "graders" / ("activates.md" if want else "stays-out.md")] = (
+            f"---\ntype: tool_used\ntool: Skill\ninput_match: {json.dumps(match)}\n{bounds}---\n")
+
     # Eval cases on the shared fixture repository: scaffold.sh = the fixture generator + the case's scaffold.case.sh.
     # (A scaffold runs in the empty workspace and can't read files beside it, so the generator is copied in.)
     fixture = read(FIXTURE)
@@ -498,6 +533,13 @@ def expected_files():
         out[SKILLS / skill / "assets" / "logo.svg"] = logo_svg
         out[SKILLS / skill / "assets" / "logo.png"] = logo_png
     out[SKILLS / BUILD / "agents" / "openai.yaml"] = skill_openai_yaml(BUILD)
+    # The website's copies of the brand assets it serves, with the licences of the icons it ships (Lucide through
+    # lucide-react, the Octicons GitHub mark in the header).
+    site_img = ROOT / "website" / "public" / "img"
+    for src in ["icons/LICENSE-lucide.txt", "icons/LICENSE-octicons.txt", "logo.svg", "og-image.png"] + [
+                f"favicon/{n}" for n in ("favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-192.png",
+                                         "icon-512.png", "site.webmanifest")]:
+        out[site_img / src.rsplit("/", 1)[-1]] = (ROOT / "assets" / src).read_bytes()
 
     # Claude Code single-skill plugins: marketplace entries pointing at skills/<skill>/, no copies. A folder with
     # SKILL.md at its root loads as one skill. The guard range sits in a small plugin.json, because Claude Code checks
@@ -526,8 +568,9 @@ def expected_files():
     for name in ("run.sh", "risk_gate.py", "handoff.py"):
         out[PLUGINS / GUARD_PLUGIN / "hooks" / name] = read(HOOKS / name)
 
-    # The README install table, from scripts/agents.json.
-    out[ROOT / "README.md"] = with_agents_table(read(ROOT / "README.md"), agent_matrix(), f"v{full['version']}")
+    # The README install table, from scripts/agents.json, and the skills table, from each SKILL.md.
+    readme = with_agents_table(read(ROOT / "README.md"), agent_matrix(), f"v{full['version']}")
+    out[ROOT / "README.md"] = with_block(readme, README_SKILLS, skills_table())
     return out
 
 
@@ -575,12 +618,49 @@ def standalone_problems(skill_dir):
             elif not dest.exists():
                 found.append(f"{rel}: links to missing {target}")
         found += [f"{rel}: names a repository path: {p}" for p in SKILL_PATH.findall(text)]
+        if f.name == "SKILL.md":  # references may explain the clone route (setup.md); the skill's steps can't need it
+            found += [f"{rel}: runs scripts/kit.py, which a skill installed alone doesn't have: {c}"
+                      for c in re.findall(r"`([^`]*scripts/kit\.py[^`]*)`", text)]
+            found += [f"{rel}: points into another skill's folder: {p}"
+                      for p in re.findall(r"\b(?!this\b)[\w-]+ skill's `((?:references|templates|scripts)/[^`]+)`", text)]
     return found
 
 
 def version_like(name):
     """True for skill names a version suffix could be read as: `npx skills add owner/repo@latest` asks for a skill."""
     return bool(re.fullmatch(r"v?\d+(\.\d+)*([-.][a-z0-9.]+)?|latest|next|stable|main|master|head", name))
+
+
+SKILL_RISK_TIERS = ("low", "medium", "high")
+GOVERNANCE_KEYS = ("owner", "risk-tier", "review-by")
+
+
+def skill_metadata(text):
+    """The string map under a SKILL.md's `metadata:` (frontmatter() doesn't read nested maps)."""
+    block = re.search(r"(?m)^metadata:\n((?:[ \t]+\S.*(?:\n|$))+)", text.split("\n---", 1)[0])
+    return dict(re.findall(r'(?m)^[ \t]+([\w-]+):[ \t]*"?([^"\n]*?)"?[ \t]*$', block.group(1))) if block else {}
+
+
+def governance_problems(today):
+    """(errors, warnings): every skill names an owner, a risk tier and a review-by date; a date that has passed
+    warns, like the review schedule, so it never fails an unrelated build."""
+    errors, warnings = [], []
+    for f in sorted(SKILLS.glob("*/SKILL.md")):
+        name, meta = f.parent.name, skill_metadata(read(f))
+        missing = [k for k in GOVERNANCE_KEYS if not meta.get(k)]
+        if missing:
+            errors.append(f"skills/{name}/SKILL.md: metadata needs {', '.join(missing)}")
+            continue
+        if meta["risk-tier"] not in SKILL_RISK_TIERS:
+            errors.append(f"skills/{name}/SKILL.md: metadata.risk-tier must be one of {', '.join(SKILL_RISK_TIERS)}")
+        try:
+            due = datetime.date.fromisoformat(meta["review-by"])
+        except ValueError:
+            errors.append(f"skills/{name}/SKILL.md: metadata.review-by must be a YYYY-MM-DD date")
+            continue
+        if today > due:
+            warnings.append(f"skills/{name}/SKILL.md: review was due by {due} (metadata.review-by)")
+    return errors, warnings
 
 
 def version_problems(version):
@@ -994,15 +1074,22 @@ def check():
                 if repo not in notice:
                     err(f"{f.relative_to(ROOT)}: source {repo} missing from NOTICE.md")
 
-    # The agent matrix: well formed, generated into the README, and the website and guard targets agree with it.
-    if not all(m in read(ROOT / "README.md") for m in README_TABLE):
-        err(f"README.md: no install table markers {README_TABLE[0]} ... {README_TABLE[1]}")
-    errors += agent_problems(agent_matrix(), read(SITE), GUARD_TARGETS + ADVISORY_TARGETS)
+    # The agent matrix: well formed, generated into the README, and the guard targets agree with it.
+    for markers, what in ((README_TABLE, "install"), (README_SKILLS, "skills")):
+        if not all(m in read(ROOT / "README.md") for m in markers):
+            err(f"README.md: no {what} table markers {markers[0]} ... {markers[1]}")
+    if sorted(SKILL_ORDER) != sorted(p.parent.name for p in SKILLS.glob("*/SKILL.md")):
+        err("scripts/kit.py: SKILL_ORDER must list every skill in skills/ exactly once")
+    errors += agent_problems(agent_matrix(), GUARD_TARGETS + ADVISORY_TARGETS)
 
     # README counts match the disk; dated facts past their check cadence warn (they never fail a build).
     errors += readme_count_problems(read(ROOT / "README.md"))
     refs = [(f.relative_to(ROOT).as_posix(), read(f)) for f in sorted(SKILLS.rglob("*.md")) if "shared" not in f.parts]
     for w in staleness_warnings(datetime.date.today(), read(ROOT / "review-schedule.md"), refs):
+        print("WARN " + w)
+    gov_errors, gov_warnings = governance_problems(datetime.date.today())
+    errors += gov_errors
+    for w in gov_warnings:
         print("WARN " + w)
 
     if errors:
@@ -1195,12 +1282,13 @@ def copy_new(pairs, dest, transform=None):
 
 
 def spec_only(path):
-    """A file's bytes, with a SKILL.md's Claude Code-only frontmatter lines left out (CLAUDE_ONLY_FIELDS)."""
+    """A file's bytes, with a SKILL.md's Claude Code-only frontmatter lines left out (CLAUDE_ONLY_FIELDS), and its
+    `allowed-tools`, whose values are Claude Code tool names (Agent) that other tools don't have."""
     data = path.read_bytes()
     if path.name != "SKILL.md":
         return data
     head, sep, body = data.decode("utf-8").partition("\n---\n")
-    keep = [line for line in head.split("\n") if line.split(":", 1)[0] not in CLAUDE_ONLY_FIELDS]
+    keep = [line for line in head.split("\n") if line.split(":", 1)[0] not in CLAUDE_ONLY_FIELDS | {"allowed-tools"}]
     return ("\n".join(keep) + sep + body).encode("utf-8")
 
 

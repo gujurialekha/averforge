@@ -1,7 +1,7 @@
 {
   "name": "averforge-compliance",
   "version": "2.1.0",
-  "description": "Privacy engineering and regulatory readiness rules covering GDPR, UK GDPR, India DPDP, and CCPA/CPRA trigger registers, records of processing (RoPA), DSAR and erasure, breach response, DPAs and sub-processors, EU Data Act, CRA, AI Act, and accessibility conformance. Use when a feature collects or processes personal data, when assessing regulatory obligations, or when preparing privacy and compliance documentation. Not legal advice.",
+  "description": "Privacy engineering and regulatory readiness rules covering GDPR, UK GDPR, India DPDP, and CCPA/CPRA trigger registers, records of processing (RoPA), DSAR and erasure, breach response, DPAs and sub-processors, EU Data Act, CRA, AI Act, and accessibility conformance. Use when a feature collects or processes personal data, when assessing regulatory obligations, or when preparing privacy and compliance documentation. Not for security controls (averforge-security) or general product requirements (averforge-plan). Not legal advice.",
   "author": {
     "name": "Gujuri Alekha",
     "url": "https://github.com/gujurialekha"
