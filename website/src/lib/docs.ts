@@ -45,14 +45,21 @@ function resolve(href: string, from: string) {
   return blob(repoPath) + (hash ? `#${hash}` : "");
 }
 
+/** Removes every match, repeating until none is left: one pass can leave a match behind ("<!<!---->--> "). */
+const stripAll = (text: string, re: RegExp) => {
+  let before: string;
+  do { before = text; text = text.replace(re, ""); } while (text !== before);
+  return text;
+};
+
 export const slugify = (text: string) =>
-  text.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  stripAll(text.toLowerCase(), /<[^>]+>/g).replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** Renders a repository Markdown file (frontmatter stripped) to HTML, with heading IDs and a table of contents. */
 export function renderDoc(file: string, body?: string) {
   let md = body ?? readFileSync(path.join(ROOT, file), "utf8");
   // Drop the frontmatter, comments and the file's own title: the page header already shows it.
-  md = md.replace(/^---\n[\s\S]*?\n---\n/, "").replace(/<!--[\s\S]*?-->/g, "").replace(/^\s*# .+\n/, "");
+  md = stripAll(md.replace(/^---\n[\s\S]*?\n---\n/, ""), /<!--[\s\S]*?-->/g).replace(/^\s*# .+\n/, "");
   const toc: TocEntry[] = [];
   const seen = new Map<string, number>();
   const marked = new Marked({ gfm: true });
@@ -81,7 +88,7 @@ export function renderDoc(file: string, body?: string) {
       (id) => (itemIds.has(id) ? `<a class="id" href="${BASE}/blueprint/${id}/">${id}</a>` : id))}</td>`)
     // Each cell carries its column name, so narrow screens can show rows as labelled cards (globals.css).
     .replace(/<table>([\s\S]*?)<\/table>/g, (_, t: string) => {
-      const heads = [...t.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").replace(/"/g, "&quot;"));
+      const heads = [...t.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => stripAll(m[1], /<[^>]+>/g).replace(/"/g, "&quot;"));
       const rows = t.replace(/<tr>([\s\S]*?)<\/tr>/g, (_r, cells: string) => {
         let n = 0;
         return `<tr>${cells.replace(/<td(?=[\s>])/g, () => `<td data-label="${heads[n++] ?? ""}"`)}</tr>`;

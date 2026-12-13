@@ -1,15 +1,8 @@
 name: Deploy the website to GitHub Pages
 
+# Publishes main only: after a merge (a push to main that touches the site or its sources) or when started by hand.
+# Pull requests are checked by website.yml; this file never runs for them.
 on:
-  pull_request:
-    paths:
-      - "website/**"
-      - "skills/**"
-      - "averforge-blueprint.md"
-      - "scripts/agents.json"
-      - "scripts/kit.py"
-      - "CHANGELOG.md"
-      - ".github/workflows/pages.yml"
   push:
     branches: [main]
     paths:
@@ -20,6 +13,7 @@ on:
       - "scripts/kit.py"
       - "CHANGELOG.md"
       - ".github/workflows/pages.yml"
+      - ".github/workflows/website.yml"
   workflow_dispatch:
 
 permissions:
@@ -27,39 +21,14 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    uses: ./.github/workflows/website.yml
     permissions:
       contents: read
-    steps:
-      # Pin actions to full commit SHAs (CICD-03).
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
-        with:
-          python-version: "3.12"
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: website/package-lock.json
-      - name: Install website test dependencies
-        working-directory: website
-        run: npm ci
-      - name: Build the static site (content index from skills/, Next export, post-build fixes)
-        working-directory: website
-        run: npm run build
-      - name: Install Playwright Chromium browser
-        working-directory: website
-        run: npx playwright install --with-deps chromium
-      - name: Run website E2E and accessibility tests
-        working-directory: website
-        run: npx playwright test
 
   deploy:
     needs: test
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    # Only main is ever published, even when someone starts this workflow by hand on another branch.
+    if: github.ref == 'refs/heads/main'
     concurrency:
       group: pages
       cancel-in-progress: false
