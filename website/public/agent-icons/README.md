@@ -1,7 +1,7 @@
 # Agent icons
 
 One-colour marks for the install tabs, named by the agent `id` in `scripts/agents.json`. An agent without a file here
-is shown by name only (VS Code, Factory, Hermes Agent and "any other tool"). `website/scripts/content.py` keeps only each icon's
+is shown by name only (VS Code, Factory, Amp, Hermes Agent and "any other tool"). `website/scripts/content.py` keeps only each icon's
 `viewBox` and path data and fails the build on any other markup.
 
 | Files | Source | Licence |
@@ -11,4 +11,5 @@ is shown by name only (VS Code, Factory, Hermes Agent and "any other tool"). `we
 
 The licences cover the drawings. The marks are trademarks of their owners, shown only to name the tool an install
 command is for. Hermes Agent has no mark of its own in either set; the Nous Research company logo
-(about 20 kB of path data) was left out.
+(about 20 kB of path data) was left out. Lobe Icons' `amp` is the mark Amp used in 2025, not its current
+wordmark, so Amp is left out too.
