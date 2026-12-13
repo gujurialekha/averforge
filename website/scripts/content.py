@@ -14,9 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import kit  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "src" / "generated" / "content.json"
-SKILL_ORDER = ["averforge", "averforge-plan", "averforge-design", "averforge-frontend", "averforge-backend",
-               "averforge-security", "averforge-compliance", "averforge-testing", "averforge-deploy",
-               "averforge-operate", "averforge-review"]  # lifecycle order, as the coordinator runs them
+SKILL_ORDER = kit.SKILL_ORDER  # lifecycle order, as the coordinator runs them
 
 
 def numbers(cell):

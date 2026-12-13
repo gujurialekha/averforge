@@ -17,7 +17,11 @@ Neither hook sends data anywhere or fetches anything. The hook can only ask or b
 
 ## Install
 
-You don't install it directly: it comes with any single Averforge skill plugin, once, however many you add. The full `averforge` plugin has its own copy of the hook, so don't add single skills next to it.
+You don't need to install it directly: it comes with any single Averforge skill plugin, once, however many you add. The full `averforge` plugin has its own copy of the hook, so don't add single skills or this plugin next to it. To add only the hook, without any skills (Claude Code 2.1.275 or later):
+
+```
+/plugin install averforge-guard --marketplace gujurialekha/averforge
+```
 
 ## Licence
 

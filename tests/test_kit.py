@@ -588,6 +588,14 @@ class AgentMatrixTest(unittest.TestCase):
         self.assertNotIn("old row", out)
         self.assertTrue(out.startswith("intro\n") and out.endswith("after\n"))
 
+    def test_readme_skills_table_lists_every_skill_in_lifecycle_order(self):
+        rows = kitmod.skills_table().splitlines()[2:]
+        self.assertEqual([r.split("`")[1] for r in rows], kitmod.SKILL_ORDER)
+        self.assertIn("| Plans, builds", rows[0])  # the coordinator: its opening sentence, not its "Use when"
+        compliance = rows[kitmod.SKILL_ORDER.index("averforge-compliance")]
+        self.assertIn("| When a feature collects", compliance)  # a clause without a leading -ing verb gets "When"
+        self.assertNotIn("Use when", "\n".join(rows))
+
     def test_drift_is_found(self):
         cases = [
             ([self.agent(guard="nope")], "is not a kit.py guard target"),
